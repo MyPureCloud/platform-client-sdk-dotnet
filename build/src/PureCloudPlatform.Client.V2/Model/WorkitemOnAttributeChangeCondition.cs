@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -46,34 +47,10 @@ namespace PureCloudPlatform.Client.V2.Model
             Priority,
             
             /// <summary>
-            /// Enum Queueid for "queueId"
-            /// </summary>
-            [EnumMember(Value = "queueId")]
-            Queueid,
-            
-            /// <summary>
-            /// Enum Assigneeid for "assigneeId"
-            /// </summary>
-            [EnumMember(Value = "assigneeId")]
-            Assigneeid,
-            
-            /// <summary>
             /// Enum Assignmentstate for "assignmentState"
             /// </summary>
             [EnumMember(Value = "assignmentState")]
-            Assignmentstate,
-            
-            /// <summary>
-            /// Enum Languageid for "languageId"
-            /// </summary>
-            [EnumMember(Value = "languageId")]
-            Languageid,
-            
-            /// <summary>
-            /// Enum Externaltag for "externalTag"
-            /// </summary>
-            [EnumMember(Value = "externalTag")]
-            Externaltag
+            Assignmentstate
         }
         /// <summary>
         /// How the attribute's new value is compared against newValue. Required for the priority attribute; not permitted otherwise.

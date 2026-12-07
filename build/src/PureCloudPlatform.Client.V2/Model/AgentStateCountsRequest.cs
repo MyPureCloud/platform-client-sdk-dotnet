@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -23,10 +24,12 @@ namespace PureCloudPlatform.Client.V2.Model
         /// </summary>
         /// <param name="UserFilter">Filters that target user-level data.</param>
         /// <param name="SessionFilter">Filters that target session-level data.</param>
-        public AgentStateCountsRequest(AgentStateUserFilter UserFilter = null, AgentStateSessionFilter SessionFilter = null)
+        /// <param name="WorkitemFilter">Filters that target workitem-level data.</param>
+        public AgentStateCountsRequest(AgentStateUserFilter UserFilter = null, AgentStateSessionFilter SessionFilter = null, AgentStateWorkitemFilter WorkitemFilter = null)
         {
             this.UserFilter = UserFilter;
             this.SessionFilter = SessionFilter;
+            this.WorkitemFilter = WorkitemFilter;
             
         }
         
@@ -49,6 +52,15 @@ namespace PureCloudPlatform.Client.V2.Model
         public AgentStateSessionFilter SessionFilter { get; set; }
 
 
+
+        /// <summary>
+        /// Filters that target workitem-level data
+        /// </summary>
+        /// <value>Filters that target workitem-level data</value>
+        [DataMember(Name="workitemFilter", EmitDefaultValue=false)]
+        public AgentStateWorkitemFilter WorkitemFilter { get; set; }
+
+
         /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
@@ -60,6 +72,7 @@ namespace PureCloudPlatform.Client.V2.Model
 
             sb.Append("  UserFilter: ").Append(UserFilter).Append("\n");
             sb.Append("  SessionFilter: ").Append(SessionFilter).Append("\n");
+            sb.Append("  WorkitemFilter: ").Append(WorkitemFilter).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -109,6 +122,11 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.SessionFilter == other.SessionFilter ||
                     this.SessionFilter != null &&
                     this.SessionFilter.Equals(other.SessionFilter)
+                ) &&
+                (
+                    this.WorkitemFilter == other.WorkitemFilter ||
+                    this.WorkitemFilter != null &&
+                    this.WorkitemFilter.Equals(other.WorkitemFilter)
                 );
         }
 
@@ -128,6 +146,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.SessionFilter != null)
                     hash = hash * 59 + this.SessionFilter.GetHashCode();
+
+                if (this.WorkitemFilter != null)
+                    hash = hash * 59 + this.WorkitemFilter.GetHashCode();
 
                 return hash;
             }

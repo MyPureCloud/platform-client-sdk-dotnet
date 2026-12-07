@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -70,6 +71,32 @@ namespace PureCloudPlatform.Client.V2.Model
             Systempaused
         }
         /// <summary>
+        /// Gets or Sets MessageTypes
+        /// </summary>
+        [JsonConverter(typeof(UpgradeSdkEnumConverter))]
+        public enum MessageTypesEnum
+        {
+            /// <summary>
+            /// Your SDK version is out of date and an unknown enum value was encountered. 
+            /// Please upgrade the SDK using the command "Upgrade-Package PureCloudApiSdk" 
+            /// in the Package Manager Console
+            /// </summary>
+            [EnumMember(Value = "OUTDATED_SDK_VERSION")]
+            OutdatedSdkVersion,
+            
+            /// <summary>
+            /// Enum Post for "Post"
+            /// </summary>
+            [EnumMember(Value = "Post")]
+            Post,
+            
+            /// <summary>
+            /// Enum Comment for "Comment"
+            /// </summary>
+            [EnumMember(Value = "Comment")]
+            Comment
+        }
+        /// <summary>
         /// The status of the data ingestion rule.
         /// </summary>
         /// <value>The status of the data ingestion rule.</value>
@@ -85,7 +112,14 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="Version">The version number of the data ingestion rule..</param>
         /// <param name="IngestionRuleInfo">The Info about ingestion rule..</param>
         /// <param name="Countries">ISO 3166-1 alpha-2 country codes where Data Ingestion Rules should apply. Defaults to worldwide..</param>
-        public GenericDataIngestionRuleResponse(string Id = null, string Name = null, string Description = null, StatusEnum? Status = null, int? Version = null, MessageInfo IngestionRuleInfo = null, List<string> Countries = null)
+        /// <param name="NonOwnedAccount">The non-owned Instagram account for listening. Can be present when source is External..</param>
+        /// <param name="Hashtags">The hashtags configuration for listening. Can be present when source is External..</param>
+        /// <param name="IntegrationId">The Integration Id from which public social posts are ingested..</param>
+        /// <param name="SearchTerms">Search terms for X (formally Twitter)..</param>
+        /// <param name="MessageTypes">Array of message types to fetch when source type is external..</param>
+        /// <param name="PageId">The ID of the Facebook page when source is external..</param>
+        /// <param name="ExternalSource">The external source associated with this data ingestion rule, which is used when performing identity resolution..</param>
+        public GenericDataIngestionRuleResponse(string Id = null, string Name = null, string Description = null, StatusEnum? Status = null, int? Version = null, MessageInfo IngestionRuleInfo = null, List<string> Countries = null, Object NonOwnedAccount = null, Object Hashtags = null, string IntegrationId = null, string SearchTerms = null, List<MessageTypesEnum> MessageTypes = null, string PageId = null, DomainEntityRef ExternalSource = null)
         {
             this.Id = Id;
             this.Name = Name;
@@ -94,6 +128,13 @@ namespace PureCloudPlatform.Client.V2.Model
             this.Version = Version;
             this.IngestionRuleInfo = IngestionRuleInfo;
             this.Countries = Countries;
+            this.NonOwnedAccount = NonOwnedAccount;
+            this.Hashtags = Hashtags;
+            this.IntegrationId = IntegrationId;
+            this.SearchTerms = SearchTerms;
+            this.MessageTypes = MessageTypes;
+            this.PageId = PageId;
+            this.ExternalSource = ExternalSource;
             
         }
         
@@ -183,6 +224,69 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
         /// <summary>
+        /// The non-owned Instagram account for listening. Can be present when source is External.
+        /// </summary>
+        /// <value>The non-owned Instagram account for listening. Can be present when source is External.</value>
+        [DataMember(Name="nonOwnedAccount", EmitDefaultValue=false)]
+        public Object NonOwnedAccount { get; set; }
+
+
+
+        /// <summary>
+        /// The hashtags configuration for listening. Can be present when source is External.
+        /// </summary>
+        /// <value>The hashtags configuration for listening. Can be present when source is External.</value>
+        [DataMember(Name="hashtags", EmitDefaultValue=false)]
+        public Object Hashtags { get; set; }
+
+
+
+        /// <summary>
+        /// The Integration Id from which public social posts are ingested.
+        /// </summary>
+        /// <value>The Integration Id from which public social posts are ingested.</value>
+        [DataMember(Name="integrationId", EmitDefaultValue=false)]
+        public string IntegrationId { get; set; }
+
+
+
+        /// <summary>
+        /// Search terms for X (formally Twitter).
+        /// </summary>
+        /// <value>Search terms for X (formally Twitter).</value>
+        [DataMember(Name="searchTerms", EmitDefaultValue=false)]
+        public string SearchTerms { get; set; }
+
+
+
+        /// <summary>
+        /// Array of message types to fetch when source type is external.
+        /// </summary>
+        /// <value>Array of message types to fetch when source type is external.</value>
+        [DataMember(Name="messageTypes", EmitDefaultValue=false)]
+        public List<MessageTypesEnum> MessageTypes { get; set; }
+
+
+
+        /// <summary>
+        /// The ID of the Facebook page when source is external.
+        /// </summary>
+        /// <value>The ID of the Facebook page when source is external.</value>
+        [DataMember(Name="pageId", EmitDefaultValue=false)]
+        public string PageId { get; set; }
+
+
+
+        /// <summary>
+        /// The external source associated with this data ingestion rule, which is used when performing identity resolution.
+        /// </summary>
+        /// <value>The external source associated with this data ingestion rule, which is used when performing identity resolution.</value>
+        [DataMember(Name="externalSource", EmitDefaultValue=false)]
+        public DomainEntityRef ExternalSource { get; set; }
+
+
+
+        /// <summary>
         /// The URI for this object
         /// </summary>
         /// <value>The URI for this object</value>
@@ -209,6 +313,13 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  Platform: ").Append(Platform).Append("\n");
             sb.Append("  IngestionRuleInfo: ").Append(IngestionRuleInfo).Append("\n");
             sb.Append("  Countries: ").Append(Countries).Append("\n");
+            sb.Append("  NonOwnedAccount: ").Append(NonOwnedAccount).Append("\n");
+            sb.Append("  Hashtags: ").Append(Hashtags).Append("\n");
+            sb.Append("  IntegrationId: ").Append(IntegrationId).Append("\n");
+            sb.Append("  SearchTerms: ").Append(SearchTerms).Append("\n");
+            sb.Append("  MessageTypes: ").Append(MessageTypes).Append("\n");
+            sb.Append("  PageId: ").Append(PageId).Append("\n");
+            sb.Append("  ExternalSource: ").Append(ExternalSource).Append("\n");
             sb.Append("  SelfUri: ").Append(SelfUri).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -301,6 +412,41 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.Countries.SequenceEqual(other.Countries)
                 ) &&
                 (
+                    this.NonOwnedAccount == other.NonOwnedAccount ||
+                    this.NonOwnedAccount != null &&
+                    this.NonOwnedAccount.Equals(other.NonOwnedAccount)
+                ) &&
+                (
+                    this.Hashtags == other.Hashtags ||
+                    this.Hashtags != null &&
+                    this.Hashtags.Equals(other.Hashtags)
+                ) &&
+                (
+                    this.IntegrationId == other.IntegrationId ||
+                    this.IntegrationId != null &&
+                    this.IntegrationId.Equals(other.IntegrationId)
+                ) &&
+                (
+                    this.SearchTerms == other.SearchTerms ||
+                    this.SearchTerms != null &&
+                    this.SearchTerms.Equals(other.SearchTerms)
+                ) &&
+                (
+                    this.MessageTypes == other.MessageTypes ||
+                    this.MessageTypes != null &&
+                    this.MessageTypes.SequenceEqual(other.MessageTypes)
+                ) &&
+                (
+                    this.PageId == other.PageId ||
+                    this.PageId != null &&
+                    this.PageId.Equals(other.PageId)
+                ) &&
+                (
+                    this.ExternalSource == other.ExternalSource ||
+                    this.ExternalSource != null &&
+                    this.ExternalSource.Equals(other.ExternalSource)
+                ) &&
+                (
                     this.SelfUri == other.SelfUri ||
                     this.SelfUri != null &&
                     this.SelfUri.Equals(other.SelfUri)
@@ -347,6 +493,27 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.Countries != null)
                     hash = hash * 59 + this.Countries.GetHashCode();
+
+                if (this.NonOwnedAccount != null)
+                    hash = hash * 59 + this.NonOwnedAccount.GetHashCode();
+
+                if (this.Hashtags != null)
+                    hash = hash * 59 + this.Hashtags.GetHashCode();
+
+                if (this.IntegrationId != null)
+                    hash = hash * 59 + this.IntegrationId.GetHashCode();
+
+                if (this.SearchTerms != null)
+                    hash = hash * 59 + this.SearchTerms.GetHashCode();
+
+                if (this.MessageTypes != null)
+                    hash = hash * 59 + this.MessageTypes.GetHashCode();
+
+                if (this.PageId != null)
+                    hash = hash * 59 + this.PageId.GetHashCode();
+
+                if (this.ExternalSource != null)
+                    hash = hash * 59 + this.ExternalSource.GetHashCode();
 
                 if (this.SelfUri != null)
                     hash = hash * 59 + this.SelfUri.GetHashCode();

@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -18,6 +19,69 @@ namespace PureCloudPlatform.Client.V2.Model
     [DataContract]
     public partial class CreateCallbackResponse :  IEquatable<CreateCallbackResponse>
     {
+        /// <summary>
+        /// The outcome of the operating schedule group evaluation. Present only when schedule group validation is enabled for the organization
+        /// </summary>
+        /// <value>The outcome of the operating schedule group evaluation. Present only when schedule group validation is enabled for the organization</value>
+        [JsonConverter(typeof(UpgradeSdkEnumConverter))]
+        public enum ScheduleEvaluationResultEnum
+        {
+            /// <summary>
+            /// Your SDK version is out of date and an unknown enum value was encountered. 
+            /// Please upgrade the SDK using the command "Upgrade-Package PureCloudApiSdk" 
+            /// in the Package Manager Console
+            /// </summary>
+            [EnumMember(Value = "OUTDATED_SDK_VERSION")]
+            OutdatedSdkVersion,
+            
+            /// <summary>
+            /// Enum Evaluatedopen for "EvaluatedOpen"
+            /// </summary>
+            [EnumMember(Value = "EvaluatedOpen")]
+            Evaluatedopen,
+            
+            /// <summary>
+            /// Enum Notapplicable for "NotApplicable"
+            /// </summary>
+            [EnumMember(Value = "NotApplicable")]
+            Notapplicable,
+            
+            /// <summary>
+            /// Enum Notfound for "NotFound"
+            /// </summary>
+            [EnumMember(Value = "NotFound")]
+            Notfound,
+            
+            /// <summary>
+            /// Enum Invalidconfiguration for "InvalidConfiguration"
+            /// </summary>
+            [EnumMember(Value = "InvalidConfiguration")]
+            Invalidconfiguration,
+            
+            /// <summary>
+            /// Enum Ratelimited for "RateLimited"
+            /// </summary>
+            [EnumMember(Value = "RateLimited")]
+            Ratelimited,
+            
+            /// <summary>
+            /// Enum Unavailable for "Unavailable"
+            /// </summary>
+            [EnumMember(Value = "Unavailable")]
+            Unavailable,
+            
+            /// <summary>
+            /// Enum Timeout for "Timeout"
+            /// </summary>
+            [EnumMember(Value = "Timeout")]
+            Timeout
+        }
+        /// <summary>
+        /// The outcome of the operating schedule group evaluation. Present only when schedule group validation is enabled for the organization
+        /// </summary>
+        /// <value>The outcome of the operating schedule group evaluation. Present only when schedule group validation is enabled for the organization</value>
+        [DataMember(Name="scheduleEvaluationResult", EmitDefaultValue=false)]
+        public ScheduleEvaluationResultEnum? ScheduleEvaluationResult { get; set; }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="CreateCallbackResponse" /> class.
@@ -29,10 +93,12 @@ namespace PureCloudPlatform.Client.V2.Model
         /// </summary>
         /// <param name="Conversation">The conversation associated with the callback (required).</param>
         /// <param name="CallbackIdentifiers">The list of communication identifiers for the callback participants (required).</param>
-        public CreateCallbackResponse(DomainEntityRef Conversation = null, List<CallbackIdentifier> CallbackIdentifiers = null)
+        /// <param name="ScheduleEvaluationResult">The outcome of the operating schedule group evaluation. Present only when schedule group validation is enabled for the organization.</param>
+        public CreateCallbackResponse(DomainEntityRef Conversation = null, List<CallbackIdentifier> CallbackIdentifiers = null, ScheduleEvaluationResultEnum? ScheduleEvaluationResult = null)
         {
             this.Conversation = Conversation;
             this.CallbackIdentifiers = CallbackIdentifiers;
+            this.ScheduleEvaluationResult = ScheduleEvaluationResult;
             
         }
         
@@ -55,6 +121,8 @@ namespace PureCloudPlatform.Client.V2.Model
         public List<CallbackIdentifier> CallbackIdentifiers { get; set; }
 
 
+
+
         /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
@@ -66,6 +134,7 @@ namespace PureCloudPlatform.Client.V2.Model
 
             sb.Append("  Conversation: ").Append(Conversation).Append("\n");
             sb.Append("  CallbackIdentifiers: ").Append(CallbackIdentifiers).Append("\n");
+            sb.Append("  ScheduleEvaluationResult: ").Append(ScheduleEvaluationResult).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -115,6 +184,11 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.CallbackIdentifiers == other.CallbackIdentifiers ||
                     this.CallbackIdentifiers != null &&
                     this.CallbackIdentifiers.SequenceEqual(other.CallbackIdentifiers)
+                ) &&
+                (
+                    this.ScheduleEvaluationResult == other.ScheduleEvaluationResult ||
+                    this.ScheduleEvaluationResult != null &&
+                    this.ScheduleEvaluationResult.Equals(other.ScheduleEvaluationResult)
                 );
         }
 
@@ -134,6 +208,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.CallbackIdentifiers != null)
                     hash = hash * 59 + this.CallbackIdentifiers.GetHashCode();
+
+                if (this.ScheduleEvaluationResult != null)
+                    hash = hash * 59 + this.ScheduleEvaluationResult.GetHashCode();
 
                 return hash;
             }

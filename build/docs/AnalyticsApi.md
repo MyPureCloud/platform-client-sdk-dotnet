@@ -8,6 +8,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | ------------- | ------------- | ------------- |
 | [**DeleteAnalyticsActionsAggregatesJob**](#DeleteAnalyticsActionsAggregatesJob) | **Delete** /api/v2/analytics/actions/aggregates/jobs/{jobId} | Delete/cancel an async request for action aggregates |
 | [**DeleteAnalyticsAgentcopilotsAggregatesJob**](#DeleteAnalyticsAgentcopilotsAggregatesJob) | **Delete** /api/v2/analytics/agentcopilots/aggregates/jobs/{jobId} | Delete/cancel an async request for agent copilot aggregates |
+| [**DeleteAnalyticsAgenticvirtualagentsAggregatesJob**](#DeleteAnalyticsAgenticvirtualagentsAggregatesJob) | **Delete** /api/v2/analytics/agenticvirtualagents/aggregates/jobs/{jobId} | Delete/cancel an async request for agentic virtual agent aggregates |
 | [**DeleteAnalyticsAgentutilizationsAggregatesJob**](#DeleteAnalyticsAgentutilizationsAggregatesJob) | **Delete** /api/v2/analytics/agentutilizations/aggregates/jobs/{jobId} | Delete/cancel an async request for agent utilization aggregates |
 | [**DeleteAnalyticsBotsAggregatesJob**](#DeleteAnalyticsBotsAggregatesJob) | **Delete** /api/v2/analytics/bots/aggregates/jobs/{jobId} | Delete/cancel an async request for bot aggregates |
 | [**DeleteAnalyticsCasemanagementAggregatesJob**](#DeleteAnalyticsCasemanagementAggregatesJob) | **Delete** /api/v2/analytics/casemanagement/aggregates/jobs/{jobId} | Delete/cancel an async request for case management aggregates |
@@ -19,6 +20,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**DeleteAnalyticsFlowsAggregatesJob**](#DeleteAnalyticsFlowsAggregatesJob) | **Delete** /api/v2/analytics/flows/aggregates/jobs/{jobId} | Delete/cancel an async request for flow aggregates |
 | [**DeleteAnalyticsJourneysAggregatesJob**](#DeleteAnalyticsJourneysAggregatesJob) | **Delete** /api/v2/analytics/journeys/aggregates/jobs/{jobId} | Delete/cancel an async request for journey aggregates |
 | [**DeleteAnalyticsKnowledgeAggregatesJob**](#DeleteAnalyticsKnowledgeAggregatesJob) | **Delete** /api/v2/analytics/knowledge/aggregates/jobs/{jobId} | Delete/cancel an async request for knowledge aggregates |
+| [**DeleteAnalyticsKpiattributionsAggregatesJob**](#DeleteAnalyticsKpiattributionsAggregatesJob) | **Delete** /api/v2/analytics/kpiattributions/aggregates/jobs/{jobId} | Delete/cancel an async request for KPI attribution aggregates |
 | [**DeleteAnalyticsResolutionsAggregatesJob**](#DeleteAnalyticsResolutionsAggregatesJob) | **Delete** /api/v2/analytics/resolutions/aggregates/jobs/{jobId} | Delete/cancel an async request for resolution aggregates |
 | [**DeleteAnalyticsSummariesAggregatesJob**](#DeleteAnalyticsSummariesAggregatesJob) | **Delete** /api/v2/analytics/summaries/aggregates/jobs/{jobId} | Delete/cancel an async request for summary aggregates |
 | [**DeleteAnalyticsSurveysAggregatesJob**](#DeleteAnalyticsSurveysAggregatesJob) | **Delete** /api/v2/analytics/surveys/aggregates/jobs/{jobId} | Delete/cancel an async request for survey aggregates |
@@ -31,6 +33,8 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**GetAnalyticsAgentStatus**](#GetAnalyticsAgentStatus) | **Get** /api/v2/analytics/agents/{userId}/status | Get an agent and their active sessions by user ID |
 | [**GetAnalyticsAgentcopilotsAggregatesJob**](#GetAnalyticsAgentcopilotsAggregatesJob) | **Get** /api/v2/analytics/agentcopilots/aggregates/jobs/{jobId} | Get status for async query for agent copilot aggregates |
 | [**GetAnalyticsAgentcopilotsAggregatesJobResults**](#GetAnalyticsAgentcopilotsAggregatesJobResults) | **Get** /api/v2/analytics/agentcopilots/aggregates/jobs/{jobId}/results | Fetch a page of results for an async aggregates query |
+| [**GetAnalyticsAgenticvirtualagentsAggregatesJob**](#GetAnalyticsAgenticvirtualagentsAggregatesJob) | **Get** /api/v2/analytics/agenticvirtualagents/aggregates/jobs/{jobId} | Get status for async query for agentic virtual agent aggregates |
+| [**GetAnalyticsAgenticvirtualagentsAggregatesJobResults**](#GetAnalyticsAgenticvirtualagentsAggregatesJobResults) | **Get** /api/v2/analytics/agenticvirtualagents/aggregates/jobs/{jobId}/results | Fetch a page of results for an async agentic virtual agent aggregates query |
 | [**GetAnalyticsAgentutilizationsAggregatesJob**](#GetAnalyticsAgentutilizationsAggregatesJob) | **Get** /api/v2/analytics/agentutilizations/aggregates/jobs/{jobId} | Get status for async query for agent utilization aggregates |
 | [**GetAnalyticsAgentutilizationsAggregatesJobResults**](#GetAnalyticsAgentutilizationsAggregatesJobResults) | **Get** /api/v2/analytics/agentutilizations/aggregates/jobs/{jobId}/results | Fetch a page of results for an async aggregates query |
 | [**GetAnalyticsBotflowDivisionsReportingturns**](#GetAnalyticsBotflowDivisionsReportingturns) | **Get** /api/v2/analytics/botflows/{botFlowId}/divisions/reportingturns | Get Reporting Turns (division aware). |
@@ -62,6 +66,8 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**GetAnalyticsJourneysAggregatesJobResults**](#GetAnalyticsJourneysAggregatesJobResults) | **Get** /api/v2/analytics/journeys/aggregates/jobs/{jobId}/results | Fetch a page of results for an async aggregates query |
 | [**GetAnalyticsKnowledgeAggregatesJob**](#GetAnalyticsKnowledgeAggregatesJob) | **Get** /api/v2/analytics/knowledge/aggregates/jobs/{jobId} | Get status for async query for knowledge aggregates |
 | [**GetAnalyticsKnowledgeAggregatesJobResults**](#GetAnalyticsKnowledgeAggregatesJobResults) | **Get** /api/v2/analytics/knowledge/aggregates/jobs/{jobId}/results | Fetch a page of results for an async aggregates query |
+| [**GetAnalyticsKpiattributionsAggregatesJob**](#GetAnalyticsKpiattributionsAggregatesJob) | **Get** /api/v2/analytics/kpiattributions/aggregates/jobs/{jobId} | Get status for async query for KPI attribution aggregates |
+| [**GetAnalyticsKpiattributionsAggregatesJobResults**](#GetAnalyticsKpiattributionsAggregatesJobResults) | **Get** /api/v2/analytics/kpiattributions/aggregates/jobs/{jobId}/results | Fetch a page of results for an async KPI attribution aggregates query |
 | [**GetAnalyticsReportingDashboardsUser**](#GetAnalyticsReportingDashboardsUser) | **Get** /api/v2/analytics/reporting/dashboards/users/{userId} | Get dashboards summary for a user |
 | [**GetAnalyticsReportingDashboardsUsers**](#GetAnalyticsReportingDashboardsUsers) | **Get** /api/v2/analytics/reporting/dashboards/users | Get dashboards summary for users in a org |
 | [**GetAnalyticsReportingExports**](#GetAnalyticsReportingExports) | **Get** /api/v2/analytics/reporting/exports | Get all view export requests for a user |
@@ -89,6 +95,8 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PostAnalyticsActionsAggregatesQuery**](#PostAnalyticsActionsAggregatesQuery) | **Post** /api/v2/analytics/actions/aggregates/query | Query for action aggregates |
 | [**PostAnalyticsAgentcopilotsAggregatesJobs**](#PostAnalyticsAgentcopilotsAggregatesJobs) | **Post** /api/v2/analytics/agentcopilots/aggregates/jobs | Query for agent copilot aggregates asynchronously |
 | [**PostAnalyticsAgentcopilotsAggregatesQuery**](#PostAnalyticsAgentcopilotsAggregatesQuery) | **Post** /api/v2/analytics/agentcopilots/aggregates/query | Query for agent copilot aggregates |
+| [**PostAnalyticsAgenticvirtualagentsAggregatesJobs**](#PostAnalyticsAgenticvirtualagentsAggregatesJobs) | **Post** /api/v2/analytics/agenticvirtualagents/aggregates/jobs | Query for agentic virtual agent aggregates asynchronously |
+| [**PostAnalyticsAgenticvirtualagentsAggregatesQuery**](#PostAnalyticsAgenticvirtualagentsAggregatesQuery) | **Post** /api/v2/analytics/agenticvirtualagents/aggregates/query | Query for agentic virtual agent aggregates |
 | [**PostAnalyticsAgentsStatusCounts**](#PostAnalyticsAgentsStatusCounts) | **Post** /api/v2/analytics/agents/status/counts | Count agents by different groupings |
 | [**PostAnalyticsAgentsStatusQuery**](#PostAnalyticsAgentsStatusQuery) | **Post** /api/v2/analytics/agents/status/query | Retrieve the top 50 agents matching the query filters |
 | [**PostAnalyticsAgentutilizationsAggregatesJobs**](#PostAnalyticsAgentutilizationsAggregatesJobs) | **Post** /api/v2/analytics/agentutilizations/aggregates/jobs | Query for agent utilization aggregates asynchronously |
@@ -118,6 +126,8 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PostAnalyticsJourneysAggregatesQuery**](#PostAnalyticsJourneysAggregatesQuery) | **Post** /api/v2/analytics/journeys/aggregates/query | Query for journey aggregates |
 | [**PostAnalyticsKnowledgeAggregatesJobs**](#PostAnalyticsKnowledgeAggregatesJobs) | **Post** /api/v2/analytics/knowledge/aggregates/jobs | Query for knowledge aggregates asynchronously |
 | [**PostAnalyticsKnowledgeAggregatesQuery**](#PostAnalyticsKnowledgeAggregatesQuery) | **Post** /api/v2/analytics/knowledge/aggregates/query | Query for knowledge aggregates |
+| [**PostAnalyticsKpiattributionsAggregatesJobs**](#PostAnalyticsKpiattributionsAggregatesJobs) | **Post** /api/v2/analytics/kpiattributions/aggregates/jobs | Query for KPI attribution aggregates asynchronously |
+| [**PostAnalyticsKpiattributionsAggregatesQuery**](#PostAnalyticsKpiattributionsAggregatesQuery) | **Post** /api/v2/analytics/kpiattributions/aggregates/query | Query for KPI attribution aggregates |
 | [**PostAnalyticsQueuesObservationsQuery**](#PostAnalyticsQueuesObservationsQuery) | **Post** /api/v2/analytics/queues/observations/query | Query for queue observations |
 | [**PostAnalyticsRatelimitsAggregatesQuery**](#PostAnalyticsRatelimitsAggregatesQuery) | **Post** /api/v2/analytics/ratelimits/aggregates/query | Query for limits rate limit aggregates. Data populated when limits reach 90% of the maximum. Not a source of truth for limits hit but a best effort estimate. |
 | [**PostAnalyticsReportingDashboardsUsersBulkRemove**](#PostAnalyticsReportingDashboardsUsersBulkRemove) | **Post** /api/v2/analytics/reporting/dashboards/users/bulk/remove | Bulk soft delete dashboards owned by other user(s) |
@@ -252,6 +262,67 @@ namespace Example
             catch (Exception e)
             {
                 Debug.Print("Exception when calling AnalyticsApi.DeleteAnalyticsAgentcopilotsAggregatesJob: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **jobId** | **string**| jobId |  |
+
+### Return type
+
+void (empty response body)
+
+
+## DeleteAnalyticsAgenticvirtualagentsAggregatesJob
+
+> void DeleteAnalyticsAgenticvirtualagentsAggregatesJob (string jobId)
+
+
+Delete/cancel an async request for agentic virtual agent aggregates
+
+Requires ANY permissions: 
+
+* analytics:agenticVirtualAgentAggregate:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class DeleteAnalyticsAgenticvirtualagentsAggregatesJobExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new AnalyticsApi();
+            var jobId = jobId_example;  // string | jobId
+
+            try
+            { 
+                // Delete/cancel an async request for agentic virtual agent aggregates
+                apiInstance.DeleteAnalyticsAgenticvirtualagentsAggregatesJob(jobId);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling AnalyticsApi.DeleteAnalyticsAgenticvirtualagentsAggregatesJob: " + e.Message );
             }
         }
     }
@@ -926,6 +997,67 @@ namespace Example
             catch (Exception e)
             {
                 Debug.Print("Exception when calling AnalyticsApi.DeleteAnalyticsKnowledgeAggregatesJob: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **jobId** | **string**| jobId |  |
+
+### Return type
+
+void (empty response body)
+
+
+## DeleteAnalyticsKpiattributionsAggregatesJob
+
+> void DeleteAnalyticsKpiattributionsAggregatesJob (string jobId)
+
+
+Delete/cancel an async request for KPI attribution aggregates
+
+Requires ANY permissions: 
+
+* analytics:customKpiAttributionAggregate:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class DeleteAnalyticsKpiattributionsAggregatesJobExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new AnalyticsApi();
+            var jobId = jobId_example;  // string | jobId
+
+            try
+            { 
+                // Delete/cancel an async request for KPI attribution aggregates
+                apiInstance.DeleteAnalyticsKpiattributionsAggregatesJob(jobId);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling AnalyticsApi.DeleteAnalyticsKpiattributionsAggregatesJob: " + e.Message );
             }
         }
     }
@@ -1685,6 +1817,132 @@ namespace Example
 ### Return type
 
 [**AgentCopilotAsyncAggregateQueryResponse**](AgentCopilotAsyncAggregateQueryResponse)
+
+
+## GetAnalyticsAgenticvirtualagentsAggregatesJob
+
+> [**AsyncQueryStatus**](AsyncQueryStatus) GetAnalyticsAgenticvirtualagentsAggregatesJob (string jobId)
+
+
+Get status for async query for agentic virtual agent aggregates
+
+Requires ANY permissions: 
+
+* analytics:agenticVirtualAgentAggregate:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetAnalyticsAgenticvirtualagentsAggregatesJobExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new AnalyticsApi();
+            var jobId = jobId_example;  // string | jobId
+
+            try
+            { 
+                // Get status for async query for agentic virtual agent aggregates
+                AsyncQueryStatus result = apiInstance.GetAnalyticsAgenticvirtualagentsAggregatesJob(jobId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling AnalyticsApi.GetAnalyticsAgenticvirtualagentsAggregatesJob: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **jobId** | **string**| jobId |  |
+
+### Return type
+
+[**AsyncQueryStatus**](AsyncQueryStatus)
+
+
+## GetAnalyticsAgenticvirtualagentsAggregatesJobResults
+
+> [**AgenticVirtualAgentAsyncAggregateQueryResponse**](AgenticVirtualAgentAsyncAggregateQueryResponse) GetAnalyticsAgenticvirtualagentsAggregatesJobResults (string jobId, string cursor = null)
+
+
+Fetch a page of results for an async agentic virtual agent aggregates query
+
+Requires ANY permissions: 
+
+* analytics:agenticVirtualAgentAggregate:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetAnalyticsAgenticvirtualagentsAggregatesJobResultsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new AnalyticsApi();
+            var jobId = jobId_example;  // string | jobId
+            var cursor = cursor_example;  // string | Cursor token to retrieve next page (optional) 
+
+            try
+            { 
+                // Fetch a page of results for an async agentic virtual agent aggregates query
+                AgenticVirtualAgentAsyncAggregateQueryResponse result = apiInstance.GetAnalyticsAgenticvirtualagentsAggregatesJobResults(jobId, cursor);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling AnalyticsApi.GetAnalyticsAgenticvirtualagentsAggregatesJobResults: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **jobId** | **string**| jobId |  |
+| **cursor** | **string**| Cursor token to retrieve next page | [optional]  |
+
+### Return type
+
+[**AgenticVirtualAgentAsyncAggregateQueryResponse**](AgenticVirtualAgentAsyncAggregateQueryResponse)
 
 
 ## GetAnalyticsAgentutilizationsAggregatesJob
@@ -3687,6 +3945,132 @@ namespace Example
 [**KnowledgeAsyncAggregateQueryResponse**](KnowledgeAsyncAggregateQueryResponse)
 
 
+## GetAnalyticsKpiattributionsAggregatesJob
+
+> [**AsyncQueryStatus**](AsyncQueryStatus) GetAnalyticsKpiattributionsAggregatesJob (string jobId)
+
+
+Get status for async query for KPI attribution aggregates
+
+Requires ANY permissions: 
+
+* analytics:customKpiAttributionAggregate:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetAnalyticsKpiattributionsAggregatesJobExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new AnalyticsApi();
+            var jobId = jobId_example;  // string | jobId
+
+            try
+            { 
+                // Get status for async query for KPI attribution aggregates
+                AsyncQueryStatus result = apiInstance.GetAnalyticsKpiattributionsAggregatesJob(jobId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling AnalyticsApi.GetAnalyticsKpiattributionsAggregatesJob: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **jobId** | **string**| jobId |  |
+
+### Return type
+
+[**AsyncQueryStatus**](AsyncQueryStatus)
+
+
+## GetAnalyticsKpiattributionsAggregatesJobResults
+
+> [**KpiAttributionAsyncAggregateQueryResponse**](KpiAttributionAsyncAggregateQueryResponse) GetAnalyticsKpiattributionsAggregatesJobResults (string jobId, string cursor = null)
+
+
+Fetch a page of results for an async KPI attribution aggregates query
+
+Requires ANY permissions: 
+
+* analytics:customKpiAttributionAggregate:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetAnalyticsKpiattributionsAggregatesJobResultsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new AnalyticsApi();
+            var jobId = jobId_example;  // string | jobId
+            var cursor = cursor_example;  // string | Cursor token to retrieve next page (optional) 
+
+            try
+            { 
+                // Fetch a page of results for an async KPI attribution aggregates query
+                KpiAttributionAsyncAggregateQueryResponse result = apiInstance.GetAnalyticsKpiattributionsAggregatesJobResults(jobId, cursor);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling AnalyticsApi.GetAnalyticsKpiattributionsAggregatesJobResults: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **jobId** | **string**| jobId |  |
+| **cursor** | **string**| Cursor token to retrieve next page | [optional]  |
+
+### Return type
+
+[**KpiAttributionAsyncAggregateQueryResponse**](KpiAttributionAsyncAggregateQueryResponse)
+
+
 ## GetAnalyticsReportingDashboardsUser
 
 > [**DashboardUser**](DashboardUser) GetAnalyticsReportingDashboardsUser (string userId)
@@ -5401,6 +5785,130 @@ namespace Example
 [**AgentCopilotAggregateQueryResponse**](AgentCopilotAggregateQueryResponse)
 
 
+## PostAnalyticsAgenticvirtualagentsAggregatesJobs
+
+> [**AsyncQueryResponse**](AsyncQueryResponse) PostAnalyticsAgenticvirtualagentsAggregatesJobs (AgenticVirtualAgentAsyncAggregationQuery body)
+
+
+Query for agentic virtual agent aggregates asynchronously
+
+Requires ANY permissions: 
+
+* analytics:agenticVirtualAgentAggregate:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostAnalyticsAgenticvirtualagentsAggregatesJobsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new AnalyticsApi();
+            var body = new AgenticVirtualAgentAsyncAggregationQuery(); // AgenticVirtualAgentAsyncAggregationQuery | query
+
+            try
+            { 
+                // Query for agentic virtual agent aggregates asynchronously
+                AsyncQueryResponse result = apiInstance.PostAnalyticsAgenticvirtualagentsAggregatesJobs(body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling AnalyticsApi.PostAnalyticsAgenticvirtualagentsAggregatesJobs: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **body** | [**AgenticVirtualAgentAsyncAggregationQuery**](AgenticVirtualAgentAsyncAggregationQuery)| query |  |
+
+### Return type
+
+[**AsyncQueryResponse**](AsyncQueryResponse)
+
+
+## PostAnalyticsAgenticvirtualagentsAggregatesQuery
+
+> [**AgenticVirtualAgentAggregateQueryResponse**](AgenticVirtualAgentAggregateQueryResponse) PostAnalyticsAgenticvirtualagentsAggregatesQuery (AgenticVirtualAgentAggregationQuery body)
+
+
+Query for agentic virtual agent aggregates
+
+Requires ANY permissions: 
+
+* analytics:agenticVirtualAgentAggregate:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostAnalyticsAgenticvirtualagentsAggregatesQueryExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new AnalyticsApi();
+            var body = new AgenticVirtualAgentAggregationQuery(); // AgenticVirtualAgentAggregationQuery | query
+
+            try
+            { 
+                // Query for agentic virtual agent aggregates
+                AgenticVirtualAgentAggregateQueryResponse result = apiInstance.PostAnalyticsAgenticvirtualagentsAggregatesQuery(body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling AnalyticsApi.PostAnalyticsAgenticvirtualagentsAggregatesQuery: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **body** | [**AgenticVirtualAgentAggregationQuery**](AgenticVirtualAgentAggregationQuery)| query |  |
+
+### Return type
+
+[**AgenticVirtualAgentAggregateQueryResponse**](AgenticVirtualAgentAggregateQueryResponse)
+
+
 ## PostAnalyticsAgentsStatusCounts
 
 > [**AnalyticsAgentStateCountsResponse**](AnalyticsAgentStateCountsResponse) PostAnalyticsAgentsStatusCounts (AgentStateCountsRequest body, List<string> groupBy = null)
@@ -5458,7 +5966,7 @@ namespace Example
 |Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **body** | [**AgentStateCountsRequest**](AgentStateCountsRequest)| query |  |
-| **groupBy** | [**List<string>**](string)| Include to choose which groupings to count by and return. If not included it will return only counts grouped by segmentType | [optional] <br />**Values**: segmentType, presence, routingStatus, isOutOfOffice, adherenceState, scheduledActivityCategory, actualActivityCategory |
+| **groupBy** | [**List<string>**](string)| Include to choose which groupings to count by and return. If not included it will return only counts grouped by segmentType | [optional] <br />**Values**: segmentType, presence, routingStatus, isOutOfOffice, adherenceState, scheduledActivityCategory, actualActivityCategory, workitemStatusCategory, workitemAssignmentState |
 
 ### Return type
 
@@ -7219,6 +7727,130 @@ namespace Example
 [**KnowledgeAggregateQueryResponse**](KnowledgeAggregateQueryResponse)
 
 
+## PostAnalyticsKpiattributionsAggregatesJobs
+
+> [**AsyncQueryResponse**](AsyncQueryResponse) PostAnalyticsKpiattributionsAggregatesJobs (KpiAttributionAsyncAggregationQuery body)
+
+
+Query for KPI attribution aggregates asynchronously
+
+Requires ANY permissions: 
+
+* analytics:customKpiAttributionAggregate:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostAnalyticsKpiattributionsAggregatesJobsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new AnalyticsApi();
+            var body = new KpiAttributionAsyncAggregationQuery(); // KpiAttributionAsyncAggregationQuery | query
+
+            try
+            { 
+                // Query for KPI attribution aggregates asynchronously
+                AsyncQueryResponse result = apiInstance.PostAnalyticsKpiattributionsAggregatesJobs(body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling AnalyticsApi.PostAnalyticsKpiattributionsAggregatesJobs: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **body** | [**KpiAttributionAsyncAggregationQuery**](KpiAttributionAsyncAggregationQuery)| query |  |
+
+### Return type
+
+[**AsyncQueryResponse**](AsyncQueryResponse)
+
+
+## PostAnalyticsKpiattributionsAggregatesQuery
+
+> [**KpiAttributionAggregateQueryResponse**](KpiAttributionAggregateQueryResponse) PostAnalyticsKpiattributionsAggregatesQuery (KpiAttributionAggregationQuery body)
+
+
+Query for KPI attribution aggregates
+
+Requires ANY permissions: 
+
+* analytics:customKpiAttributionAggregate:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostAnalyticsKpiattributionsAggregatesQueryExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new AnalyticsApi();
+            var body = new KpiAttributionAggregationQuery(); // KpiAttributionAggregationQuery | query
+
+            try
+            { 
+                // Query for KPI attribution aggregates
+                KpiAttributionAggregateQueryResponse result = apiInstance.PostAnalyticsKpiattributionsAggregatesQuery(body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling AnalyticsApi.PostAnalyticsKpiattributionsAggregatesQuery: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **body** | [**KpiAttributionAggregationQuery**](KpiAttributionAggregationQuery)| query |  |
+
+### Return type
+
+[**KpiAttributionAggregateQueryResponse**](KpiAttributionAggregateQueryResponse)
+
+
 ## PostAnalyticsQueuesObservationsQuery
 
 > [**QueueObservationQueryResponse**](QueueObservationQueryResponse) PostAnalyticsQueuesObservationsQuery (QueueObservationQuery body)
@@ -8850,4 +9482,4 @@ namespace Example
 [**AnalyticsDataRetentionResponse**](AnalyticsDataRetentionResponse)
 
 
-_PureCloudPlatform.Client.V2 277.0.0_
+_PureCloudPlatform.Client.V2 278.0.0_

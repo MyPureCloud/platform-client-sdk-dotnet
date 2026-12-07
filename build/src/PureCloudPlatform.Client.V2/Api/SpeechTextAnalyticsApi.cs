@@ -94,7 +94,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// DeleteSpeechandtextanalyticsReprocessingJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jobId">The Id of the Reprocessing job</param>
@@ -107,7 +106,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// DeleteSpeechandtextanalyticsReprocessingJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jobId">The Id of the Reprocessing job</param>
@@ -838,7 +836,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetSpeechandtextanalyticsReprocessingJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jobId">The Id of the Reprocessing job</param>
@@ -851,7 +848,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetSpeechandtextanalyticsReprocessingJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jobId">The Id of the Reprocessing job</param>
@@ -864,7 +860,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetSpeechandtextanalyticsReprocessingJobInteractions is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jobId">The Id of the Reprocessing job</param>
@@ -877,7 +872,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetSpeechandtextanalyticsReprocessingJobInteractions is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jobId">The Id of the Reprocessing job</param>
@@ -890,7 +884,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetSpeechandtextanalyticsReprocessingJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pageSize">The page size for the listing. The max that will be returned is 100. Default is 25. (optional)</param>
@@ -906,7 +899,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetSpeechandtextanalyticsReprocessingJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pageSize">The page size for the listing. The max that will be returned is 100. Default is 25. (optional)</param>
@@ -1418,7 +1410,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// PostSpeechandtextanalyticsReprocessingJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">The ReprocessJob to create</param>
@@ -1431,7 +1422,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// PostSpeechandtextanalyticsReprocessingJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">The ReprocessJob to create</param>
@@ -1872,7 +1862,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// DeleteSpeechandtextanalyticsReprocessingJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jobId">The Id of the Reprocessing job</param>
@@ -1885,7 +1874,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// DeleteSpeechandtextanalyticsReprocessingJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jobId">The Id of the Reprocessing job</param>
@@ -2616,7 +2604,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetSpeechandtextanalyticsReprocessingJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jobId">The Id of the Reprocessing job</param>
@@ -2629,7 +2616,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetSpeechandtextanalyticsReprocessingJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jobId">The Id of the Reprocessing job</param>
@@ -2642,7 +2628,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetSpeechandtextanalyticsReprocessingJobInteractions is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jobId">The Id of the Reprocessing job</param>
@@ -2655,7 +2640,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetSpeechandtextanalyticsReprocessingJobInteractions is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jobId">The Id of the Reprocessing job</param>
@@ -2668,7 +2652,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetSpeechandtextanalyticsReprocessingJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pageSize">The page size for the listing. The max that will be returned is 100. Default is 25. (optional)</param>
@@ -2684,7 +2667,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetSpeechandtextanalyticsReprocessingJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pageSize">The page size for the listing. The max that will be returned is 100. Default is 25. (optional)</param>
@@ -3196,7 +3178,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// PostSpeechandtextanalyticsReprocessingJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">The ReprocessJob to create</param>
@@ -3209,7 +3190,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// PostSpeechandtextanalyticsReprocessingJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">The ReprocessJob to create</param>
@@ -4279,7 +4259,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Delete a Speech &amp; Text Analytics Reprocessing job by Id 
         /// 
-        /// DeleteSpeechandtextanalyticsReprocessingJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jobId">The Id of the Reprocessing job</param>
@@ -4293,7 +4272,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Delete a Speech &amp; Text Analytics Reprocessing job by Id 
         /// 
-        /// DeleteSpeechandtextanalyticsReprocessingJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jobId">The Id of the Reprocessing job</param>
@@ -4381,7 +4359,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Delete a Speech &amp; Text Analytics Reprocessing job by Id 
         /// 
-        /// DeleteSpeechandtextanalyticsReprocessingJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jobId">The Id of the Reprocessing job</param>
@@ -4396,7 +4373,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Delete a Speech &amp; Text Analytics Reprocessing job by Id 
         /// 
-        /// DeleteSpeechandtextanalyticsReprocessingJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jobId">The Id of the Reprocessing job</param>
@@ -10316,7 +10292,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Get a Speech &amp; Text Analytics reprocess job by id 
         /// 
-        /// GetSpeechandtextanalyticsReprocessingJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jobId">The Id of the Reprocessing job</param>
@@ -10331,7 +10306,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Get a Speech &amp; Text Analytics reprocess job by id 
         /// 
-        /// GetSpeechandtextanalyticsReprocessingJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jobId">The Id of the Reprocessing job</param>
@@ -10419,7 +10393,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Get a Speech &amp; Text Analytics reprocess job by id 
         /// 
-        /// GetSpeechandtextanalyticsReprocessingJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jobId">The Id of the Reprocessing job</param>
@@ -10435,7 +10408,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Get a Speech &amp; Text Analytics reprocess job by id 
         /// 
-        /// GetSpeechandtextanalyticsReprocessingJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jobId">The Id of the Reprocessing job</param>
@@ -10525,7 +10497,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Get a Speech &amp; Text Analytics Reprocessing interactions statuses by job id 
         /// 
-        /// GetSpeechandtextanalyticsReprocessingJobInteractions is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jobId">The Id of the Reprocessing job</param>
@@ -10540,7 +10511,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Get a Speech &amp; Text Analytics Reprocessing interactions statuses by job id 
         /// 
-        /// GetSpeechandtextanalyticsReprocessingJobInteractions is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jobId">The Id of the Reprocessing job</param>
@@ -10628,7 +10598,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Get a Speech &amp; Text Analytics Reprocessing interactions statuses by job id 
         /// 
-        /// GetSpeechandtextanalyticsReprocessingJobInteractions is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jobId">The Id of the Reprocessing job</param>
@@ -10644,7 +10613,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Get a Speech &amp; Text Analytics Reprocessing interactions statuses by job id 
         /// 
-        /// GetSpeechandtextanalyticsReprocessingJobInteractions is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jobId">The Id of the Reprocessing job</param>
@@ -10734,7 +10702,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Get the list of Speech &amp; Text Analytics reprocess jobs 
         /// 
-        /// GetSpeechandtextanalyticsReprocessingJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pageSize">The page size for the listing. The max that will be returned is 100. Default is 25. (optional)</param>
@@ -10752,7 +10719,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Get the list of Speech &amp; Text Analytics reprocess jobs 
         /// 
-        /// GetSpeechandtextanalyticsReprocessingJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pageSize">The page size for the listing. The max that will be returned is 100. Default is 25. (optional)</param>
@@ -10843,7 +10809,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Get the list of Speech &amp; Text Analytics reprocess jobs 
         /// 
-        /// GetSpeechandtextanalyticsReprocessingJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pageSize">The page size for the listing. The max that will be returned is 100. Default is 25. (optional)</param>
@@ -10862,7 +10827,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Get the list of Speech &amp; Text Analytics reprocess jobs 
         /// 
-        /// GetSpeechandtextanalyticsReprocessingJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pageSize">The page size for the listing. The max that will be returned is 100. Default is 25. (optional)</param>
@@ -15130,7 +15094,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Create a Speech &amp; Text Analytics reprocess job. 
         /// 
-        /// PostSpeechandtextanalyticsReprocessingJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">The ReprocessJob to create</param>
@@ -15145,7 +15108,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Create a Speech &amp; Text Analytics reprocess job. 
         /// 
-        /// PostSpeechandtextanalyticsReprocessingJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">The ReprocessJob to create</param>
@@ -15238,7 +15200,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Create a Speech &amp; Text Analytics reprocess job. 
         /// 
-        /// PostSpeechandtextanalyticsReprocessingJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">The ReprocessJob to create</param>
@@ -15254,7 +15215,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Create a Speech &amp; Text Analytics reprocess job. 
         /// 
-        /// PostSpeechandtextanalyticsReprocessingJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">The ReprocessJob to create</param>

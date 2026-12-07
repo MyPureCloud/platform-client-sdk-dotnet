@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -119,12 +120,14 @@ namespace PureCloudPlatform.Client.V2.Model
         /// </summary>
         /// <param name="SpeakTo">Determines to whom the initiating participant is requesting to speak. Defaults to DESTINATION (required).</param>
         /// <param name="ConsultingUserId">The user ID of the person who wants to talk before completing the transfer. Could be the same of the context user ID.</param>
+        /// <param name="AgentIndicatedAddress">The agent indicated address of the transfer initiator. May override the address depending on trunk address priority..</param>
         /// <param name="ContactId">The external contact id. (required).</param>
         /// <param name="PhoneType">The external contact phone type. (required).</param>
-        public ConsultTransferToExternalContact(SpeakToEnum? SpeakTo = null, string ConsultingUserId = null, string ContactId = null, PhoneTypeEnum? PhoneType = null)
+        public ConsultTransferToExternalContact(SpeakToEnum? SpeakTo = null, string ConsultingUserId = null, string AgentIndicatedAddress = null, string ContactId = null, PhoneTypeEnum? PhoneType = null)
         {
             this.SpeakTo = SpeakTo;
             this.ConsultingUserId = ConsultingUserId;
+            this.AgentIndicatedAddress = AgentIndicatedAddress;
             this.ContactId = ContactId;
             this.PhoneType = PhoneType;
             
@@ -140,6 +143,15 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <value>The user ID of the person who wants to talk before completing the transfer. Could be the same of the context user ID</value>
         [DataMember(Name="consultingUserId", EmitDefaultValue=false)]
         public string ConsultingUserId { get; set; }
+
+
+
+        /// <summary>
+        /// The agent indicated address of the transfer initiator. May override the address depending on trunk address priority.
+        /// </summary>
+        /// <value>The agent indicated address of the transfer initiator. May override the address depending on trunk address priority.</value>
+        [DataMember(Name="agentIndicatedAddress", EmitDefaultValue=false)]
+        public string AgentIndicatedAddress { get; set; }
 
 
 
@@ -164,6 +176,7 @@ namespace PureCloudPlatform.Client.V2.Model
 
             sb.Append("  SpeakTo: ").Append(SpeakTo).Append("\n");
             sb.Append("  ConsultingUserId: ").Append(ConsultingUserId).Append("\n");
+            sb.Append("  AgentIndicatedAddress: ").Append(AgentIndicatedAddress).Append("\n");
             sb.Append("  ContactId: ").Append(ContactId).Append("\n");
             sb.Append("  PhoneType: ").Append(PhoneType).Append("\n");
             sb.Append("}\n");
@@ -217,6 +230,11 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.ConsultingUserId.Equals(other.ConsultingUserId)
                 ) &&
                 (
+                    this.AgentIndicatedAddress == other.AgentIndicatedAddress ||
+                    this.AgentIndicatedAddress != null &&
+                    this.AgentIndicatedAddress.Equals(other.AgentIndicatedAddress)
+                ) &&
+                (
                     this.ContactId == other.ContactId ||
                     this.ContactId != null &&
                     this.ContactId.Equals(other.ContactId)
@@ -244,6 +262,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.ConsultingUserId != null)
                     hash = hash * 59 + this.ConsultingUserId.GetHashCode();
+
+                if (this.AgentIndicatedAddress != null)
+                    hash = hash * 59 + this.AgentIndicatedAddress.GetHashCode();
 
                 if (this.ContactId != null)
                     hash = hash * 59 + this.ContactId.GetHashCode();

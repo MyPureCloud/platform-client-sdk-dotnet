@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -56,14 +57,16 @@ namespace PureCloudPlatform.Client.V2.Model
         /// </summary>
         /// <param name="TransferType">The type of transfer to perform. Attended, where the initiating agent maintains ownership of the conversation until the intended recipient accepts the transfer, or Unattended, where the initiating agent immediately disconnects. Default is Unattended..</param>
         /// <param name="KeepInternalMessageAlive">If true, the digital internal message will NOT be terminated..</param>
+        /// <param name="AgentIndicatedAddress">The agent indicated address of the transfer initiator. May override the address depending on trunk address priority. Only available for call conversations..</param>
         /// <param name="UserId">The id of the internal user..</param>
         /// <param name="UserName">The userName (like user’s email) of the internal user..</param>
         /// <param name="UserDisplayName">The name of the internal user..</param>
         /// <param name="Voicemail">If true, transfer to the voicemail inbox of the participant that is being replaced..</param>
-        public TransferToAgentRequest(TransferTypeEnum? TransferType = null, bool? KeepInternalMessageAlive = null, string UserId = null, string UserName = null, string UserDisplayName = null, bool? Voicemail = null)
+        public TransferToAgentRequest(TransferTypeEnum? TransferType = null, bool? KeepInternalMessageAlive = null, string AgentIndicatedAddress = null, string UserId = null, string UserName = null, string UserDisplayName = null, bool? Voicemail = null)
         {
             this.TransferType = TransferType;
             this.KeepInternalMessageAlive = KeepInternalMessageAlive;
+            this.AgentIndicatedAddress = AgentIndicatedAddress;
             this.UserId = UserId;
             this.UserName = UserName;
             this.UserDisplayName = UserDisplayName;
@@ -81,6 +84,15 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <value>If true, the digital internal message will NOT be terminated.</value>
         [DataMember(Name="keepInternalMessageAlive", EmitDefaultValue=false)]
         public bool? KeepInternalMessageAlive { get; set; }
+
+
+
+        /// <summary>
+        /// The agent indicated address of the transfer initiator. May override the address depending on trunk address priority. Only available for call conversations.
+        /// </summary>
+        /// <value>The agent indicated address of the transfer initiator. May override the address depending on trunk address priority. Only available for call conversations.</value>
+        [DataMember(Name="agentIndicatedAddress", EmitDefaultValue=false)]
+        public string AgentIndicatedAddress { get; set; }
 
 
 
@@ -130,6 +142,7 @@ namespace PureCloudPlatform.Client.V2.Model
 
             sb.Append("  TransferType: ").Append(TransferType).Append("\n");
             sb.Append("  KeepInternalMessageAlive: ").Append(KeepInternalMessageAlive).Append("\n");
+            sb.Append("  AgentIndicatedAddress: ").Append(AgentIndicatedAddress).Append("\n");
             sb.Append("  UserId: ").Append(UserId).Append("\n");
             sb.Append("  UserName: ").Append(UserName).Append("\n");
             sb.Append("  UserDisplayName: ").Append(UserDisplayName).Append("\n");
@@ -185,6 +198,11 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.KeepInternalMessageAlive.Equals(other.KeepInternalMessageAlive)
                 ) &&
                 (
+                    this.AgentIndicatedAddress == other.AgentIndicatedAddress ||
+                    this.AgentIndicatedAddress != null &&
+                    this.AgentIndicatedAddress.Equals(other.AgentIndicatedAddress)
+                ) &&
+                (
                     this.UserId == other.UserId ||
                     this.UserId != null &&
                     this.UserId.Equals(other.UserId)
@@ -222,6 +240,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.KeepInternalMessageAlive != null)
                     hash = hash * 59 + this.KeepInternalMessageAlive.GetHashCode();
+
+                if (this.AgentIndicatedAddress != null)
+                    hash = hash * 59 + this.AgentIndicatedAddress.GetHashCode();
 
                 if (this.UserId != null)
                     hash = hash * 59 + this.UserId.GetHashCode();

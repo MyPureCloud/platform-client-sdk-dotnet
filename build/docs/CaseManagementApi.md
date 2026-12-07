@@ -39,6 +39,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PatchCasemanagementCaseExternalid**](#PatchCasemanagementCaseExternalid) | **Patch** /api/v2/casemanagement/cases/{caseId}/externalid | Update the external identifier of a Case. |
 | [**PatchCasemanagementCaseOwner**](#PatchCasemanagementCaseOwner) | **Patch** /api/v2/casemanagement/cases/{caseId}/owner | Update the ownerId of a Case |
 | [**PatchCasemanagementCasePriority**](#PatchCasemanagementCasePriority) | **Patch** /api/v2/casemanagement/cases/{caseId}/priority | Update priority of a Case. |
+| [**PatchCasemanagementCaseStage**](#PatchCasemanagementCaseStage) | **Patch** /api/v2/casemanagement/cases/{caseId}/stages/{stageId} | Update the attributes of a Stage. |
 | [**PatchCasemanagementCaseSummary**](#PatchCasemanagementCaseSummary) | **Patch** /api/v2/casemanagement/cases/{caseId}/summary | Update summary of a Case. |
 | [**PatchCasemanagementCaseplan**](#PatchCasemanagementCaseplan) | **Patch** /api/v2/casemanagement/caseplans/{caseplanId} | Update the attributes of a Caseplan. |
 | [**PatchCasemanagementCaseplanStageplan**](#PatchCasemanagementCaseplanStageplan) | **Patch** /api/v2/casemanagement/caseplans/{caseplanId}/stageplans/{stageplanId} | Update the attributes of a Stageplan. |
@@ -2215,6 +2216,74 @@ namespace Example
 [**Case**](Case)
 
 
+## PatchCasemanagementCaseStage
+
+> [**Stage**](Stage) PatchCasemanagementCaseStage (string caseId, string stageId, StageUpdate body)
+
+
+Update the attributes of a Stage.
+
+PatchCasemanagementCaseStage is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+
+Requires ANY permissions: 
+
+* caseManagement:stage:edit
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PatchCasemanagementCaseStageExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new CaseManagementApi();
+            var caseId = caseId_example;  // string | Case identifier.
+            var stageId = stageId_example;  // string | Stage identifier.
+            var body = new StageUpdate(); // StageUpdate | Stage update.
+
+            try
+            { 
+                // Update the attributes of a Stage.
+                Stage result = apiInstance.PatchCasemanagementCaseStage(caseId, stageId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling CaseManagementApi.PatchCasemanagementCaseStage: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **caseId** | **string**| Case identifier. |  |
+| **stageId** | **string**| Stage identifier. |  |
+| **body** | [**StageUpdate**](StageUpdate)| Stage update. |  |
+
+### Return type
+
+[**Stage**](Stage)
+
+
 ## PatchCasemanagementCaseSummary
 
 > [**Case**](Case) PatchCasemanagementCaseSummary (string caseId, CaseSummaryUpdate body)
@@ -3427,4 +3496,4 @@ namespace Example
 [**IntakeSettingsListing**](IntakeSettingsListing)
 
 
-_PureCloudPlatform.Client.V2 277.0.0_
+_PureCloudPlatform.Client.V2 278.0.0_

@@ -2,12 +2,13 @@
 
 ## ININ.PureCloudApi.Model.WebEventRequest
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
 |------------ | ------------- | ------------- | -------------|
 | **CustomerCookieId** | **string** | A UUID representing the customer making the request. | |
-| **EventName** | **string** | Represents the action the customer performed. Event types are created for each unique event name and can be faceted on in segment and outcome conditions. A valid event name must only contain alphanumeric characters and underscores. A good event name is typically an object followed by the action performed in past tense, e.g. page_viewed, order_completed, user_registered. | |
+| **EventName** | **string** | Represents the action the customer performed. Event types are created for each unique event name and can be faceted on in segment conditions. A valid event name must only contain alphanumeric characters and underscores. A good event name is typically an object followed by the action performed in past tense, e.g. page_viewed, order_completed, user_registered. | |
 | **Page** | [**RequestPage**](RequestPage) | The webpage where the user interaction occurred. | |
 | **UserAgentString** | **string** | Override for HTTP User-Agent string from request header (see https://tools.ietf.org/html/rfc1945#section-10.15). | [optional] |
 | **Browser** | [**WebEventBrowser**](WebEventBrowser) | Customer&#39;s browser. | [optional] |
@@ -22,4 +23,4 @@
 
 
 
-_PureCloudPlatform.Client.V2 277.0.0_
+_PureCloudPlatform.Client.V2 278.0.0_

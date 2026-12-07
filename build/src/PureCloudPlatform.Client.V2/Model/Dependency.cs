@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -229,6 +230,12 @@ namespace PureCloudPlatform.Client.V2.Model
             /// </summary>
             [EnumMember(Value = "EXTERNALMCPSERVERINTEGRATION")]
             Externalmcpserverintegration,
+            
+            /// <summary>
+            /// Enum Externalmcptool for "EXTERNALMCPTOOL"
+            /// </summary>
+            [EnumMember(Value = "EXTERNALMCPTOOL")]
+            Externalmcptool,
             
             /// <summary>
             /// Enum File for "FILE"

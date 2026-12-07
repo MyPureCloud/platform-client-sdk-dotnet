@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.EvaluationQuestionScore
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -16,7 +17,8 @@
 | **Comments** | **string** | Comments from the evaluator specific to this question | [optional] |
 | **AiAnswer** | [**AiAnswer**](AiAnswer) | Suggested AI answer | [optional] |
 | **MultipleSelectQuestionOptionScores** | [**List&lt;EvaluationQuestionScore&gt;**](EvaluationQuestionScore) | Only applicable to Multiple Select questions. Scores corresponding to the options of Multiple Select questions. | [optional] |
+| **AutomatedAnswer** | [**AutomatedAnswer**](AutomatedAnswer) | Automated answer selected by the system | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 277.0.0_
+_PureCloudPlatform.Client.V2 278.0.0_

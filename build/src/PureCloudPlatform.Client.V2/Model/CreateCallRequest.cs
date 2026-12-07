@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -24,6 +25,7 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="PhoneNumber">The phone number to dial..</param>
         /// <param name="CallerId">The caller id phone number for this outbound call..</param>
         /// <param name="CallerIdName">The caller id name for this outbound call..</param>
+        /// <param name="AgentIndicatedAddress">The caller id for this outbound call when the agent indicated override is configured..</param>
         /// <param name="CallFromQueueId">The queue ID to call on behalf of..</param>
         /// <param name="CallQueueId">The queue ID to call..</param>
         /// <param name="CallUserId">The user ID to call..</param>
@@ -37,11 +39,12 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="UuiData">User to User Information (UUI) data managed by SIP session application..</param>
         /// <param name="ExternalContactId">The external contact with which to associate the call..</param>
         /// <param name="Label">An optional label that categorizes the conversation.  Max-utilization settings can be configured at a per-label level.</param>
-        public CreateCallRequest(string PhoneNumber = null, string CallerId = null, string CallerIdName = null, string CallFromQueueId = null, string CallQueueId = null, string CallUserId = null, int? Priority = null, Dictionary<string, string> Attributes = null, string LanguageId = null, List<string> RoutingSkillsIds = null, string RoutingSkillExpression = null, List<string> ConversationIds = null, List<Destination> Participants = null, string UuiData = null, string ExternalContactId = null, string Label = null)
+        public CreateCallRequest(string PhoneNumber = null, string CallerId = null, string CallerIdName = null, string AgentIndicatedAddress = null, string CallFromQueueId = null, string CallQueueId = null, string CallUserId = null, int? Priority = null, Dictionary<string, string> Attributes = null, string LanguageId = null, List<string> RoutingSkillsIds = null, string RoutingSkillExpression = null, List<string> ConversationIds = null, List<Destination> Participants = null, string UuiData = null, string ExternalContactId = null, string Label = null)
         {
             this.PhoneNumber = PhoneNumber;
             this.CallerId = CallerId;
             this.CallerIdName = CallerIdName;
+            this.AgentIndicatedAddress = AgentIndicatedAddress;
             this.CallFromQueueId = CallFromQueueId;
             this.CallQueueId = CallQueueId;
             this.CallUserId = CallUserId;
@@ -84,6 +87,15 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <value>The caller id name for this outbound call.</value>
         [DataMember(Name="callerIdName", EmitDefaultValue=false)]
         public string CallerIdName { get; set; }
+
+
+
+        /// <summary>
+        /// The caller id for this outbound call when the agent indicated override is configured.
+        /// </summary>
+        /// <value>The caller id for this outbound call when the agent indicated override is configured.</value>
+        [DataMember(Name="agentIndicatedAddress", EmitDefaultValue=false)]
+        public string AgentIndicatedAddress { get; set; }
 
 
 
@@ -215,6 +227,7 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  PhoneNumber: ").Append(PhoneNumber).Append("\n");
             sb.Append("  CallerId: ").Append(CallerId).Append("\n");
             sb.Append("  CallerIdName: ").Append(CallerIdName).Append("\n");
+            sb.Append("  AgentIndicatedAddress: ").Append(AgentIndicatedAddress).Append("\n");
             sb.Append("  CallFromQueueId: ").Append(CallFromQueueId).Append("\n");
             sb.Append("  CallQueueId: ").Append(CallQueueId).Append("\n");
             sb.Append("  CallUserId: ").Append(CallUserId).Append("\n");
@@ -282,6 +295,11 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.CallerIdName == other.CallerIdName ||
                     this.CallerIdName != null &&
                     this.CallerIdName.Equals(other.CallerIdName)
+                ) &&
+                (
+                    this.AgentIndicatedAddress == other.AgentIndicatedAddress ||
+                    this.AgentIndicatedAddress != null &&
+                    this.AgentIndicatedAddress.Equals(other.AgentIndicatedAddress)
                 ) &&
                 (
                     this.CallFromQueueId == other.CallFromQueueId ||
@@ -369,6 +387,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.CallerIdName != null)
                     hash = hash * 59 + this.CallerIdName.GetHashCode();
+
+                if (this.AgentIndicatedAddress != null)
+                    hash = hash * 59 + this.AgentIndicatedAddress.GetHashCode();
 
                 if (this.CallFromQueueId != null)
                     hash = hash * 59 + this.CallFromQueueId.GetHashCode();

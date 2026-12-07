@@ -5,7 +5,7 @@ Platform API Client SDK - .NET
 
 Documentation can be found at https://mypurecloud.github.io/platform-client-sdk-dotnet/
 
-Documentation version PureCloudPlatform.Client.V2 277.0.0
+Documentation version PureCloudPlatform.Client.V2 278.0.0
 
 ## Install Using nuget
 
@@ -179,6 +179,140 @@ Then call the _PostToken_ extension method of _ApiClient_, leaving the redirect 
 var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
   "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo");
 Console.WriteLine("Access token=" + accessTokenInfo.AccessToken);
+```
+
+### Polymorphism in SDK
+
+#### OneOf Union Types
+
+"OneOf" models have been introduced in the Platform API Swagger specification.
+
+These models are represented as an interface (abstract class) - i.e. the model is one of the class variants which implement this interface.
+
+OneOf Models: 
+* AgenticVirtualAgentStructuredCondition (one-of parent) is one of the following classes: AgenticVirtualAgentStructuredRule, AgenticVirtualAgentStructuredConditionGroup or AgenticVirtualAgentStructuredConditionOutdatedSdkVersion
+
+* AgenticVirtualAgentStructuredOutputCondition (one-of parent) is one of the following classes: AgenticVirtualAgentStructuredOutputRule, AgenticVirtualAgentStructuredOutputConditionGroup or AgenticVirtualAgentStructuredOutputConditionOutdatedSdkVersion
+
+
+The following patterns can be used to determine the concrete type of a one-of value:
+```csharp
+condition = model.Condition
+
+switch (condition)
+{
+    case AgenticVirtualAgentStructuredRule childRule:
+        // use childRule
+        // Handle a rule
+        break;
+
+    case AgenticVirtualAgentStructuredConditionGroup childGroup:
+        // use childGroup
+        // Handle a condition group
+        break;
+
+    case AgenticVirtualAgentStructuredConditionOutdatedSdkVersion childOutdatedSdkVersion:
+        // use childOutdatedSdkVersion
+        // Handle an outdated SDK version condition
+        break;
+}
+
+// or:
+
+if (condition is AgenticVirtualAgentStructuredRule childRule) {
+    // Handle a rule
+    Console.WriteLine(childRule.Name);
+} else if (condition is AgenticVirtualAgentStructuredConditionGroup childGroup) {
+    // Handle a condition group
+    Console.WriteLine(childGroup.Group);
+} else if (condition is childOutdatedSdkVersion childOutdatedSdkVersion) {
+    // Handle an outdated SDK version condition
+    Console.WriteLine("Outdated Sdk Version");
+}
+```
+
+It can also be used to verify the one-of parent type of a one-of value:
+```csharp
+switch (condition)
+{
+    case AgenticVirtualAgentStructuredCondition childCondition:
+        // use childCondition
+        // condition is one of the supported AgenticVirtualAgentStructuredCondition types
+        break;
+}
+
+// or:
+
+if (condition is AgenticVirtualAgentStructuredCondition childCondition) {
+    // condition is one of the supported AgenticVirtualAgentStructuredCondition types
+}
+```
+
+#### Discriminator
+
+Models with discriminator (polymorphism) have been introduced in the Platform API Swagger specification.
+
+These models are represented as a parent class (which uses one of its properties as a discriminator) and their children.
+
+Discriminator Models: 
+* AgenticVirtualAgentEventSettings is the parent class of the following classes: AgenticVirtualAgentEscalationEventSettings ("Escalation"), AgenticVirtualAgentGuardrailsSettings ("Guardrails"), AgenticVirtualAgentUserExitEventSettings ("UserExit") and AgenticVirtualAgentEventSettingsOutdatedSdkVersion (default)
+
+* AgenticVirtualAgentInputValidation is the parent class of the following classes: AgenticVirtualAgentPythonInputValidation ("Python"), AgenticVirtualAgentStructuredInputValidation ("Structured") and AgenticVirtualAgentInputValidationOutdatedSdkVersion (default)
+
+* AgenticVirtualAgentTool is the parent class of the following classes: AgenticVirtualAgentDataActionTool ("DataAction"), AgenticVirtualAgentExternalA2AServerTool ("ExternalA2AServer"), AgenticVirtualAgentKnowledgeBaseTool ("KnowledgeBase"), AgenticVirtualAgentKnowledgeSettingTool ("KnowledgeSetting"), AgenticVirtualAgentMcpTool ("MCP") and AgenticVirtualAgentToolOutdatedSdkVersion (default)
+
+* AgenticVirtualAgentToolOutputInstruction is the parent class of the following classes: AgenticVirtualAgentPythonOutputInstruction ("Python"), AgenticVirtualAgentStructuredOutputInstruction ("Structured") and AgenticVirtualAgentToolOutputInstructionOutdatedSdkVersion (default)
+
+* ListValues is the parent class of the following classes: DynamicListValues ("Dynamic"), StaticListValues ("Static") and ListValuesOutdatedSdkVersion (default)
+
+
+The following patterns can be used to determine the concrete type of the value:
+```csharp
+eventSettings = model.EventSettings
+
+switch (eventSettings)
+{
+    case AgenticVirtualAgentGuardrailsSettings childGuardrails:
+        // use childGuardrails
+        // Handle guardrails settings
+        break;
+
+    case AgenticVirtualAgentEscalationEventSettings childEscalation:
+        // use childEscalation
+        // Handle escalation settings
+        break;
+
+    ...
+}
+
+// or:
+
+if (eventSettings is AgenticVirtualAgentGuardrailsSettings childGuardrails) {
+    // Handle guardrails settings
+    Console.WriteLine(childGuardrails.Type);
+} else if (eventSettings is AgenticVirtualAgentEscalationEventSettings childEscalation) {
+    // Handle escalation settings
+    Console.WriteLine(childEscalation.Type);
+} else if (...) {
+    ...
+}
+```
+
+Because discriminator child classes inherit from the parent class, they are also instances of the parent class:
+```csharp
+switch (eventSettings)
+{
+    case AgenticVirtualAgentEventSettings childEventSettings:
+        // use childEventSettings
+        // eventSettings is one of the supported AgenticVirtualAgentEventSettings types
+        break;
+}
+
+// or:
+
+if (eventSettings is AgenticVirtualAgentEventSettings childEventSettings) {
+    // eventSettings is one of the supported AgenticVirtualAgentEventSettings types
+}
 ```
 
 ### Making Requests

@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -89,13 +90,15 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="Aggregate">How to aggregate the given element, defaults to CustomerCount.</param>
         /// <param name="DisplayLabel">A display label for the metric.</param>
         /// <param name="Attribute">Attribute name.</param>
-        public JourneyViewChartMetric(string Id = null, string ElementId = null, AggregateEnum? Aggregate = null, string DisplayLabel = null, string Attribute = null)
+        /// <param name="IsSecondaryAxis">If true, this metric is plotted on the secondary (right) Y-axis.</param>
+        public JourneyViewChartMetric(string Id = null, string ElementId = null, AggregateEnum? Aggregate = null, string DisplayLabel = null, string Attribute = null, bool? IsSecondaryAxis = null)
         {
             this.Id = Id;
             this.ElementId = ElementId;
             this.Aggregate = Aggregate;
             this.DisplayLabel = DisplayLabel;
             this.Attribute = Attribute;
+            this.IsSecondaryAxis = IsSecondaryAxis;
             
         }
         
@@ -138,6 +141,15 @@ namespace PureCloudPlatform.Client.V2.Model
         public string Attribute { get; set; }
 
 
+
+        /// <summary>
+        /// If true, this metric is plotted on the secondary (right) Y-axis
+        /// </summary>
+        /// <value>If true, this metric is plotted on the secondary (right) Y-axis</value>
+        [DataMember(Name="isSecondaryAxis", EmitDefaultValue=false)]
+        public bool? IsSecondaryAxis { get; set; }
+
+
         /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
@@ -152,6 +164,7 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  Aggregate: ").Append(Aggregate).Append("\n");
             sb.Append("  DisplayLabel: ").Append(DisplayLabel).Append("\n");
             sb.Append("  Attribute: ").Append(Attribute).Append("\n");
+            sb.Append("  IsSecondaryAxis: ").Append(IsSecondaryAxis).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -216,6 +229,11 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.Attribute == other.Attribute ||
                     this.Attribute != null &&
                     this.Attribute.Equals(other.Attribute)
+                ) &&
+                (
+                    this.IsSecondaryAxis == other.IsSecondaryAxis ||
+                    this.IsSecondaryAxis != null &&
+                    this.IsSecondaryAxis.Equals(other.IsSecondaryAxis)
                 );
         }
 
@@ -244,6 +262,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.Attribute != null)
                     hash = hash * 59 + this.Attribute.GetHashCode();
+
+                if (this.IsSecondaryAxis != null)
+                    hash = hash * 59 + this.IsSecondaryAxis.GetHashCode();
 
                 return hash;
             }

@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -36,6 +37,15 @@ namespace PureCloudPlatform.Client.V2.Model
         public string Id { get; private set; }
 
 
+
+        /// <summary>
+        /// Facebook Login for Business configuration ID used to launch Embedded Signup v4.
+        /// </summary>
+        /// <value>Facebook Login for Business configuration ID used to launch Embedded Signup v4.</value>
+        [DataMember(Name="configurationId", EmitDefaultValue=false)]
+        public string ConfigurationId { get; private set; }
+
+
         /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
@@ -46,6 +56,7 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("class FacebookAppCredentials {\n");
 
             sb.Append("  Id: ").Append(Id).Append("\n");
+            sb.Append("  ConfigurationId: ").Append(ConfigurationId).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -90,6 +101,11 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.Id == other.Id ||
                     this.Id != null &&
                     this.Id.Equals(other.Id)
+                ) &&
+                (
+                    this.ConfigurationId == other.ConfigurationId ||
+                    this.ConfigurationId != null &&
+                    this.ConfigurationId.Equals(other.ConfigurationId)
                 );
         }
 
@@ -106,6 +122,9 @@ namespace PureCloudPlatform.Client.V2.Model
                 // Suitable nullity checks etc, of course :)
                 if (this.Id != null)
                     hash = hash * 59 + this.Id.GetHashCode();
+
+                if (this.ConfigurationId != null)
+                    hash = hash * 59 + this.ConfigurationId.GetHashCode();
 
                 return hash;
             }

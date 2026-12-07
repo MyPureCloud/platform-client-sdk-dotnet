@@ -8,12 +8,13 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
 {
     /// <summary>
-    /// The icon for the launcher button
+    /// An icon used in messenger configuration
     /// </summary>
     [DataContract]
     public partial class Icon :  IEquatable<Icon>
@@ -21,7 +22,7 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Icon" /> class.
         /// </summary>
-        /// <param name="Url">Icon URL for the launcher button.</param>
+        /// <param name="Url">URL for the icon image.</param>
         public Icon(string Url = null)
         {
             this.Url = Url;
@@ -31,9 +32,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
         /// <summary>
-        /// Icon URL for the launcher button
+        /// URL for the icon image
         /// </summary>
-        /// <value>Icon URL for the launcher button</value>
+        /// <value>URL for the icon image</value>
         [DataMember(Name="url", EmitDefaultValue=false)]
         public string Url { get; set; }
 

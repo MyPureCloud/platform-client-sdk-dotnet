@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -76,6 +77,15 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
         /// <summary>
+        /// The Authentication Methods References (amr, RFC 8176) that produced this token. Typical values are \&quot;pwd\&quot; for a native password login, \&quot;fed\&quot; for a federated SSO sign-in, and \&quot;mfa\&quot; when a second factor was completed. Empty for tokens that were not issued through user authentication (e.g. the client credentials grant).
+        /// </summary>
+        /// <value>The Authentication Methods References (amr, RFC 8176) that produced this token. Typical values are \&quot;pwd\&quot; for a native password login, \&quot;fed\&quot; for a federated SSO sign-in, and \&quot;mfa\&quot; when a second factor was completed. Empty for tokens that were not issued through user authentication (e.g. the client credentials grant).</value>
+        [DataMember(Name="amr", EmitDefaultValue=false)]
+        public List<string> Amr { get; private set; }
+
+
+
+        /// <summary>
         /// Gets or Sets OAuthClient
         /// </summary>
         [DataMember(Name="OAuthClient", EmitDefaultValue=false)]
@@ -96,6 +106,7 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  AuthorizedScope: ").Append(AuthorizedScope).Append("\n");
             sb.Append("  ClonedUser: ").Append(ClonedUser).Append("\n");
             sb.Append("  DateTokenIdles: ").Append(DateTokenIdles).Append("\n");
+            sb.Append("  Amr: ").Append(Amr).Append("\n");
             sb.Append("  OAuthClient: ").Append(OAuthClient).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -163,6 +174,11 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.DateTokenIdles.Equals(other.DateTokenIdles)
                 ) &&
                 (
+                    this.Amr == other.Amr ||
+                    this.Amr != null &&
+                    this.Amr.SequenceEqual(other.Amr)
+                ) &&
+                (
                     this.OAuthClient == other.OAuthClient ||
                     this.OAuthClient != null &&
                     this.OAuthClient.Equals(other.OAuthClient)
@@ -194,6 +210,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.DateTokenIdles != null)
                     hash = hash * 59 + this.DateTokenIdles.GetHashCode();
+
+                if (this.Amr != null)
+                    hash = hash * 59 + this.Amr.GetHashCode();
 
                 if (this.OAuthClient != null)
                     hash = hash * 59 + this.OAuthClient.GetHashCode();

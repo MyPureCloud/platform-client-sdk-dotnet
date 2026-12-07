@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.TestExecutionOperationResult
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -11,7 +12,8 @@
 | **Success** | **bool?** | Indicated whether or not the operation was successful | [optional] |
 | **Result** | **Object** | The result of the operation | [optional] |
 | **Error** | [**ErrorBody**](ErrorBody) | Error that occurred during the operation | [optional] |
+| **DurationMs** | **long?** | Time in milliseconds taken to execute this step | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 277.0.0_
+_PureCloudPlatform.Client.V2 278.0.0_

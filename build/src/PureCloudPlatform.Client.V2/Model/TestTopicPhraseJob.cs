@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -62,8 +63,8 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="CreatedBy">CreatedBy.</param>
         /// <param name="DateCreated">Date time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss[.mmm]Z.</param>
         /// <param name="DateModified">Date time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss[.mmm]Z.</param>
-        /// <param name="ProcessedTranscriptsCount">ProcessedTranscriptsCount.</param>
-        /// <param name="MatchedTranscriptsCount">MatchedTranscriptsCount.</param>
+        /// <param name="ProcessedTranscriptsCount">Total count of transcripts processed. 0 until the job is completed.</param>
+        /// <param name="MatchedTranscriptsCount">Count of transcripts that matched the phrase. 0 until the job is completed.</param>
         public TestTopicPhraseJob(StateEnum? State = null, AddressableEntityRef CreatedBy = null, DateTime? DateCreated = null, DateTime? DateModified = null, int? ProcessedTranscriptsCount = null, int? MatchedTranscriptsCount = null)
         {
             this.State = State;
@@ -115,16 +116,18 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
         /// <summary>
-        /// Gets or Sets ProcessedTranscriptsCount
+        /// Total count of transcripts processed. 0 until the job is completed
         /// </summary>
+        /// <value>Total count of transcripts processed. 0 until the job is completed</value>
         [DataMember(Name="processedTranscriptsCount", EmitDefaultValue=false)]
         public int? ProcessedTranscriptsCount { get; set; }
 
 
 
         /// <summary>
-        /// Gets or Sets MatchedTranscriptsCount
+        /// Count of transcripts that matched the phrase. 0 until the job is completed
         /// </summary>
+        /// <value>Count of transcripts that matched the phrase. 0 until the job is completed</value>
         [DataMember(Name="matchedTranscriptsCount", EmitDefaultValue=false)]
         public int? MatchedTranscriptsCount { get; set; }
 

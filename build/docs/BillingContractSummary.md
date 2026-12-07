@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.BillingContractSummary
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -10,6 +11,7 @@
 | **ExternalNumber** | **string** | Unique external number. | [optional] |
 | **Status** | **string** | The status of the contract. | [optional] |
 | **CommercialModel** | **string** | The type of commercial model. | [optional] |
+| **BillingFrequency** | **string** | How the contract is billed. Values include Monthly Pre-pay, Annual Pre-pay and Monthly in Arrears. | [optional] |
 | **PurchaseOrderNumbers** | **List&lt;string&gt;** | List of po numbers periods for this contract. | [optional] |
 | **BillToCustomer** | [**Customer**](Customer) | The bill to customer. | [optional] |
 | **SoldToCustomer** | [**Customer**](Customer) | The sold to customer. | [optional] |
@@ -23,4 +25,4 @@
 
 
 
-_PureCloudPlatform.Client.V2 277.0.0_
+_PureCloudPlatform.Client.V2 278.0.0_

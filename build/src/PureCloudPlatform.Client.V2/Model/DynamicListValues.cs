@@ -8,12 +8,14 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
 {
     /// <summary>
     /// DynamicListValues
+    /// DynamicListValues is a child class of ListValues.
     /// </summary>
     [DataContract]
     public partial class DynamicListValues : ListValues,  IEquatable<DynamicListValues>
@@ -52,28 +54,43 @@ namespace PureCloudPlatform.Client.V2.Model
         [DataMember(Name="matchType", EmitDefaultValue=false)]
         public MatchTypeEnum? MatchType { get; set; }
 
+
         /// <summary>
         /// Initializes a new instance of the <see cref="DynamicListValues" /> class.
         /// </summary>
         [JsonConstructorAttribute]
-        protected DynamicListValues() { }
+        protected DynamicListValues() {
+            this.Type = "Dynamic";
+        }
+
         /// <summary>
         /// Initializes a new instance of the <see cref="DynamicListValues" /> class.
         /// </summary>
         /// <param name="DataActionId">The ID of the data action to invoke at runtime to retrieve list values and synonyms. (required).</param>
         /// <param name="Inputs">Array of input mappings for the data action. Maps guide variables to data action input parameters..</param>
-        /// <param name="FieldMapping">FieldMapping (required).</param>
+        /// <param name="FieldMapping">Maps data action output fields to list values/synonyms. (required).</param>
         /// <param name="MatchType">Defines how matching should work at runtime. Only &#39;Exact&#39; matching is supported for dynamic lists. (required).</param>
-        public DynamicListValues(string DataActionId = null, List<DataActionInput> Inputs = null, FieldMapping FieldMapping = null, MatchTypeEnum? MatchType = null)
+        public DynamicListValues(
+            string DataActionId = null,
+            List<DataActionInput> Inputs = null,
+            FieldMapping FieldMapping = null,
+            MatchTypeEnum? MatchType = null
+        )
         {
+            this.Type = "Dynamic";
             this.DataActionId = DataActionId;
             this.Inputs = Inputs;
             this.FieldMapping = FieldMapping;
             this.MatchType = MatchType;
-            
         }
         
-
+        /// <summary>
+        /// Validation type discriminator.
+        /// </summary>
+        /// <value>Validation type discriminator.</value>
+        [DataMember(Name="type", EmitDefaultValue=false)]
+        [JsonProperty("type")]
+        public override string Type { get; set; } = "Dynamic";
 
         /// <summary>
         /// The ID of the data action to invoke at runtime to retrieve list values and synonyms.
@@ -82,8 +99,6 @@ namespace PureCloudPlatform.Client.V2.Model
         [DataMember(Name="dataActionId", EmitDefaultValue=false)]
         public string DataActionId { get; set; }
 
-
-
         /// <summary>
         /// Array of input mappings for the data action. Maps guide variables to data action input parameters.
         /// </summary>
@@ -91,15 +106,12 @@ namespace PureCloudPlatform.Client.V2.Model
         [DataMember(Name="inputs", EmitDefaultValue=false)]
         public List<DataActionInput> Inputs { get; set; }
 
-
-
         /// <summary>
-        /// Gets or Sets FieldMapping
+        /// Maps data action output fields to list values/synonyms.
         /// </summary>
+        /// <value>Maps data action output fields to list values/synonyms.</value>
         [DataMember(Name="fieldMapping", EmitDefaultValue=false)]
         public FieldMapping FieldMapping { get; set; }
-
-
 
 
         /// <summary>
@@ -111,6 +123,7 @@ namespace PureCloudPlatform.Client.V2.Model
             var sb = new StringBuilder();
             sb.Append("class DynamicListValues {\n");
 
+            sb.Append("  Type: ").Append(Type).Append("\n");
             sb.Append("  DataActionId: ").Append(DataActionId).Append("\n");
             sb.Append("  Inputs: ").Append(Inputs).Append("\n");
             sb.Append("  FieldMapping: ").Append(FieldMapping).Append("\n");
@@ -156,6 +169,11 @@ namespace PureCloudPlatform.Client.V2.Model
 
             return true &&
                 (
+                    this.Type == other.Type ||
+                    this.Type != null &&
+                    this.Type.Equals(other.Type)
+                ) &&
+                (
                     this.DataActionId == other.DataActionId ||
                     this.DataActionId != null &&
                     this.DataActionId.Equals(other.DataActionId)
@@ -188,6 +206,9 @@ namespace PureCloudPlatform.Client.V2.Model
             {
                 int hash = 41;
                 // Suitable nullity checks etc, of course :)
+                if (this.Type != null)
+                    hash = hash * 59 + this.Type.GetHashCode();
+
                 if (this.DataActionId != null)
                     hash = hash * 59 + this.DataActionId.GetHashCode();
 

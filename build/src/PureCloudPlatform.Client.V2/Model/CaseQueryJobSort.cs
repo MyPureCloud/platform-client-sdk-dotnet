@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -50,6 +51,18 @@ namespace PureCloudPlatform.Client.V2.Model
             /// </summary>
             [EnumMember(Value = "dateDue")]
             Datedue,
+            
+            /// <summary>
+            /// Enum Datedueplanned for "dateDuePlanned"
+            /// </summary>
+            [EnumMember(Value = "dateDuePlanned")]
+            Datedueplanned,
+            
+            /// <summary>
+            /// Enum Datedueplanneddeviationseconds for "dateDuePlannedDeviationSeconds"
+            /// </summary>
+            [EnumMember(Value = "dateDuePlannedDeviationSeconds")]
+            Datedueplanneddeviationseconds,
             
             /// <summary>
             /// Enum Priority for "priority"

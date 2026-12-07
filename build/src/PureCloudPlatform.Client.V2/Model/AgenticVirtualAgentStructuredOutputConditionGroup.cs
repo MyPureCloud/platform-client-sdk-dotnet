@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -16,7 +17,7 @@ namespace PureCloudPlatform.Client.V2.Model
     /// AgenticVirtualAgentStructuredOutputConditionGroup
     /// </summary>
     [DataContract]
-    public partial class AgenticVirtualAgentStructuredOutputConditionGroup :  IEquatable<AgenticVirtualAgentStructuredOutputConditionGroup>
+    public partial class AgenticVirtualAgentStructuredOutputConditionGroup : AgenticVirtualAgentStructuredOutputCondition, IEquatable<AgenticVirtualAgentStructuredOutputConditionGroup>
     {
         /// <summary>
         /// Logical operator used to combine the rules in this group.
@@ -57,29 +58,36 @@ namespace PureCloudPlatform.Client.V2.Model
         /// </summary>
         [JsonConstructorAttribute]
         protected AgenticVirtualAgentStructuredOutputConditionGroup() { }
+
         /// <summary>
         /// Initializes a new instance of the <see cref="AgenticVirtualAgentStructuredOutputConditionGroup" /> class.
         /// </summary>
         /// <param name="Group">Logical operator used to combine the rules in this group. (required).</param>
-        /// <param name="Rules">Structured output rules or nested condition groups in this group. (required).</param>
-        public AgenticVirtualAgentStructuredOutputConditionGroup(GroupEnum? Group = null, List<Object> Rules = null)
+        /// <param name="Rules">Structured output rules or nested condition groups in this group. AgenticVirtualAgentStructuredOutputCondition is defined as an interface (abstract class). In this context, it means the property value is an instance of one of the following class variants: AgenticVirtualAgentStructuredOutputRule, AgenticVirtualAgentStructuredOutputConditionGroup or AgenticVirtualAgentStructuredOutputConditionOutdatedSdkVersion. AgenticVirtualAgentStructuredOutputConditionOutdatedSdkVersion is added in this SDK to prevent deserialization errors - e.g. outdated SDK version: a new class variant has been introduced in the Platform API (compared to the version of the Platform API used to build this version of the SDK). (required).</param>
+        public AgenticVirtualAgentStructuredOutputConditionGroup(GroupEnum? Group = null, List<AgenticVirtualAgentStructuredOutputCondition> Rules = null)
         {
             this.Group = Group;
             this.Rules = Rules;
             
         }
         
-
-
-
-
         /// <summary>
-        /// Structured output rules or nested condition groups in this group.
+        /// Structured output rules or nested condition groups in this group. AgenticVirtualAgentStructuredOutputCondition is defined as an interface (abstract class). In this context, it means the property value is an instance of one of the following class variants: AgenticVirtualAgentStructuredOutputRule, AgenticVirtualAgentStructuredOutputConditionGroup or AgenticVirtualAgentStructuredOutputConditionOutdatedSdkVersion. AgenticVirtualAgentStructuredOutputConditionOutdatedSdkVersion is added in this SDK to prevent deserialization errors - e.g. outdated SDK version: a new class variant has been introduced in the Platform API (compared to the version of the Platform API used to build this version of the SDK).
         /// </summary>
-        /// <value>Structured output rules or nested condition groups in this group.</value>
+        /// <value>Structured output rules or nested condition groups in this group. AgenticVirtualAgentStructuredOutputCondition is defined as an interface (abstract class). In this context, it means the property value is an instance of one of the following class variants: AgenticVirtualAgentStructuredOutputRule, AgenticVirtualAgentStructuredOutputConditionGroup or AgenticVirtualAgentStructuredOutputConditionOutdatedSdkVersion. AgenticVirtualAgentStructuredOutputConditionOutdatedSdkVersion is added in this SDK to prevent deserialization errors - e.g. outdated SDK version: a new class variant has been introduced in the Platform API (compared to the version of the Platform API used to build this version of the SDK).</value>
         [DataMember(Name="rules", EmitDefaultValue=false)]
-        public List<Object> Rules { get; set; }
+        public List<AgenticVirtualAgentStructuredOutputCondition> Rules { get; set; }
 
+        public static bool matchesJsonData(JObject jsonObject) {
+            // Generated matching logic.
+            //
+            // Ideally use required/distinguishing properties from
+            // AgenticVirtualAgentStructuredOutputConditionGroup's OpenAPI schema.
+            if (jsonObject.Property("group") != null && jsonObject.Property("rules") != null) {
+                return true;
+            }
+            return false;
+        }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -155,12 +163,15 @@ namespace PureCloudPlatform.Client.V2.Model
             {
                 int hash = 41;
                 // Suitable nullity checks etc, of course :)
+                
                 if (this.Group != null)
                     hash = hash * 59 + this.Group.GetHashCode();
 
+                
                 if (this.Rules != null)
                     hash = hash * 59 + this.Rules.GetHashCode();
 
+                
                 return hash;
             }
         }

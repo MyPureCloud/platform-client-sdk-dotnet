@@ -4960,6 +4960,30 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<TimeOffRequestList> GetWorkforcemanagementTimeoffrequestsWithHttpInfo ();
 
         /// <summary>
+        /// Query the status of time-off request evaluation job operation. Only the user who started the operation can query the status
+        /// </summary>
+        /// <remarks>
+        /// Job details are only retained if the initial request returned a 202 ACCEPTED response
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job id.</param>
+        /// <returns>EvaluateTimeOffResponse</returns>
+        
+        EvaluateTimeOffResponse GetWorkforcemanagementTimeoffrequestsEvaluateJob (string jobId);
+
+        /// <summary>
+        /// Query the status of time-off request evaluation job operation. Only the user who started the operation can query the status
+        /// </summary>
+        /// <remarks>
+        /// Job details are only retained if the initial request returned a 202 ACCEPTED response
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job id.</param>
+        /// <returns>ApiResponse of EvaluateTimeOffResponse</returns>
+        
+        ApiResponse<EvaluateTimeOffResponse> GetWorkforcemanagementTimeoffrequestsEvaluateJobWithHttpInfo (string jobId);
+
+        /// <summary>
         /// Get availability management unit&#39;s settings for agent
         /// </summary>
         /// <remarks>
@@ -6336,6 +6360,32 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>ApiResponse of TimeOffRequestResponse</returns>
         
         ApiResponse<TimeOffRequestResponse> PatchWorkforcemanagementTimeoffrequestWithHttpInfo (string timeOffRequestId, AgentTimeOffRequestPatch body);
+
+        /// <summary>
+        /// Update status of time-off request evaluation job operation
+        /// </summary>
+        /// <remarks>
+        /// This endpoint acknowledges the cancellation request, but does not wait for the job to stop. A successful response only indicates that the cancellation has been requested. The job may continue running until it reaches a cancellation point and terminates
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job id.</param>
+        /// <param name="body">The request body</param>
+        /// <returns>EvaluateTimeOffJobResponse</returns>
+        
+        EvaluateTimeOffJobResponse PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus (string jobId, UpdateEvaluateTimeOffJobStatus body);
+
+        /// <summary>
+        /// Update status of time-off request evaluation job operation
+        /// </summary>
+        /// <remarks>
+        /// This endpoint acknowledges the cancellation request, but does not wait for the job to stop. A successful response only indicates that the cancellation has been requested. The job may continue running until it reaches a cancellation point and terminates
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job id.</param>
+        /// <param name="body">The request body</param>
+        /// <returns>ApiResponse of EvaluateTimeOffJobResponse</returns>
+        
+        ApiResponse<EvaluateTimeOffJobResponse> PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatusWithHttpInfo (string jobId, UpdateEvaluateTimeOffJobStatus body);
 
         /// <summary>
         /// Update agent unavailable times
@@ -9560,6 +9610,32 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>ApiResponse of TimeOffRequestList</returns>
         
         ApiResponse<TimeOffRequestList> PostWorkforcemanagementManagementunitTimeoffrequestsWithHttpInfo (string managementUnitId, CreateAdminTimeOffRequest body);
+
+        /// <summary>
+        /// Evaluate a list of time-off requests for auto-approval
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="managementUnitId">The ID of the management unit.</param>
+        /// <param name="body">body</param>
+        /// <returns>EvaluateTimeOffJobResponse</returns>
+        
+        EvaluateTimeOffJobResponse PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs (string managementUnitId, EvaluateTimeOffRequest body);
+
+        /// <summary>
+        /// Evaluate a list of time-off requests for auto-approval
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="managementUnitId">The ID of the management unit.</param>
+        /// <param name="body">body</param>
+        /// <returns>ApiResponse of EvaluateTimeOffJobResponse</returns>
+        
+        ApiResponse<EvaluateTimeOffJobResponse> PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobsWithHttpInfo (string managementUnitId, EvaluateTimeOffRequest body);
 
         /// <summary>
         /// Retrieves integration statuses for a list of time off requests
@@ -15572,6 +15648,30 @@ namespace PureCloudPlatform.Client.V2.Api
         System.Threading.Tasks.Task<ApiResponse<TimeOffRequestList>> GetWorkforcemanagementTimeoffrequestsAsyncWithHttpInfo ();
 
         /// <summary>
+        /// Query the status of time-off request evaluation job operation. Only the user who started the operation can query the status
+        /// </summary>
+        /// <remarks>
+        /// Job details are only retained if the initial request returned a 202 ACCEPTED response
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job id.</param>
+        /// <returns>Task of EvaluateTimeOffResponse</returns>
+        
+        System.Threading.Tasks.Task<EvaluateTimeOffResponse> GetWorkforcemanagementTimeoffrequestsEvaluateJobAsync (string jobId);
+
+        /// <summary>
+        /// Query the status of time-off request evaluation job operation. Only the user who started the operation can query the status
+        /// </summary>
+        /// <remarks>
+        /// Job details are only retained if the initial request returned a 202 ACCEPTED response
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job id.</param>
+        /// <returns>Task of ApiResponse (EvaluateTimeOffResponse)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<EvaluateTimeOffResponse>> GetWorkforcemanagementTimeoffrequestsEvaluateJobAsyncWithHttpInfo (string jobId);
+
+        /// <summary>
         /// Get availability management unit&#39;s settings for agent
         /// </summary>
         /// <remarks>
@@ -16948,6 +17048,32 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>Task of ApiResponse (TimeOffRequestResponse)</returns>
         
         System.Threading.Tasks.Task<ApiResponse<TimeOffRequestResponse>> PatchWorkforcemanagementTimeoffrequestAsyncWithHttpInfo (string timeOffRequestId, AgentTimeOffRequestPatch body);
+
+        /// <summary>
+        /// Update status of time-off request evaluation job operation
+        /// </summary>
+        /// <remarks>
+        /// This endpoint acknowledges the cancellation request, but does not wait for the job to stop. A successful response only indicates that the cancellation has been requested. The job may continue running until it reaches a cancellation point and terminates
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job id.</param>
+        /// <param name="body">The request body</param>
+        /// <returns>Task of EvaluateTimeOffJobResponse</returns>
+        
+        System.Threading.Tasks.Task<EvaluateTimeOffJobResponse> PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatusAsync (string jobId, UpdateEvaluateTimeOffJobStatus body);
+
+        /// <summary>
+        /// Update status of time-off request evaluation job operation
+        /// </summary>
+        /// <remarks>
+        /// This endpoint acknowledges the cancellation request, but does not wait for the job to stop. A successful response only indicates that the cancellation has been requested. The job may continue running until it reaches a cancellation point and terminates
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job id.</param>
+        /// <param name="body">The request body</param>
+        /// <returns>Task of ApiResponse (EvaluateTimeOffJobResponse)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<EvaluateTimeOffJobResponse>> PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatusAsyncWithHttpInfo (string jobId, UpdateEvaluateTimeOffJobStatus body);
 
         /// <summary>
         /// Update agent unavailable times
@@ -20172,6 +20298,32 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>Task of ApiResponse (TimeOffRequestList)</returns>
         
         System.Threading.Tasks.Task<ApiResponse<TimeOffRequestList>> PostWorkforcemanagementManagementunitTimeoffrequestsAsyncWithHttpInfo (string managementUnitId, CreateAdminTimeOffRequest body);
+
+        /// <summary>
+        /// Evaluate a list of time-off requests for auto-approval
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="managementUnitId">The ID of the management unit.</param>
+        /// <param name="body">body</param>
+        /// <returns>Task of EvaluateTimeOffJobResponse</returns>
+        
+        System.Threading.Tasks.Task<EvaluateTimeOffJobResponse> PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobsAsync (string managementUnitId, EvaluateTimeOffRequest body);
+
+        /// <summary>
+        /// Evaluate a list of time-off requests for auto-approval
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="managementUnitId">The ID of the management unit.</param>
+        /// <param name="body">body</param>
+        /// <returns>Task of ApiResponse (EvaluateTimeOffJobResponse)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<EvaluateTimeOffJobResponse>> PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobsAsyncWithHttpInfo (string managementUnitId, EvaluateTimeOffRequest body);
 
         /// <summary>
         /// Retrieves integration statuses for a list of time off requests
@@ -62235,6 +62387,211 @@ namespace PureCloudPlatform.Client.V2.Api
 
 
         /// <summary>
+        /// Query the status of time-off request evaluation job operation. Only the user who started the operation can query the status 
+        /// Job details are only retained if the initial request returned a 202 ACCEPTED response
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job id.</param>
+        /// <returns>EvaluateTimeOffResponse</returns>
+        
+        public EvaluateTimeOffResponse GetWorkforcemanagementTimeoffrequestsEvaluateJob (string jobId)
+        {
+             ApiResponse<EvaluateTimeOffResponse> localVarResponse = GetWorkforcemanagementTimeoffrequestsEvaluateJobWithHttpInfo(jobId);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Query the status of time-off request evaluation job operation. Only the user who started the operation can query the status 
+        /// Job details are only retained if the initial request returned a 202 ACCEPTED response
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job id.</param>
+        /// <returns>ApiResponse of EvaluateTimeOffResponse</returns>
+        
+        public ApiResponse< EvaluateTimeOffResponse > GetWorkforcemanagementTimeoffrequestsEvaluateJobWithHttpInfo (string jobId)
+        { 
+            // verify the required parameter 'jobId' is set
+            if (jobId == null)
+                throw new ApiException(400, "Missing required parameter 'jobId' when calling WorkforceManagementApi->GetWorkforcemanagementTimeoffrequestsEvaluateJob");
+
+            var localVarPath = "/api/v2/workforcemanagement/timeoffrequests/evaluate/jobs/{jobId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (jobId != null) localVarPathParams.Add("jobId", this.Configuration.ApiClient.ParameterToString(jobId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementTimeoffrequestsEvaluateJob: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetWorkforcemanagementTimeoffrequestsEvaluateJob: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementTimeoffrequestsEvaluateJob: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<EvaluateTimeOffResponse>(localVarStatusCode,
+                localVarHeaders,
+                (EvaluateTimeOffResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(EvaluateTimeOffResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Query the status of time-off request evaluation job operation. Only the user who started the operation can query the status 
+        /// Job details are only retained if the initial request returned a 202 ACCEPTED response
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job id.</param>
+        /// <returns>Task of EvaluateTimeOffResponse</returns>
+        
+        public async System.Threading.Tasks.Task<EvaluateTimeOffResponse> GetWorkforcemanagementTimeoffrequestsEvaluateJobAsync (string jobId)
+        {
+             ApiResponse<EvaluateTimeOffResponse> localVarResponse = await GetWorkforcemanagementTimeoffrequestsEvaluateJobAsyncWithHttpInfo(jobId);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Query the status of time-off request evaluation job operation. Only the user who started the operation can query the status 
+        /// Job details are only retained if the initial request returned a 202 ACCEPTED response
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job id.</param>
+        /// <returns>Task of ApiResponse (EvaluateTimeOffResponse)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<EvaluateTimeOffResponse>> GetWorkforcemanagementTimeoffrequestsEvaluateJobAsyncWithHttpInfo (string jobId)
+        { 
+            // verify the required parameter 'jobId' is set
+            if (jobId == null)
+                throw new ApiException(400, "Missing required parameter 'jobId' when calling WorkforceManagementApi->GetWorkforcemanagementTimeoffrequestsEvaluateJob");
+            
+
+            var localVarPath = "/api/v2/workforcemanagement/timeoffrequests/evaluate/jobs/{jobId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (jobId != null) localVarPathParams.Add("jobId", this.Configuration.ApiClient.ParameterToString(jobId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementTimeoffrequestsEvaluateJob: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetWorkforcemanagementTimeoffrequestsEvaluateJob: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementTimeoffrequestsEvaluateJob: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<EvaluateTimeOffResponse>(localVarStatusCode,
+                localVarHeaders,
+                (EvaluateTimeOffResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(EvaluateTimeOffResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
         /// Get availability management unit&#39;s settings for agent 
         /// 
         /// </summary>
@@ -74098,6 +74455,234 @@ namespace PureCloudPlatform.Client.V2.Api
             return new ApiResponse<TimeOffRequestResponse>(localVarStatusCode,
                 localVarHeaders,
                 (TimeOffRequestResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(TimeOffRequestResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Update status of time-off request evaluation job operation 
+        /// This endpoint acknowledges the cancellation request, but does not wait for the job to stop. A successful response only indicates that the cancellation has been requested. The job may continue running until it reaches a cancellation point and terminates
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job id.</param>
+        /// <param name="body">The request body</param>
+        /// <returns>EvaluateTimeOffJobResponse</returns>
+        
+        public EvaluateTimeOffJobResponse PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus (string jobId, UpdateEvaluateTimeOffJobStatus body)
+        {
+             ApiResponse<EvaluateTimeOffJobResponse> localVarResponse = PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatusWithHttpInfo(jobId, body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Update status of time-off request evaluation job operation 
+        /// This endpoint acknowledges the cancellation request, but does not wait for the job to stop. A successful response only indicates that the cancellation has been requested. The job may continue running until it reaches a cancellation point and terminates
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job id.</param>
+        /// <param name="body">The request body</param>
+        /// <returns>ApiResponse of EvaluateTimeOffJobResponse</returns>
+        
+        public ApiResponse< EvaluateTimeOffJobResponse > PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatusWithHttpInfo (string jobId, UpdateEvaluateTimeOffJobStatus body)
+        { 
+            // verify the required parameter 'jobId' is set
+            if (jobId == null)
+                throw new ApiException(400, "Missing required parameter 'jobId' when calling WorkforceManagementApi->PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus");
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling WorkforceManagementApi->PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus");
+
+            var localVarPath = "/api/v2/workforcemanagement/timeoffrequests/evaluate/jobs/{jobId}/status";
+            var localVarHttpMethod = "Patch";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (jobId != null) localVarPathParams.Add("jobId", this.Configuration.ApiClient.ParameterToString(jobId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<EvaluateTimeOffJobResponse>(localVarStatusCode,
+                localVarHeaders,
+                (EvaluateTimeOffJobResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(EvaluateTimeOffJobResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Update status of time-off request evaluation job operation 
+        /// This endpoint acknowledges the cancellation request, but does not wait for the job to stop. A successful response only indicates that the cancellation has been requested. The job may continue running until it reaches a cancellation point and terminates
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job id.</param>
+        /// <param name="body">The request body</param>
+        /// <returns>Task of EvaluateTimeOffJobResponse</returns>
+        
+        public async System.Threading.Tasks.Task<EvaluateTimeOffJobResponse> PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatusAsync (string jobId, UpdateEvaluateTimeOffJobStatus body)
+        {
+             ApiResponse<EvaluateTimeOffJobResponse> localVarResponse = await PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatusAsyncWithHttpInfo(jobId, body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Update status of time-off request evaluation job operation 
+        /// This endpoint acknowledges the cancellation request, but does not wait for the job to stop. A successful response only indicates that the cancellation has been requested. The job may continue running until it reaches a cancellation point and terminates
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job id.</param>
+        /// <param name="body">The request body</param>
+        /// <returns>Task of ApiResponse (EvaluateTimeOffJobResponse)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<EvaluateTimeOffJobResponse>> PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatusAsyncWithHttpInfo (string jobId, UpdateEvaluateTimeOffJobStatus body)
+        { 
+            // verify the required parameter 'jobId' is set
+            if (jobId == null)
+                throw new ApiException(400, "Missing required parameter 'jobId' when calling WorkforceManagementApi->PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus");
+            
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling WorkforceManagementApi->PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus");
+            
+
+            var localVarPath = "/api/v2/workforcemanagement/timeoffrequests/evaluate/jobs/{jobId}/status";
+            var localVarHttpMethod = "Patch";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (jobId != null) localVarPathParams.Add("jobId", this.Configuration.ApiClient.ParameterToString(jobId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<EvaluateTimeOffJobResponse>(localVarStatusCode,
+                localVarHeaders,
+                (EvaluateTimeOffJobResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(EvaluateTimeOffJobResponse)),
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }
@@ -101658,6 +102243,234 @@ namespace PureCloudPlatform.Client.V2.Api
             return new ApiResponse<TimeOffRequestList>(localVarStatusCode,
                 localVarHeaders,
                 (TimeOffRequestList) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(TimeOffRequestList)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Evaluate a list of time-off requests for auto-approval 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="managementUnitId">The ID of the management unit.</param>
+        /// <param name="body">body</param>
+        /// <returns>EvaluateTimeOffJobResponse</returns>
+        
+        public EvaluateTimeOffJobResponse PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs (string managementUnitId, EvaluateTimeOffRequest body)
+        {
+             ApiResponse<EvaluateTimeOffJobResponse> localVarResponse = PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobsWithHttpInfo(managementUnitId, body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Evaluate a list of time-off requests for auto-approval 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="managementUnitId">The ID of the management unit.</param>
+        /// <param name="body">body</param>
+        /// <returns>ApiResponse of EvaluateTimeOffJobResponse</returns>
+        
+        public ApiResponse< EvaluateTimeOffJobResponse > PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobsWithHttpInfo (string managementUnitId, EvaluateTimeOffRequest body)
+        { 
+            // verify the required parameter 'managementUnitId' is set
+            if (managementUnitId == null)
+                throw new ApiException(400, "Missing required parameter 'managementUnitId' when calling WorkforceManagementApi->PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs");
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling WorkforceManagementApi->PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs");
+
+            var localVarPath = "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffrequests/evaluate/jobs";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (managementUnitId != null) localVarPathParams.Add("managementUnitId", this.Configuration.ApiClient.ParameterToString(managementUnitId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<EvaluateTimeOffJobResponse>(localVarStatusCode,
+                localVarHeaders,
+                (EvaluateTimeOffJobResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(EvaluateTimeOffJobResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Evaluate a list of time-off requests for auto-approval 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="managementUnitId">The ID of the management unit.</param>
+        /// <param name="body">body</param>
+        /// <returns>Task of EvaluateTimeOffJobResponse</returns>
+        
+        public async System.Threading.Tasks.Task<EvaluateTimeOffJobResponse> PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobsAsync (string managementUnitId, EvaluateTimeOffRequest body)
+        {
+             ApiResponse<EvaluateTimeOffJobResponse> localVarResponse = await PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobsAsyncWithHttpInfo(managementUnitId, body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Evaluate a list of time-off requests for auto-approval 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="managementUnitId">The ID of the management unit.</param>
+        /// <param name="body">body</param>
+        /// <returns>Task of ApiResponse (EvaluateTimeOffJobResponse)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<EvaluateTimeOffJobResponse>> PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobsAsyncWithHttpInfo (string managementUnitId, EvaluateTimeOffRequest body)
+        { 
+            // verify the required parameter 'managementUnitId' is set
+            if (managementUnitId == null)
+                throw new ApiException(400, "Missing required parameter 'managementUnitId' when calling WorkforceManagementApi->PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs");
+            
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling WorkforceManagementApi->PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs");
+            
+
+            var localVarPath = "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffrequests/evaluate/jobs";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (managementUnitId != null) localVarPathParams.Add("managementUnitId", this.Configuration.ApiClient.ParameterToString(managementUnitId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<EvaluateTimeOffJobResponse>(localVarStatusCode,
+                localVarHeaders,
+                (EvaluateTimeOffJobResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(EvaluateTimeOffJobResponse)),
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }

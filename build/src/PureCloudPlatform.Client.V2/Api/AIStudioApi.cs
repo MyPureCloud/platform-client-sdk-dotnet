@@ -40,6 +40,30 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<AgenticVirtualAgentJob> DeleteAgenticVirtualagentJobsWithHttpInfo (string virtualAgentId);
 
         /// <summary>
+        /// Delete an email summary setting.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="summarySettingId">Summary setting id</param>
+        /// <returns></returns>
+        
+        void DeleteConversationsEmailsSummariesSetting (string summarySettingId);
+
+        /// <summary>
+        /// Delete an email summary setting.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="summarySettingId">Summary setting id</param>
+        /// <returns>ApiResponse of Object(void)</returns>
+        
+        ApiResponse<Object> DeleteConversationsEmailsSummariesSettingWithHttpInfo (string summarySettingId);
+
+        /// <summary>
         /// Delete a summary setting.
         /// </summary>
         /// <remarks>
@@ -138,6 +162,60 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<AgenticVirtualAgentJob> GetAgenticVirtualagentJobWithHttpInfo (string virtualAgentId, string jobId);
 
         /// <summary>
+        /// Get a virtual agent version.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <returns>AgenticVirtualAgentVersion</returns>
+        
+        AgenticVirtualAgentVersion GetAgenticVirtualagentVersion (string virtualAgentId, string versionId);
+
+        /// <summary>
+        /// Get a virtual agent version.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <returns>ApiResponse of AgenticVirtualAgentVersion</returns>
+        
+        ApiResponse<AgenticVirtualAgentVersion> GetAgenticVirtualagentVersionWithHttpInfo (string virtualAgentId, string versionId);
+
+        /// <summary>
+        /// Get the status of the publishing job for this virtual agent version.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <param name="jobId">jobId</param>
+        /// <returns>AgenticVirtualAgentVersionJob</returns>
+        
+        AgenticVirtualAgentVersionJob GetAgenticVirtualagentVersionJob (string virtualAgentId, string versionId, string jobId);
+
+        /// <summary>
+        /// Get the status of the publishing job for this virtual agent version.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <param name="jobId">jobId</param>
+        /// <returns>ApiResponse of AgenticVirtualAgentVersionJob</returns>
+        
+        ApiResponse<AgenticVirtualAgentVersionJob> GetAgenticVirtualagentVersionJobWithHttpInfo (string virtualAgentId, string versionId, string jobId);
+
+        /// <summary>
         /// Get all virtual agents.
         /// </summary>
         /// <remarks>
@@ -172,6 +250,96 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>ApiResponse of AgenticVirtualAgentEntityListing</returns>
         
         ApiResponse<AgenticVirtualAgentEntityListing> GetAgenticVirtualagentsWithHttpInfo (string name = null, string nameContains = null, string status = null, string sortBy = null, string sortOrder = null, int? pageNumber = null, int? pageSize = null);
+
+        /// <summary>
+        /// Get all email and live summary settings.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageNumber">Page number. (optional, default to 1)</param>
+        /// <param name="pageSize">Page size. The maximum page size is 100. (optional, default to 25)</param>
+        /// <param name="name">Filter by partially matching name - case insensitive. (optional)</param>
+        /// <param name="sortOrder">Sort Order. Default value desc. (optional, default to desc)</param>
+        /// <param name="sortBy">Sort by. Default value dateModified. (optional, default to dateModified)</param>
+        /// <returns>SummarySettingsList</returns>
+        
+        SummarySettingsList GetConversationsAllSummariesSettings (int? pageNumber = null, int? pageSize = null, string name = null, string sortOrder = null, string sortBy = null);
+
+        /// <summary>
+        /// Get all email and live summary settings.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageNumber">Page number. (optional, default to 1)</param>
+        /// <param name="pageSize">Page size. The maximum page size is 100. (optional, default to 25)</param>
+        /// <param name="name">Filter by partially matching name - case insensitive. (optional)</param>
+        /// <param name="sortOrder">Sort Order. Default value desc. (optional, default to desc)</param>
+        /// <param name="sortBy">Sort by. Default value dateModified. (optional, default to dateModified)</param>
+        /// <returns>ApiResponse of SummarySettingsList</returns>
+        
+        ApiResponse<SummarySettingsList> GetConversationsAllSummariesSettingsWithHttpInfo (int? pageNumber = null, int? pageSize = null, string name = null, string sortOrder = null, string sortBy = null);
+
+        /// <summary>
+        /// Retrieve an email summary setting.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="summarySettingId">Summary setting id</param>
+        /// <returns>EmailSummarySetting</returns>
+        
+        EmailSummarySetting GetConversationsEmailsSummariesSetting (string summarySettingId);
+
+        /// <summary>
+        /// Retrieve an email summary setting.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="summarySettingId">Summary setting id</param>
+        /// <returns>ApiResponse of EmailSummarySetting</returns>
+        
+        ApiResponse<EmailSummarySetting> GetConversationsEmailsSummariesSettingWithHttpInfo (string summarySettingId);
+
+        /// <summary>
+        /// Get all email summary settings.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageNumber">Page number. (optional, default to 1)</param>
+        /// <param name="pageSize">Page size. The maximum page size is 100. (optional, default to 25)</param>
+        /// <param name="name">Filter by partially matching name - case insensitive. (optional)</param>
+        /// <param name="sortOrder">Sort Order. Default value desc. (optional, default to desc)</param>
+        /// <param name="language">Filter by matching language - case insensitive. (optional)</param>
+        /// <param name="sortBy">Sort by. Default value dateModified. (optional, default to dateModified)</param>
+        /// <returns>EmailSummarySettingEntityListing</returns>
+        
+        EmailSummarySettingEntityListing GetConversationsEmailsSummariesSettings (int? pageNumber = null, int? pageSize = null, string name = null, string sortOrder = null, string language = null, string sortBy = null);
+
+        /// <summary>
+        /// Get all email summary settings.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageNumber">Page number. (optional, default to 1)</param>
+        /// <param name="pageSize">Page size. The maximum page size is 100. (optional, default to 25)</param>
+        /// <param name="name">Filter by partially matching name - case insensitive. (optional)</param>
+        /// <param name="sortOrder">Sort Order. Default value desc. (optional, default to desc)</param>
+        /// <param name="language">Filter by matching language - case insensitive. (optional)</param>
+        /// <param name="sortBy">Sort by. Default value dateModified. (optional, default to dateModified)</param>
+        /// <returns>ApiResponse of EmailSummarySettingEntityListing</returns>
+        
+        ApiResponse<EmailSummarySettingEntityListing> GetConversationsEmailsSummariesSettingsWithHttpInfo (int? pageNumber = null, int? pageSize = null, string name = null, string sortOrder = null, string language = null, string sortBy = null);
 
         /// <summary>
         /// Receive a summary setting.
@@ -396,6 +564,56 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<GuideContentGenerationJob> GetGuidesJobWithHttpInfo (string jobId);
 
         /// <summary>
+        /// Get the status of a discovery snapshot.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="snapshotId">Snapshot ID</param>
+        /// <returns>GetDiscoveryResponse</returns>
+        
+        GetDiscoveryResponse GetGuidesTranscriptsDiscoverySnapshotId (string snapshotId);
+
+        /// <summary>
+        /// Get the status of a discovery snapshot.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="snapshotId">Snapshot ID</param>
+        /// <returns>ApiResponse of GetDiscoveryResponse</returns>
+        
+        ApiResponse<GetDiscoveryResponse> GetGuidesTranscriptsDiscoverySnapshotIdWithHttpInfo (string snapshotId);
+
+        /// <summary>
+        /// Get the status of a guide generation job.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="snapshotId">Snapshot ID</param>
+        /// <param name="rfcName">RFC name</param>
+        /// <returns>GetGenerationResponse</returns>
+        
+        GetGenerationResponse GetGuidesTranscriptsSnapshotGenerate (string snapshotId, string rfcName);
+
+        /// <summary>
+        /// Get the status of a guide generation job.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="snapshotId">Snapshot ID</param>
+        /// <param name="rfcName">RFC name</param>
+        /// <returns>ApiResponse of GetGenerationResponse</returns>
+        
+        ApiResponse<GetGenerationResponse> GetGuidesTranscriptsSnapshotGenerateWithHttpInfo (string snapshotId, string rfcName);
+
+        /// <summary>
         /// Update a virtual agent.
         /// </summary>
         /// <remarks>
@@ -420,6 +638,36 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>ApiResponse of AgenticVirtualAgent</returns>
         
         ApiResponse<AgenticVirtualAgent> PatchAgenticVirtualagentWithHttpInfo (string virtualAgentId, UpdateAgenticVirtualAgent body);
+
+        /// <summary>
+        /// Update a virtual agent version.
+        /// </summary>
+        /// <remarks>
+        /// When validateOnly is true, the update is validated without saving the version.
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <param name="body"></param>
+        /// <param name="validateOnly">Validate the update without saving the version. (optional, default to false)</param>
+        /// <returns>AgenticVirtualAgentVersion</returns>
+        
+        AgenticVirtualAgentVersion PatchAgenticVirtualagentVersion (string virtualAgentId, string versionId, UpdateAgenticVirtualAgentVersion body, bool? validateOnly = null);
+
+        /// <summary>
+        /// Update a virtual agent version.
+        /// </summary>
+        /// <remarks>
+        /// When validateOnly is true, the update is validated without saving the version.
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <param name="body"></param>
+        /// <param name="validateOnly">Validate the update without saving the version. (optional, default to false)</param>
+        /// <returns>ApiResponse of AgenticVirtualAgentVersion</returns>
+        
+        ApiResponse<AgenticVirtualAgentVersion> PatchAgenticVirtualagentVersionWithHttpInfo (string virtualAgentId, string versionId, UpdateAgenticVirtualAgentVersion body, bool? validateOnly = null);
 
         /// <summary>
         /// Update a guide.
@@ -504,6 +752,34 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<AgenticVirtualAgentVersionPublishJob> PostAgenticVirtualagentVersionJobsWithHttpInfo (string virtualAgentId, string versionId, AgenticVirtualAgentVersionPublishJobRequest body);
 
         /// <summary>
+        /// Create a virtual agent version.
+        /// </summary>
+        /// <remarks>
+        /// When validateOnly is true, the request is validated without creating a version.
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="body"></param>
+        /// <param name="validateOnly">Validate the request without creating the version. (optional, default to false)</param>
+        /// <returns>AgenticVirtualAgentVersion</returns>
+        
+        AgenticVirtualAgentVersion PostAgenticVirtualagentVersions (string virtualAgentId, CreateAgenticVirtualAgentVersion body, bool? validateOnly = null);
+
+        /// <summary>
+        /// Create a virtual agent version.
+        /// </summary>
+        /// <remarks>
+        /// When validateOnly is true, the request is validated without creating a version.
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="body"></param>
+        /// <param name="validateOnly">Validate the request without creating the version. (optional, default to false)</param>
+        /// <returns>ApiResponse of AgenticVirtualAgentVersion</returns>
+        
+        ApiResponse<AgenticVirtualAgentVersion> PostAgenticVirtualagentVersionsWithHttpInfo (string virtualAgentId, CreateAgenticVirtualAgentVersion body, bool? validateOnly = null);
+
+        /// <summary>
         /// Create a virtual agent.
         /// </summary>
         /// <remarks>
@@ -526,6 +802,54 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>ApiResponse of AgenticVirtualAgent</returns>
         
         ApiResponse<AgenticVirtualAgent> PostAgenticVirtualagentsWithHttpInfo (CreateAgenticVirtualAgent body);
+
+        /// <summary>
+        /// Trigger summary preview event generation.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body"></param>
+        /// <returns></returns>
+        
+        void PostConversationsEmailsSummariesPreview (EmailSummarySettingWithTranscript body);
+
+        /// <summary>
+        /// Trigger summary preview event generation.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body"></param>
+        /// <returns>ApiResponse of Object(void)</returns>
+        
+        ApiResponse<Object> PostConversationsEmailsSummariesPreviewWithHttpInfo (EmailSummarySettingWithTranscript body);
+
+        /// <summary>
+        /// Create an email summary setting.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body"></param>
+        /// <returns>EmailSummarySetting</returns>
+        
+        EmailSummarySetting PostConversationsEmailsSummariesSettings (EmailSummarySetting body);
+
+        /// <summary>
+        /// Create an email summary setting.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body"></param>
+        /// <returns>ApiResponse of EmailSummarySetting</returns>
+        
+        ApiResponse<EmailSummarySetting> PostConversationsEmailsSummariesSettingsWithHttpInfo (EmailSummarySetting body);
 
         /// <summary>
         /// Trigger summary preview event generation.
@@ -706,6 +1030,56 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<GuideContentGenerationJob> PostGuidesJobsWithHttpInfo (GenerateGuideContentRequest body);
 
         /// <summary>
+        /// Create a discovery job.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body"></param>
+        /// <returns>DiscoveryResponse</returns>
+        
+        DiscoveryResponse PostGuidesTranscriptsDiscovery (DiscoveryRequest body);
+
+        /// <summary>
+        /// Create a discovery job.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body"></param>
+        /// <returns>ApiResponse of DiscoveryResponse</returns>
+        
+        ApiResponse<DiscoveryResponse> PostGuidesTranscriptsDiscoveryWithHttpInfo (DiscoveryRequest body);
+
+        /// <summary>
+        /// Create a guide generation job.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="snapshotId">Snapshot ID</param>
+        /// <param name="body"></param>
+        /// <returns>GenerateEntryResponse</returns>
+        
+        GenerateEntryResponse PostGuidesTranscriptsSnapshotGenerate (string snapshotId, GenerateEntryRequest body);
+
+        /// <summary>
+        /// Create a guide generation job.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="snapshotId">Snapshot ID</param>
+        /// <param name="body"></param>
+        /// <returns>ApiResponse of GenerateEntryResponse</returns>
+        
+        ApiResponse<GenerateEntryResponse> PostGuidesTranscriptsSnapshotGenerateWithHttpInfo (string snapshotId, GenerateEntryRequest body);
+
+        /// <summary>
         /// Generate presigned URL for uploading a file content to generate guide
         /// </summary>
         /// <remarks>
@@ -728,6 +1102,32 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>ApiResponse of UploadUrlResponse</returns>
         
         ApiResponse<UploadUrlResponse> PostGuidesUploadsWithHttpInfo (UploadUrlRequest body);
+
+        /// <summary>
+        /// Update an email summary setting.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="summarySettingId">Summary setting id</param>
+        /// <param name="body"></param>
+        /// <returns>EmailSummarySetting</returns>
+        
+        EmailSummarySetting PutConversationsEmailsSummariesSetting (string summarySettingId, EmailSummarySetting body);
+
+        /// <summary>
+        /// Update an email summary setting.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="summarySettingId">Summary setting id</param>
+        /// <param name="body"></param>
+        /// <returns>ApiResponse of EmailSummarySetting</returns>
+        
+        ApiResponse<EmailSummarySetting> PutConversationsEmailsSummariesSettingWithHttpInfo (string summarySettingId, EmailSummarySetting body);
 
         /// <summary>
         /// Update a summary setting.
@@ -782,6 +1182,30 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>Task of ApiResponse (AgenticVirtualAgentJob)</returns>
         
         System.Threading.Tasks.Task<ApiResponse<AgenticVirtualAgentJob>> DeleteAgenticVirtualagentJobsAsyncWithHttpInfo (string virtualAgentId);
+
+        /// <summary>
+        /// Delete an email summary setting.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="summarySettingId">Summary setting id</param>
+        /// <returns>Task of void</returns>
+        
+        System.Threading.Tasks.Task DeleteConversationsEmailsSummariesSettingAsync (string summarySettingId);
+
+        /// <summary>
+        /// Delete an email summary setting.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="summarySettingId">Summary setting id</param>
+        /// <returns>Task of ApiResponse</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<Object>> DeleteConversationsEmailsSummariesSettingAsyncWithHttpInfo (string summarySettingId);
 
         /// <summary>
         /// Delete a summary setting.
@@ -882,6 +1306,60 @@ namespace PureCloudPlatform.Client.V2.Api
         System.Threading.Tasks.Task<ApiResponse<AgenticVirtualAgentJob>> GetAgenticVirtualagentJobAsyncWithHttpInfo (string virtualAgentId, string jobId);
 
         /// <summary>
+        /// Get a virtual agent version.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <returns>Task of AgenticVirtualAgentVersion</returns>
+        
+        System.Threading.Tasks.Task<AgenticVirtualAgentVersion> GetAgenticVirtualagentVersionAsync (string virtualAgentId, string versionId);
+
+        /// <summary>
+        /// Get a virtual agent version.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <returns>Task of ApiResponse (AgenticVirtualAgentVersion)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<AgenticVirtualAgentVersion>> GetAgenticVirtualagentVersionAsyncWithHttpInfo (string virtualAgentId, string versionId);
+
+        /// <summary>
+        /// Get the status of the publishing job for this virtual agent version.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <param name="jobId">jobId</param>
+        /// <returns>Task of AgenticVirtualAgentVersionJob</returns>
+        
+        System.Threading.Tasks.Task<AgenticVirtualAgentVersionJob> GetAgenticVirtualagentVersionJobAsync (string virtualAgentId, string versionId, string jobId);
+
+        /// <summary>
+        /// Get the status of the publishing job for this virtual agent version.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <param name="jobId">jobId</param>
+        /// <returns>Task of ApiResponse (AgenticVirtualAgentVersionJob)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<AgenticVirtualAgentVersionJob>> GetAgenticVirtualagentVersionJobAsyncWithHttpInfo (string virtualAgentId, string versionId, string jobId);
+
+        /// <summary>
         /// Get all virtual agents.
         /// </summary>
         /// <remarks>
@@ -916,6 +1394,96 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>Task of ApiResponse (AgenticVirtualAgentEntityListing)</returns>
         
         System.Threading.Tasks.Task<ApiResponse<AgenticVirtualAgentEntityListing>> GetAgenticVirtualagentsAsyncWithHttpInfo (string name = null, string nameContains = null, string status = null, string sortBy = null, string sortOrder = null, int? pageNumber = null, int? pageSize = null);
+
+        /// <summary>
+        /// Get all email and live summary settings.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageNumber">Page number. (optional, default to 1)</param>
+        /// <param name="pageSize">Page size. The maximum page size is 100. (optional, default to 25)</param>
+        /// <param name="name">Filter by partially matching name - case insensitive. (optional)</param>
+        /// <param name="sortOrder">Sort Order. Default value desc. (optional, default to desc)</param>
+        /// <param name="sortBy">Sort by. Default value dateModified. (optional, default to dateModified)</param>
+        /// <returns>Task of SummarySettingsList</returns>
+        
+        System.Threading.Tasks.Task<SummarySettingsList> GetConversationsAllSummariesSettingsAsync (int? pageNumber = null, int? pageSize = null, string name = null, string sortOrder = null, string sortBy = null);
+
+        /// <summary>
+        /// Get all email and live summary settings.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageNumber">Page number. (optional, default to 1)</param>
+        /// <param name="pageSize">Page size. The maximum page size is 100. (optional, default to 25)</param>
+        /// <param name="name">Filter by partially matching name - case insensitive. (optional)</param>
+        /// <param name="sortOrder">Sort Order. Default value desc. (optional, default to desc)</param>
+        /// <param name="sortBy">Sort by. Default value dateModified. (optional, default to dateModified)</param>
+        /// <returns>Task of ApiResponse (SummarySettingsList)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<SummarySettingsList>> GetConversationsAllSummariesSettingsAsyncWithHttpInfo (int? pageNumber = null, int? pageSize = null, string name = null, string sortOrder = null, string sortBy = null);
+
+        /// <summary>
+        /// Retrieve an email summary setting.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="summarySettingId">Summary setting id</param>
+        /// <returns>Task of EmailSummarySetting</returns>
+        
+        System.Threading.Tasks.Task<EmailSummarySetting> GetConversationsEmailsSummariesSettingAsync (string summarySettingId);
+
+        /// <summary>
+        /// Retrieve an email summary setting.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="summarySettingId">Summary setting id</param>
+        /// <returns>Task of ApiResponse (EmailSummarySetting)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<EmailSummarySetting>> GetConversationsEmailsSummariesSettingAsyncWithHttpInfo (string summarySettingId);
+
+        /// <summary>
+        /// Get all email summary settings.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageNumber">Page number. (optional, default to 1)</param>
+        /// <param name="pageSize">Page size. The maximum page size is 100. (optional, default to 25)</param>
+        /// <param name="name">Filter by partially matching name - case insensitive. (optional)</param>
+        /// <param name="sortOrder">Sort Order. Default value desc. (optional, default to desc)</param>
+        /// <param name="language">Filter by matching language - case insensitive. (optional)</param>
+        /// <param name="sortBy">Sort by. Default value dateModified. (optional, default to dateModified)</param>
+        /// <returns>Task of EmailSummarySettingEntityListing</returns>
+        
+        System.Threading.Tasks.Task<EmailSummarySettingEntityListing> GetConversationsEmailsSummariesSettingsAsync (int? pageNumber = null, int? pageSize = null, string name = null, string sortOrder = null, string language = null, string sortBy = null);
+
+        /// <summary>
+        /// Get all email summary settings.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageNumber">Page number. (optional, default to 1)</param>
+        /// <param name="pageSize">Page size. The maximum page size is 100. (optional, default to 25)</param>
+        /// <param name="name">Filter by partially matching name - case insensitive. (optional)</param>
+        /// <param name="sortOrder">Sort Order. Default value desc. (optional, default to desc)</param>
+        /// <param name="language">Filter by matching language - case insensitive. (optional)</param>
+        /// <param name="sortBy">Sort by. Default value dateModified. (optional, default to dateModified)</param>
+        /// <returns>Task of ApiResponse (EmailSummarySettingEntityListing)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<EmailSummarySettingEntityListing>> GetConversationsEmailsSummariesSettingsAsyncWithHttpInfo (int? pageNumber = null, int? pageSize = null, string name = null, string sortOrder = null, string language = null, string sortBy = null);
 
         /// <summary>
         /// Receive a summary setting.
@@ -1140,6 +1708,56 @@ namespace PureCloudPlatform.Client.V2.Api
         System.Threading.Tasks.Task<ApiResponse<GuideContentGenerationJob>> GetGuidesJobAsyncWithHttpInfo (string jobId);
 
         /// <summary>
+        /// Get the status of a discovery snapshot.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="snapshotId">Snapshot ID</param>
+        /// <returns>Task of GetDiscoveryResponse</returns>
+        
+        System.Threading.Tasks.Task<GetDiscoveryResponse> GetGuidesTranscriptsDiscoverySnapshotIdAsync (string snapshotId);
+
+        /// <summary>
+        /// Get the status of a discovery snapshot.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="snapshotId">Snapshot ID</param>
+        /// <returns>Task of ApiResponse (GetDiscoveryResponse)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<GetDiscoveryResponse>> GetGuidesTranscriptsDiscoverySnapshotIdAsyncWithHttpInfo (string snapshotId);
+
+        /// <summary>
+        /// Get the status of a guide generation job.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="snapshotId">Snapshot ID</param>
+        /// <param name="rfcName">RFC name</param>
+        /// <returns>Task of GetGenerationResponse</returns>
+        
+        System.Threading.Tasks.Task<GetGenerationResponse> GetGuidesTranscriptsSnapshotGenerateAsync (string snapshotId, string rfcName);
+
+        /// <summary>
+        /// Get the status of a guide generation job.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="snapshotId">Snapshot ID</param>
+        /// <param name="rfcName">RFC name</param>
+        /// <returns>Task of ApiResponse (GetGenerationResponse)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<GetGenerationResponse>> GetGuidesTranscriptsSnapshotGenerateAsyncWithHttpInfo (string snapshotId, string rfcName);
+
+        /// <summary>
         /// Update a virtual agent.
         /// </summary>
         /// <remarks>
@@ -1164,6 +1782,36 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>Task of ApiResponse (AgenticVirtualAgent)</returns>
         
         System.Threading.Tasks.Task<ApiResponse<AgenticVirtualAgent>> PatchAgenticVirtualagentAsyncWithHttpInfo (string virtualAgentId, UpdateAgenticVirtualAgent body);
+
+        /// <summary>
+        /// Update a virtual agent version.
+        /// </summary>
+        /// <remarks>
+        /// When validateOnly is true, the update is validated without saving the version.
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <param name="body"></param>
+        /// <param name="validateOnly">Validate the update without saving the version. (optional, default to false)</param>
+        /// <returns>Task of AgenticVirtualAgentVersion</returns>
+        
+        System.Threading.Tasks.Task<AgenticVirtualAgentVersion> PatchAgenticVirtualagentVersionAsync (string virtualAgentId, string versionId, UpdateAgenticVirtualAgentVersion body, bool? validateOnly = null);
+
+        /// <summary>
+        /// Update a virtual agent version.
+        /// </summary>
+        /// <remarks>
+        /// When validateOnly is true, the update is validated without saving the version.
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <param name="body"></param>
+        /// <param name="validateOnly">Validate the update without saving the version. (optional, default to false)</param>
+        /// <returns>Task of ApiResponse (AgenticVirtualAgentVersion)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<AgenticVirtualAgentVersion>> PatchAgenticVirtualagentVersionAsyncWithHttpInfo (string virtualAgentId, string versionId, UpdateAgenticVirtualAgentVersion body, bool? validateOnly = null);
 
         /// <summary>
         /// Update a guide.
@@ -1248,6 +1896,34 @@ namespace PureCloudPlatform.Client.V2.Api
         System.Threading.Tasks.Task<ApiResponse<AgenticVirtualAgentVersionPublishJob>> PostAgenticVirtualagentVersionJobsAsyncWithHttpInfo (string virtualAgentId, string versionId, AgenticVirtualAgentVersionPublishJobRequest body);
 
         /// <summary>
+        /// Create a virtual agent version.
+        /// </summary>
+        /// <remarks>
+        /// When validateOnly is true, the request is validated without creating a version.
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="body"></param>
+        /// <param name="validateOnly">Validate the request without creating the version. (optional, default to false)</param>
+        /// <returns>Task of AgenticVirtualAgentVersion</returns>
+        
+        System.Threading.Tasks.Task<AgenticVirtualAgentVersion> PostAgenticVirtualagentVersionsAsync (string virtualAgentId, CreateAgenticVirtualAgentVersion body, bool? validateOnly = null);
+
+        /// <summary>
+        /// Create a virtual agent version.
+        /// </summary>
+        /// <remarks>
+        /// When validateOnly is true, the request is validated without creating a version.
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="body"></param>
+        /// <param name="validateOnly">Validate the request without creating the version. (optional, default to false)</param>
+        /// <returns>Task of ApiResponse (AgenticVirtualAgentVersion)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<AgenticVirtualAgentVersion>> PostAgenticVirtualagentVersionsAsyncWithHttpInfo (string virtualAgentId, CreateAgenticVirtualAgentVersion body, bool? validateOnly = null);
+
+        /// <summary>
         /// Create a virtual agent.
         /// </summary>
         /// <remarks>
@@ -1270,6 +1946,54 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>Task of ApiResponse (AgenticVirtualAgent)</returns>
         
         System.Threading.Tasks.Task<ApiResponse<AgenticVirtualAgent>> PostAgenticVirtualagentsAsyncWithHttpInfo (CreateAgenticVirtualAgent body);
+
+        /// <summary>
+        /// Trigger summary preview event generation.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body"></param>
+        /// <returns>Task of void</returns>
+        
+        System.Threading.Tasks.Task PostConversationsEmailsSummariesPreviewAsync (EmailSummarySettingWithTranscript body);
+
+        /// <summary>
+        /// Trigger summary preview event generation.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body"></param>
+        /// <returns>Task of ApiResponse</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<Object>> PostConversationsEmailsSummariesPreviewAsyncWithHttpInfo (EmailSummarySettingWithTranscript body);
+
+        /// <summary>
+        /// Create an email summary setting.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body"></param>
+        /// <returns>Task of EmailSummarySetting</returns>
+        
+        System.Threading.Tasks.Task<EmailSummarySetting> PostConversationsEmailsSummariesSettingsAsync (EmailSummarySetting body);
+
+        /// <summary>
+        /// Create an email summary setting.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body"></param>
+        /// <returns>Task of ApiResponse (EmailSummarySetting)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<EmailSummarySetting>> PostConversationsEmailsSummariesSettingsAsyncWithHttpInfo (EmailSummarySetting body);
 
         /// <summary>
         /// Trigger summary preview event generation.
@@ -1450,6 +2174,56 @@ namespace PureCloudPlatform.Client.V2.Api
         System.Threading.Tasks.Task<ApiResponse<GuideContentGenerationJob>> PostGuidesJobsAsyncWithHttpInfo (GenerateGuideContentRequest body);
 
         /// <summary>
+        /// Create a discovery job.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body"></param>
+        /// <returns>Task of DiscoveryResponse</returns>
+        
+        System.Threading.Tasks.Task<DiscoveryResponse> PostGuidesTranscriptsDiscoveryAsync (DiscoveryRequest body);
+
+        /// <summary>
+        /// Create a discovery job.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body"></param>
+        /// <returns>Task of ApiResponse (DiscoveryResponse)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<DiscoveryResponse>> PostGuidesTranscriptsDiscoveryAsyncWithHttpInfo (DiscoveryRequest body);
+
+        /// <summary>
+        /// Create a guide generation job.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="snapshotId">Snapshot ID</param>
+        /// <param name="body"></param>
+        /// <returns>Task of GenerateEntryResponse</returns>
+        
+        System.Threading.Tasks.Task<GenerateEntryResponse> PostGuidesTranscriptsSnapshotGenerateAsync (string snapshotId, GenerateEntryRequest body);
+
+        /// <summary>
+        /// Create a guide generation job.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="snapshotId">Snapshot ID</param>
+        /// <param name="body"></param>
+        /// <returns>Task of ApiResponse (GenerateEntryResponse)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<GenerateEntryResponse>> PostGuidesTranscriptsSnapshotGenerateAsyncWithHttpInfo (string snapshotId, GenerateEntryRequest body);
+
+        /// <summary>
         /// Generate presigned URL for uploading a file content to generate guide
         /// </summary>
         /// <remarks>
@@ -1472,6 +2246,32 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>Task of ApiResponse (UploadUrlResponse)</returns>
         
         System.Threading.Tasks.Task<ApiResponse<UploadUrlResponse>> PostGuidesUploadsAsyncWithHttpInfo (UploadUrlRequest body);
+
+        /// <summary>
+        /// Update an email summary setting.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="summarySettingId">Summary setting id</param>
+        /// <param name="body"></param>
+        /// <returns>Task of EmailSummarySetting</returns>
+        
+        System.Threading.Tasks.Task<EmailSummarySetting> PutConversationsEmailsSummariesSettingAsync (string summarySettingId, EmailSummarySetting body);
+
+        /// <summary>
+        /// Update an email summary setting.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="summarySettingId">Summary setting id</param>
+        /// <param name="body"></param>
+        /// <returns>Task of ApiResponse (EmailSummarySetting)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<EmailSummarySetting>> PutConversationsEmailsSummariesSettingAsyncWithHttpInfo (string summarySettingId, EmailSummarySetting body);
 
         /// <summary>
         /// Update a summary setting.
@@ -1790,6 +2590,209 @@ namespace PureCloudPlatform.Client.V2.Api
             return new ApiResponse<AgenticVirtualAgentJob>(localVarStatusCode,
                 localVarHeaders,
                 (AgenticVirtualAgentJob) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(AgenticVirtualAgentJob)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Delete an email summary setting. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="summarySettingId">Summary setting id</param>
+        /// <returns></returns>
+        
+        public void DeleteConversationsEmailsSummariesSetting (string summarySettingId)
+        {
+             DeleteConversationsEmailsSummariesSettingWithHttpInfo(summarySettingId);
+        }
+
+        /// <summary>
+        /// Delete an email summary setting. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="summarySettingId">Summary setting id</param>
+        /// <returns>ApiResponse of Object(void)</returns>
+        
+        public ApiResponse<Object> DeleteConversationsEmailsSummariesSettingWithHttpInfo (string summarySettingId)
+        { 
+            // verify the required parameter 'summarySettingId' is set
+            if (summarySettingId == null)
+                throw new ApiException(400, "Missing required parameter 'summarySettingId' when calling AIStudioApi->DeleteConversationsEmailsSummariesSetting");
+
+            var localVarPath = "/api/v2/conversations/emails/summaries/settings/{summarySettingId}";
+            var localVarHttpMethod = "Delete";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (summarySettingId != null) localVarPathParams.Add("summarySettingId", this.Configuration.ApiClient.ParameterToString(summarySettingId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling DeleteConversationsEmailsSummariesSetting: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling DeleteConversationsEmailsSummariesSetting: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling DeleteConversationsEmailsSummariesSetting: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Object>(localVarStatusCode,
+                localVarHeaders,
+                null,
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Delete an email summary setting. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="summarySettingId">Summary setting id</param>
+        /// <returns>Task of void</returns>
+        
+        public async System.Threading.Tasks.Task DeleteConversationsEmailsSummariesSettingAsync (string summarySettingId)
+        {
+             await DeleteConversationsEmailsSummariesSettingAsyncWithHttpInfo(summarySettingId);
+
+        }
+
+        /// <summary>
+        /// Delete an email summary setting. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="summarySettingId">Summary setting id</param>
+        /// <returns>Task of ApiResponse</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<Object>> DeleteConversationsEmailsSummariesSettingAsyncWithHttpInfo (string summarySettingId)
+        { 
+            // verify the required parameter 'summarySettingId' is set
+            if (summarySettingId == null)
+                throw new ApiException(400, "Missing required parameter 'summarySettingId' when calling AIStudioApi->DeleteConversationsEmailsSummariesSetting");
+            
+
+            var localVarPath = "/api/v2/conversations/emails/summaries/settings/{summarySettingId}";
+            var localVarHttpMethod = "Delete";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (summarySettingId != null) localVarPathParams.Add("summarySettingId", this.Configuration.ApiClient.ParameterToString(summarySettingId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling DeleteConversationsEmailsSummariesSetting: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling DeleteConversationsEmailsSummariesSetting: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling DeleteConversationsEmailsSummariesSetting: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Object>(localVarStatusCode,
+                localVarHeaders,
+                null,
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }
@@ -2628,6 +3631,455 @@ namespace PureCloudPlatform.Client.V2.Api
 
 
         /// <summary>
+        /// Get a virtual agent version. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <returns>AgenticVirtualAgentVersion</returns>
+        
+        public AgenticVirtualAgentVersion GetAgenticVirtualagentVersion (string virtualAgentId, string versionId)
+        {
+             ApiResponse<AgenticVirtualAgentVersion> localVarResponse = GetAgenticVirtualagentVersionWithHttpInfo(virtualAgentId, versionId);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get a virtual agent version. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <returns>ApiResponse of AgenticVirtualAgentVersion</returns>
+        
+        public ApiResponse< AgenticVirtualAgentVersion > GetAgenticVirtualagentVersionWithHttpInfo (string virtualAgentId, string versionId)
+        { 
+            // verify the required parameter 'virtualAgentId' is set
+            if (virtualAgentId == null)
+                throw new ApiException(400, "Missing required parameter 'virtualAgentId' when calling AIStudioApi->GetAgenticVirtualagentVersion");
+            // verify the required parameter 'versionId' is set
+            if (versionId == null)
+                throw new ApiException(400, "Missing required parameter 'versionId' when calling AIStudioApi->GetAgenticVirtualagentVersion");
+
+            var localVarPath = "/api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (virtualAgentId != null) localVarPathParams.Add("virtualAgentId", this.Configuration.ApiClient.ParameterToString(virtualAgentId));
+            if (versionId != null) localVarPathParams.Add("versionId", this.Configuration.ApiClient.ParameterToString(versionId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetAgenticVirtualagentVersion: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetAgenticVirtualagentVersion: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetAgenticVirtualagentVersion: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<AgenticVirtualAgentVersion>(localVarStatusCode,
+                localVarHeaders,
+                (AgenticVirtualAgentVersion) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(AgenticVirtualAgentVersion)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Get a virtual agent version. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <returns>Task of AgenticVirtualAgentVersion</returns>
+        
+        public async System.Threading.Tasks.Task<AgenticVirtualAgentVersion> GetAgenticVirtualagentVersionAsync (string virtualAgentId, string versionId)
+        {
+             ApiResponse<AgenticVirtualAgentVersion> localVarResponse = await GetAgenticVirtualagentVersionAsyncWithHttpInfo(virtualAgentId, versionId);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Get a virtual agent version. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <returns>Task of ApiResponse (AgenticVirtualAgentVersion)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<AgenticVirtualAgentVersion>> GetAgenticVirtualagentVersionAsyncWithHttpInfo (string virtualAgentId, string versionId)
+        { 
+            // verify the required parameter 'virtualAgentId' is set
+            if (virtualAgentId == null)
+                throw new ApiException(400, "Missing required parameter 'virtualAgentId' when calling AIStudioApi->GetAgenticVirtualagentVersion");
+            
+            // verify the required parameter 'versionId' is set
+            if (versionId == null)
+                throw new ApiException(400, "Missing required parameter 'versionId' when calling AIStudioApi->GetAgenticVirtualagentVersion");
+            
+
+            var localVarPath = "/api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (virtualAgentId != null) localVarPathParams.Add("virtualAgentId", this.Configuration.ApiClient.ParameterToString(virtualAgentId));
+            if (versionId != null) localVarPathParams.Add("versionId", this.Configuration.ApiClient.ParameterToString(versionId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetAgenticVirtualagentVersion: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetAgenticVirtualagentVersion: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetAgenticVirtualagentVersion: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<AgenticVirtualAgentVersion>(localVarStatusCode,
+                localVarHeaders,
+                (AgenticVirtualAgentVersion) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(AgenticVirtualAgentVersion)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Get the status of the publishing job for this virtual agent version. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <param name="jobId">jobId</param>
+        /// <returns>AgenticVirtualAgentVersionJob</returns>
+        
+        public AgenticVirtualAgentVersionJob GetAgenticVirtualagentVersionJob (string virtualAgentId, string versionId, string jobId)
+        {
+             ApiResponse<AgenticVirtualAgentVersionJob> localVarResponse = GetAgenticVirtualagentVersionJobWithHttpInfo(virtualAgentId, versionId, jobId);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get the status of the publishing job for this virtual agent version. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <param name="jobId">jobId</param>
+        /// <returns>ApiResponse of AgenticVirtualAgentVersionJob</returns>
+        
+        public ApiResponse< AgenticVirtualAgentVersionJob > GetAgenticVirtualagentVersionJobWithHttpInfo (string virtualAgentId, string versionId, string jobId)
+        { 
+            // verify the required parameter 'virtualAgentId' is set
+            if (virtualAgentId == null)
+                throw new ApiException(400, "Missing required parameter 'virtualAgentId' when calling AIStudioApi->GetAgenticVirtualagentVersionJob");
+            // verify the required parameter 'versionId' is set
+            if (versionId == null)
+                throw new ApiException(400, "Missing required parameter 'versionId' when calling AIStudioApi->GetAgenticVirtualagentVersionJob");
+            // verify the required parameter 'jobId' is set
+            if (jobId == null)
+                throw new ApiException(400, "Missing required parameter 'jobId' when calling AIStudioApi->GetAgenticVirtualagentVersionJob");
+
+            var localVarPath = "/api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId}/jobs/{jobId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (virtualAgentId != null) localVarPathParams.Add("virtualAgentId", this.Configuration.ApiClient.ParameterToString(virtualAgentId));
+            if (versionId != null) localVarPathParams.Add("versionId", this.Configuration.ApiClient.ParameterToString(versionId));
+            if (jobId != null) localVarPathParams.Add("jobId", this.Configuration.ApiClient.ParameterToString(jobId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetAgenticVirtualagentVersionJob: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetAgenticVirtualagentVersionJob: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetAgenticVirtualagentVersionJob: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<AgenticVirtualAgentVersionJob>(localVarStatusCode,
+                localVarHeaders,
+                (AgenticVirtualAgentVersionJob) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(AgenticVirtualAgentVersionJob)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Get the status of the publishing job for this virtual agent version. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <param name="jobId">jobId</param>
+        /// <returns>Task of AgenticVirtualAgentVersionJob</returns>
+        
+        public async System.Threading.Tasks.Task<AgenticVirtualAgentVersionJob> GetAgenticVirtualagentVersionJobAsync (string virtualAgentId, string versionId, string jobId)
+        {
+             ApiResponse<AgenticVirtualAgentVersionJob> localVarResponse = await GetAgenticVirtualagentVersionJobAsyncWithHttpInfo(virtualAgentId, versionId, jobId);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Get the status of the publishing job for this virtual agent version. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <param name="jobId">jobId</param>
+        /// <returns>Task of ApiResponse (AgenticVirtualAgentVersionJob)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<AgenticVirtualAgentVersionJob>> GetAgenticVirtualagentVersionJobAsyncWithHttpInfo (string virtualAgentId, string versionId, string jobId)
+        { 
+            // verify the required parameter 'virtualAgentId' is set
+            if (virtualAgentId == null)
+                throw new ApiException(400, "Missing required parameter 'virtualAgentId' when calling AIStudioApi->GetAgenticVirtualagentVersionJob");
+            
+            // verify the required parameter 'versionId' is set
+            if (versionId == null)
+                throw new ApiException(400, "Missing required parameter 'versionId' when calling AIStudioApi->GetAgenticVirtualagentVersionJob");
+            
+            // verify the required parameter 'jobId' is set
+            if (jobId == null)
+                throw new ApiException(400, "Missing required parameter 'jobId' when calling AIStudioApi->GetAgenticVirtualagentVersionJob");
+            
+
+            var localVarPath = "/api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId}/jobs/{jobId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (virtualAgentId != null) localVarPathParams.Add("virtualAgentId", this.Configuration.ApiClient.ParameterToString(virtualAgentId));
+            if (versionId != null) localVarPathParams.Add("versionId", this.Configuration.ApiClient.ParameterToString(versionId));
+            if (jobId != null) localVarPathParams.Add("jobId", this.Configuration.ApiClient.ParameterToString(jobId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetAgenticVirtualagentVersionJob: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetAgenticVirtualagentVersionJob: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetAgenticVirtualagentVersionJob: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<AgenticVirtualAgentVersionJob>(localVarStatusCode,
+                localVarHeaders,
+                (AgenticVirtualAgentVersionJob) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(AgenticVirtualAgentVersionJob)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
         /// Get all virtual agents. 
         /// 
         /// </summary>
@@ -2855,6 +4307,661 @@ namespace PureCloudPlatform.Client.V2.Api
             return new ApiResponse<AgenticVirtualAgentEntityListing>(localVarStatusCode,
                 localVarHeaders,
                 (AgenticVirtualAgentEntityListing) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(AgenticVirtualAgentEntityListing)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Get all email and live summary settings. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageNumber">Page number. (optional, default to 1)</param>
+        /// <param name="pageSize">Page size. The maximum page size is 100. (optional, default to 25)</param>
+        /// <param name="name">Filter by partially matching name - case insensitive. (optional)</param>
+        /// <param name="sortOrder">Sort Order. Default value desc. (optional, default to desc)</param>
+        /// <param name="sortBy">Sort by. Default value dateModified. (optional, default to dateModified)</param>
+        /// <returns>SummarySettingsList</returns>
+        
+        public SummarySettingsList GetConversationsAllSummariesSettings (int? pageNumber = null, int? pageSize = null, string name = null, string sortOrder = null, string sortBy = null)
+        {
+             ApiResponse<SummarySettingsList> localVarResponse = GetConversationsAllSummariesSettingsWithHttpInfo(pageNumber, pageSize, name, sortOrder, sortBy);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get all email and live summary settings. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageNumber">Page number. (optional, default to 1)</param>
+        /// <param name="pageSize">Page size. The maximum page size is 100. (optional, default to 25)</param>
+        /// <param name="name">Filter by partially matching name - case insensitive. (optional)</param>
+        /// <param name="sortOrder">Sort Order. Default value desc. (optional, default to desc)</param>
+        /// <param name="sortBy">Sort by. Default value dateModified. (optional, default to dateModified)</param>
+        /// <returns>ApiResponse of SummarySettingsList</returns>
+        
+        public ApiResponse< SummarySettingsList > GetConversationsAllSummariesSettingsWithHttpInfo (int? pageNumber = null, int? pageSize = null, string name = null, string sortOrder = null, string sortBy = null)
+        { 
+
+            var localVarPath = "/api/v2/conversations/all/summaries/settings";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+            if (pageNumber != null) localVarQueryParams.Add(new Tuple<string, string>("pageNumber", this.Configuration.ApiClient.ParameterToString(pageNumber)));
+            if (pageSize != null) localVarQueryParams.Add(new Tuple<string, string>("pageSize", this.Configuration.ApiClient.ParameterToString(pageSize)));
+            if (name != null) localVarQueryParams.Add(new Tuple<string, string>("name", this.Configuration.ApiClient.ParameterToString(name)));
+            if (sortOrder != null) localVarQueryParams.Add(new Tuple<string, string>("sortOrder", this.Configuration.ApiClient.ParameterToString(sortOrder)));
+            if (sortBy != null) localVarQueryParams.Add(new Tuple<string, string>("sortBy", this.Configuration.ApiClient.ParameterToString(sortBy)));
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetConversationsAllSummariesSettings: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetConversationsAllSummariesSettings: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetConversationsAllSummariesSettings: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<SummarySettingsList>(localVarStatusCode,
+                localVarHeaders,
+                (SummarySettingsList) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SummarySettingsList)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Get all email and live summary settings. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageNumber">Page number. (optional, default to 1)</param>
+        /// <param name="pageSize">Page size. The maximum page size is 100. (optional, default to 25)</param>
+        /// <param name="name">Filter by partially matching name - case insensitive. (optional)</param>
+        /// <param name="sortOrder">Sort Order. Default value desc. (optional, default to desc)</param>
+        /// <param name="sortBy">Sort by. Default value dateModified. (optional, default to dateModified)</param>
+        /// <returns>Task of SummarySettingsList</returns>
+        
+        public async System.Threading.Tasks.Task<SummarySettingsList> GetConversationsAllSummariesSettingsAsync (int? pageNumber = null, int? pageSize = null, string name = null, string sortOrder = null, string sortBy = null)
+        {
+             ApiResponse<SummarySettingsList> localVarResponse = await GetConversationsAllSummariesSettingsAsyncWithHttpInfo(pageNumber, pageSize, name, sortOrder, sortBy);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Get all email and live summary settings. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageNumber">Page number. (optional, default to 1)</param>
+        /// <param name="pageSize">Page size. The maximum page size is 100. (optional, default to 25)</param>
+        /// <param name="name">Filter by partially matching name - case insensitive. (optional)</param>
+        /// <param name="sortOrder">Sort Order. Default value desc. (optional, default to desc)</param>
+        /// <param name="sortBy">Sort by. Default value dateModified. (optional, default to dateModified)</param>
+        /// <returns>Task of ApiResponse (SummarySettingsList)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<SummarySettingsList>> GetConversationsAllSummariesSettingsAsyncWithHttpInfo (int? pageNumber = null, int? pageSize = null, string name = null, string sortOrder = null, string sortBy = null)
+        { 
+
+            var localVarPath = "/api/v2/conversations/all/summaries/settings";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+            if (pageNumber != null) localVarQueryParams.Add(new Tuple<string, string>("pageNumber", this.Configuration.ApiClient.ParameterToString(pageNumber)));
+            if (pageSize != null) localVarQueryParams.Add(new Tuple<string, string>("pageSize", this.Configuration.ApiClient.ParameterToString(pageSize)));
+            if (name != null) localVarQueryParams.Add(new Tuple<string, string>("name", this.Configuration.ApiClient.ParameterToString(name)));
+            if (sortOrder != null) localVarQueryParams.Add(new Tuple<string, string>("sortOrder", this.Configuration.ApiClient.ParameterToString(sortOrder)));
+            if (sortBy != null) localVarQueryParams.Add(new Tuple<string, string>("sortBy", this.Configuration.ApiClient.ParameterToString(sortBy)));
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetConversationsAllSummariesSettings: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetConversationsAllSummariesSettings: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetConversationsAllSummariesSettings: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<SummarySettingsList>(localVarStatusCode,
+                localVarHeaders,
+                (SummarySettingsList) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SummarySettingsList)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Retrieve an email summary setting. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="summarySettingId">Summary setting id</param>
+        /// <returns>EmailSummarySetting</returns>
+        
+        public EmailSummarySetting GetConversationsEmailsSummariesSetting (string summarySettingId)
+        {
+             ApiResponse<EmailSummarySetting> localVarResponse = GetConversationsEmailsSummariesSettingWithHttpInfo(summarySettingId);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Retrieve an email summary setting. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="summarySettingId">Summary setting id</param>
+        /// <returns>ApiResponse of EmailSummarySetting</returns>
+        
+        public ApiResponse< EmailSummarySetting > GetConversationsEmailsSummariesSettingWithHttpInfo (string summarySettingId)
+        { 
+            // verify the required parameter 'summarySettingId' is set
+            if (summarySettingId == null)
+                throw new ApiException(400, "Missing required parameter 'summarySettingId' when calling AIStudioApi->GetConversationsEmailsSummariesSetting");
+
+            var localVarPath = "/api/v2/conversations/emails/summaries/settings/{summarySettingId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (summarySettingId != null) localVarPathParams.Add("summarySettingId", this.Configuration.ApiClient.ParameterToString(summarySettingId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetConversationsEmailsSummariesSetting: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetConversationsEmailsSummariesSetting: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetConversationsEmailsSummariesSetting: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<EmailSummarySetting>(localVarStatusCode,
+                localVarHeaders,
+                (EmailSummarySetting) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(EmailSummarySetting)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Retrieve an email summary setting. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="summarySettingId">Summary setting id</param>
+        /// <returns>Task of EmailSummarySetting</returns>
+        
+        public async System.Threading.Tasks.Task<EmailSummarySetting> GetConversationsEmailsSummariesSettingAsync (string summarySettingId)
+        {
+             ApiResponse<EmailSummarySetting> localVarResponse = await GetConversationsEmailsSummariesSettingAsyncWithHttpInfo(summarySettingId);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Retrieve an email summary setting. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="summarySettingId">Summary setting id</param>
+        /// <returns>Task of ApiResponse (EmailSummarySetting)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<EmailSummarySetting>> GetConversationsEmailsSummariesSettingAsyncWithHttpInfo (string summarySettingId)
+        { 
+            // verify the required parameter 'summarySettingId' is set
+            if (summarySettingId == null)
+                throw new ApiException(400, "Missing required parameter 'summarySettingId' when calling AIStudioApi->GetConversationsEmailsSummariesSetting");
+            
+
+            var localVarPath = "/api/v2/conversations/emails/summaries/settings/{summarySettingId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (summarySettingId != null) localVarPathParams.Add("summarySettingId", this.Configuration.ApiClient.ParameterToString(summarySettingId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetConversationsEmailsSummariesSetting: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetConversationsEmailsSummariesSetting: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetConversationsEmailsSummariesSetting: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<EmailSummarySetting>(localVarStatusCode,
+                localVarHeaders,
+                (EmailSummarySetting) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(EmailSummarySetting)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Get all email summary settings. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageNumber">Page number. (optional, default to 1)</param>
+        /// <param name="pageSize">Page size. The maximum page size is 100. (optional, default to 25)</param>
+        /// <param name="name">Filter by partially matching name - case insensitive. (optional)</param>
+        /// <param name="sortOrder">Sort Order. Default value desc. (optional, default to desc)</param>
+        /// <param name="language">Filter by matching language - case insensitive. (optional)</param>
+        /// <param name="sortBy">Sort by. Default value dateModified. (optional, default to dateModified)</param>
+        /// <returns>EmailSummarySettingEntityListing</returns>
+        
+        public EmailSummarySettingEntityListing GetConversationsEmailsSummariesSettings (int? pageNumber = null, int? pageSize = null, string name = null, string sortOrder = null, string language = null, string sortBy = null)
+        {
+             ApiResponse<EmailSummarySettingEntityListing> localVarResponse = GetConversationsEmailsSummariesSettingsWithHttpInfo(pageNumber, pageSize, name, sortOrder, language, sortBy);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get all email summary settings. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageNumber">Page number. (optional, default to 1)</param>
+        /// <param name="pageSize">Page size. The maximum page size is 100. (optional, default to 25)</param>
+        /// <param name="name">Filter by partially matching name - case insensitive. (optional)</param>
+        /// <param name="sortOrder">Sort Order. Default value desc. (optional, default to desc)</param>
+        /// <param name="language">Filter by matching language - case insensitive. (optional)</param>
+        /// <param name="sortBy">Sort by. Default value dateModified. (optional, default to dateModified)</param>
+        /// <returns>ApiResponse of EmailSummarySettingEntityListing</returns>
+        
+        public ApiResponse< EmailSummarySettingEntityListing > GetConversationsEmailsSummariesSettingsWithHttpInfo (int? pageNumber = null, int? pageSize = null, string name = null, string sortOrder = null, string language = null, string sortBy = null)
+        { 
+
+            var localVarPath = "/api/v2/conversations/emails/summaries/settings";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+            if (pageNumber != null) localVarQueryParams.Add(new Tuple<string, string>("pageNumber", this.Configuration.ApiClient.ParameterToString(pageNumber)));
+            if (pageSize != null) localVarQueryParams.Add(new Tuple<string, string>("pageSize", this.Configuration.ApiClient.ParameterToString(pageSize)));
+            if (name != null) localVarQueryParams.Add(new Tuple<string, string>("name", this.Configuration.ApiClient.ParameterToString(name)));
+            if (sortOrder != null) localVarQueryParams.Add(new Tuple<string, string>("sortOrder", this.Configuration.ApiClient.ParameterToString(sortOrder)));
+            if (language != null) localVarQueryParams.Add(new Tuple<string, string>("language", this.Configuration.ApiClient.ParameterToString(language)));
+            if (sortBy != null) localVarQueryParams.Add(new Tuple<string, string>("sortBy", this.Configuration.ApiClient.ParameterToString(sortBy)));
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetConversationsEmailsSummariesSettings: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetConversationsEmailsSummariesSettings: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetConversationsEmailsSummariesSettings: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<EmailSummarySettingEntityListing>(localVarStatusCode,
+                localVarHeaders,
+                (EmailSummarySettingEntityListing) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(EmailSummarySettingEntityListing)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Get all email summary settings. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageNumber">Page number. (optional, default to 1)</param>
+        /// <param name="pageSize">Page size. The maximum page size is 100. (optional, default to 25)</param>
+        /// <param name="name">Filter by partially matching name - case insensitive. (optional)</param>
+        /// <param name="sortOrder">Sort Order. Default value desc. (optional, default to desc)</param>
+        /// <param name="language">Filter by matching language - case insensitive. (optional)</param>
+        /// <param name="sortBy">Sort by. Default value dateModified. (optional, default to dateModified)</param>
+        /// <returns>Task of EmailSummarySettingEntityListing</returns>
+        
+        public async System.Threading.Tasks.Task<EmailSummarySettingEntityListing> GetConversationsEmailsSummariesSettingsAsync (int? pageNumber = null, int? pageSize = null, string name = null, string sortOrder = null, string language = null, string sortBy = null)
+        {
+             ApiResponse<EmailSummarySettingEntityListing> localVarResponse = await GetConversationsEmailsSummariesSettingsAsyncWithHttpInfo(pageNumber, pageSize, name, sortOrder, language, sortBy);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Get all email summary settings. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageNumber">Page number. (optional, default to 1)</param>
+        /// <param name="pageSize">Page size. The maximum page size is 100. (optional, default to 25)</param>
+        /// <param name="name">Filter by partially matching name - case insensitive. (optional)</param>
+        /// <param name="sortOrder">Sort Order. Default value desc. (optional, default to desc)</param>
+        /// <param name="language">Filter by matching language - case insensitive. (optional)</param>
+        /// <param name="sortBy">Sort by. Default value dateModified. (optional, default to dateModified)</param>
+        /// <returns>Task of ApiResponse (EmailSummarySettingEntityListing)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<EmailSummarySettingEntityListing>> GetConversationsEmailsSummariesSettingsAsyncWithHttpInfo (int? pageNumber = null, int? pageSize = null, string name = null, string sortOrder = null, string language = null, string sortBy = null)
+        { 
+
+            var localVarPath = "/api/v2/conversations/emails/summaries/settings";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+            if (pageNumber != null) localVarQueryParams.Add(new Tuple<string, string>("pageNumber", this.Configuration.ApiClient.ParameterToString(pageNumber)));
+            if (pageSize != null) localVarQueryParams.Add(new Tuple<string, string>("pageSize", this.Configuration.ApiClient.ParameterToString(pageSize)));
+            if (name != null) localVarQueryParams.Add(new Tuple<string, string>("name", this.Configuration.ApiClient.ParameterToString(name)));
+            if (sortOrder != null) localVarQueryParams.Add(new Tuple<string, string>("sortOrder", this.Configuration.ApiClient.ParameterToString(sortOrder)));
+            if (language != null) localVarQueryParams.Add(new Tuple<string, string>("language", this.Configuration.ApiClient.ParameterToString(language)));
+            if (sortBy != null) localVarQueryParams.Add(new Tuple<string, string>("sortBy", this.Configuration.ApiClient.ParameterToString(sortBy)));
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetConversationsEmailsSummariesSettings: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetConversationsEmailsSummariesSettings: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetConversationsEmailsSummariesSettings: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<EmailSummarySettingEntityListing>(localVarStatusCode,
+                localVarHeaders,
+                (EmailSummarySettingEntityListing) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(EmailSummarySettingEntityListing)),
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }
@@ -4606,6 +6713,429 @@ namespace PureCloudPlatform.Client.V2.Api
 
 
         /// <summary>
+        /// Get the status of a discovery snapshot. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="snapshotId">Snapshot ID</param>
+        /// <returns>GetDiscoveryResponse</returns>
+        
+        public GetDiscoveryResponse GetGuidesTranscriptsDiscoverySnapshotId (string snapshotId)
+        {
+             ApiResponse<GetDiscoveryResponse> localVarResponse = GetGuidesTranscriptsDiscoverySnapshotIdWithHttpInfo(snapshotId);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get the status of a discovery snapshot. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="snapshotId">Snapshot ID</param>
+        /// <returns>ApiResponse of GetDiscoveryResponse</returns>
+        
+        public ApiResponse< GetDiscoveryResponse > GetGuidesTranscriptsDiscoverySnapshotIdWithHttpInfo (string snapshotId)
+        { 
+            // verify the required parameter 'snapshotId' is set
+            if (snapshotId == null)
+                throw new ApiException(400, "Missing required parameter 'snapshotId' when calling AIStudioApi->GetGuidesTranscriptsDiscoverySnapshotId");
+
+            var localVarPath = "/api/v2/guides/transcripts/discovery/{snapshotId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (snapshotId != null) localVarPathParams.Add("snapshotId", this.Configuration.ApiClient.ParameterToString(snapshotId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetGuidesTranscriptsDiscoverySnapshotId: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetGuidesTranscriptsDiscoverySnapshotId: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetGuidesTranscriptsDiscoverySnapshotId: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<GetDiscoveryResponse>(localVarStatusCode,
+                localVarHeaders,
+                (GetDiscoveryResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(GetDiscoveryResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Get the status of a discovery snapshot. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="snapshotId">Snapshot ID</param>
+        /// <returns>Task of GetDiscoveryResponse</returns>
+        
+        public async System.Threading.Tasks.Task<GetDiscoveryResponse> GetGuidesTranscriptsDiscoverySnapshotIdAsync (string snapshotId)
+        {
+             ApiResponse<GetDiscoveryResponse> localVarResponse = await GetGuidesTranscriptsDiscoverySnapshotIdAsyncWithHttpInfo(snapshotId);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Get the status of a discovery snapshot. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="snapshotId">Snapshot ID</param>
+        /// <returns>Task of ApiResponse (GetDiscoveryResponse)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<GetDiscoveryResponse>> GetGuidesTranscriptsDiscoverySnapshotIdAsyncWithHttpInfo (string snapshotId)
+        { 
+            // verify the required parameter 'snapshotId' is set
+            if (snapshotId == null)
+                throw new ApiException(400, "Missing required parameter 'snapshotId' when calling AIStudioApi->GetGuidesTranscriptsDiscoverySnapshotId");
+            
+
+            var localVarPath = "/api/v2/guides/transcripts/discovery/{snapshotId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (snapshotId != null) localVarPathParams.Add("snapshotId", this.Configuration.ApiClient.ParameterToString(snapshotId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetGuidesTranscriptsDiscoverySnapshotId: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetGuidesTranscriptsDiscoverySnapshotId: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetGuidesTranscriptsDiscoverySnapshotId: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<GetDiscoveryResponse>(localVarStatusCode,
+                localVarHeaders,
+                (GetDiscoveryResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(GetDiscoveryResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Get the status of a guide generation job. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="snapshotId">Snapshot ID</param>
+        /// <param name="rfcName">RFC name</param>
+        /// <returns>GetGenerationResponse</returns>
+        
+        public GetGenerationResponse GetGuidesTranscriptsSnapshotGenerate (string snapshotId, string rfcName)
+        {
+             ApiResponse<GetGenerationResponse> localVarResponse = GetGuidesTranscriptsSnapshotGenerateWithHttpInfo(snapshotId, rfcName);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get the status of a guide generation job. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="snapshotId">Snapshot ID</param>
+        /// <param name="rfcName">RFC name</param>
+        /// <returns>ApiResponse of GetGenerationResponse</returns>
+        
+        public ApiResponse< GetGenerationResponse > GetGuidesTranscriptsSnapshotGenerateWithHttpInfo (string snapshotId, string rfcName)
+        { 
+            // verify the required parameter 'snapshotId' is set
+            if (snapshotId == null)
+                throw new ApiException(400, "Missing required parameter 'snapshotId' when calling AIStudioApi->GetGuidesTranscriptsSnapshotGenerate");
+            // verify the required parameter 'rfcName' is set
+            if (rfcName == null)
+                throw new ApiException(400, "Missing required parameter 'rfcName' when calling AIStudioApi->GetGuidesTranscriptsSnapshotGenerate");
+
+            var localVarPath = "/api/v2/guides/transcripts/snapshots/{snapshotId}/generate";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (snapshotId != null) localVarPathParams.Add("snapshotId", this.Configuration.ApiClient.ParameterToString(snapshotId));
+
+            // Query params
+            if (rfcName != null) localVarQueryParams.Add(new Tuple<string, string>("rfcName", this.Configuration.ApiClient.ParameterToString(rfcName)));
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetGuidesTranscriptsSnapshotGenerate: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetGuidesTranscriptsSnapshotGenerate: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetGuidesTranscriptsSnapshotGenerate: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<GetGenerationResponse>(localVarStatusCode,
+                localVarHeaders,
+                (GetGenerationResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(GetGenerationResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Get the status of a guide generation job. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="snapshotId">Snapshot ID</param>
+        /// <param name="rfcName">RFC name</param>
+        /// <returns>Task of GetGenerationResponse</returns>
+        
+        public async System.Threading.Tasks.Task<GetGenerationResponse> GetGuidesTranscriptsSnapshotGenerateAsync (string snapshotId, string rfcName)
+        {
+             ApiResponse<GetGenerationResponse> localVarResponse = await GetGuidesTranscriptsSnapshotGenerateAsyncWithHttpInfo(snapshotId, rfcName);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Get the status of a guide generation job. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="snapshotId">Snapshot ID</param>
+        /// <param name="rfcName">RFC name</param>
+        /// <returns>Task of ApiResponse (GetGenerationResponse)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<GetGenerationResponse>> GetGuidesTranscriptsSnapshotGenerateAsyncWithHttpInfo (string snapshotId, string rfcName)
+        { 
+            // verify the required parameter 'snapshotId' is set
+            if (snapshotId == null)
+                throw new ApiException(400, "Missing required parameter 'snapshotId' when calling AIStudioApi->GetGuidesTranscriptsSnapshotGenerate");
+            
+            // verify the required parameter 'rfcName' is set
+            if (rfcName == null)
+                throw new ApiException(400, "Missing required parameter 'rfcName' when calling AIStudioApi->GetGuidesTranscriptsSnapshotGenerate");
+            
+
+            var localVarPath = "/api/v2/guides/transcripts/snapshots/{snapshotId}/generate";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (snapshotId != null) localVarPathParams.Add("snapshotId", this.Configuration.ApiClient.ParameterToString(snapshotId));
+
+            // Query params
+            if (rfcName != null) localVarQueryParams.Add(new Tuple<string, string>("rfcName", this.Configuration.ApiClient.ParameterToString(rfcName)));
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetGuidesTranscriptsSnapshotGenerate: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetGuidesTranscriptsSnapshotGenerate: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetGuidesTranscriptsSnapshotGenerate: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<GetGenerationResponse>(localVarStatusCode,
+                localVarHeaders,
+                (GetGenerationResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(GetGenerationResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
         /// Update a virtual agent. 
         /// 
         /// </summary>
@@ -4827,6 +7357,253 @@ namespace PureCloudPlatform.Client.V2.Api
             return new ApiResponse<AgenticVirtualAgent>(localVarStatusCode,
                 localVarHeaders,
                 (AgenticVirtualAgent) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(AgenticVirtualAgent)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Update a virtual agent version. 
+        /// When validateOnly is true, the update is validated without saving the version.
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <param name="body"></param>
+        /// <param name="validateOnly">Validate the update without saving the version. (optional, default to false)</param>
+        /// <returns>AgenticVirtualAgentVersion</returns>
+        
+        public AgenticVirtualAgentVersion PatchAgenticVirtualagentVersion (string virtualAgentId, string versionId, UpdateAgenticVirtualAgentVersion body, bool? validateOnly = null)
+        {
+             ApiResponse<AgenticVirtualAgentVersion> localVarResponse = PatchAgenticVirtualagentVersionWithHttpInfo(virtualAgentId, versionId, body, validateOnly);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Update a virtual agent version. 
+        /// When validateOnly is true, the update is validated without saving the version.
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <param name="body"></param>
+        /// <param name="validateOnly">Validate the update without saving the version. (optional, default to false)</param>
+        /// <returns>ApiResponse of AgenticVirtualAgentVersion</returns>
+        
+        public ApiResponse< AgenticVirtualAgentVersion > PatchAgenticVirtualagentVersionWithHttpInfo (string virtualAgentId, string versionId, UpdateAgenticVirtualAgentVersion body, bool? validateOnly = null)
+        { 
+            // verify the required parameter 'virtualAgentId' is set
+            if (virtualAgentId == null)
+                throw new ApiException(400, "Missing required parameter 'virtualAgentId' when calling AIStudioApi->PatchAgenticVirtualagentVersion");
+            // verify the required parameter 'versionId' is set
+            if (versionId == null)
+                throw new ApiException(400, "Missing required parameter 'versionId' when calling AIStudioApi->PatchAgenticVirtualagentVersion");
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling AIStudioApi->PatchAgenticVirtualagentVersion");
+
+            var localVarPath = "/api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId}";
+            var localVarHttpMethod = "Patch";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (virtualAgentId != null) localVarPathParams.Add("virtualAgentId", this.Configuration.ApiClient.ParameterToString(virtualAgentId));
+            if (versionId != null) localVarPathParams.Add("versionId", this.Configuration.ApiClient.ParameterToString(versionId));
+
+            // Query params
+            if (validateOnly != null) localVarQueryParams.Add(new Tuple<string, string>("validateOnly", this.Configuration.ApiClient.ParameterToString(validateOnly)));
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PatchAgenticVirtualagentVersion: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PatchAgenticVirtualagentVersion: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PatchAgenticVirtualagentVersion: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<AgenticVirtualAgentVersion>(localVarStatusCode,
+                localVarHeaders,
+                (AgenticVirtualAgentVersion) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(AgenticVirtualAgentVersion)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Update a virtual agent version. 
+        /// When validateOnly is true, the update is validated without saving the version.
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <param name="body"></param>
+        /// <param name="validateOnly">Validate the update without saving the version. (optional, default to false)</param>
+        /// <returns>Task of AgenticVirtualAgentVersion</returns>
+        
+        public async System.Threading.Tasks.Task<AgenticVirtualAgentVersion> PatchAgenticVirtualagentVersionAsync (string virtualAgentId, string versionId, UpdateAgenticVirtualAgentVersion body, bool? validateOnly = null)
+        {
+             ApiResponse<AgenticVirtualAgentVersion> localVarResponse = await PatchAgenticVirtualagentVersionAsyncWithHttpInfo(virtualAgentId, versionId, body, validateOnly);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Update a virtual agent version. 
+        /// When validateOnly is true, the update is validated without saving the version.
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <param name="body"></param>
+        /// <param name="validateOnly">Validate the update without saving the version. (optional, default to false)</param>
+        /// <returns>Task of ApiResponse (AgenticVirtualAgentVersion)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<AgenticVirtualAgentVersion>> PatchAgenticVirtualagentVersionAsyncWithHttpInfo (string virtualAgentId, string versionId, UpdateAgenticVirtualAgentVersion body, bool? validateOnly = null)
+        { 
+            // verify the required parameter 'virtualAgentId' is set
+            if (virtualAgentId == null)
+                throw new ApiException(400, "Missing required parameter 'virtualAgentId' when calling AIStudioApi->PatchAgenticVirtualagentVersion");
+            
+            // verify the required parameter 'versionId' is set
+            if (versionId == null)
+                throw new ApiException(400, "Missing required parameter 'versionId' when calling AIStudioApi->PatchAgenticVirtualagentVersion");
+            
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling AIStudioApi->PatchAgenticVirtualagentVersion");
+            
+
+            var localVarPath = "/api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId}";
+            var localVarHttpMethod = "Patch";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (virtualAgentId != null) localVarPathParams.Add("virtualAgentId", this.Configuration.ApiClient.ParameterToString(virtualAgentId));
+            if (versionId != null) localVarPathParams.Add("versionId", this.Configuration.ApiClient.ParameterToString(versionId));
+
+            // Query params
+            if (validateOnly != null) localVarQueryParams.Add(new Tuple<string, string>("validateOnly", this.Configuration.ApiClient.ParameterToString(validateOnly)));
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PatchAgenticVirtualagentVersion: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PatchAgenticVirtualagentVersion: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PatchAgenticVirtualagentVersion: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<AgenticVirtualAgentVersion>(localVarStatusCode,
+                localVarHeaders,
+                (AgenticVirtualAgentVersion) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(AgenticVirtualAgentVersion)),
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }
@@ -5544,6 +8321,240 @@ namespace PureCloudPlatform.Client.V2.Api
 
 
         /// <summary>
+        /// Create a virtual agent version. 
+        /// When validateOnly is true, the request is validated without creating a version.
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="body"></param>
+        /// <param name="validateOnly">Validate the request without creating the version. (optional, default to false)</param>
+        /// <returns>AgenticVirtualAgentVersion</returns>
+        
+        public AgenticVirtualAgentVersion PostAgenticVirtualagentVersions (string virtualAgentId, CreateAgenticVirtualAgentVersion body, bool? validateOnly = null)
+        {
+             ApiResponse<AgenticVirtualAgentVersion> localVarResponse = PostAgenticVirtualagentVersionsWithHttpInfo(virtualAgentId, body, validateOnly);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create a virtual agent version. 
+        /// When validateOnly is true, the request is validated without creating a version.
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="body"></param>
+        /// <param name="validateOnly">Validate the request without creating the version. (optional, default to false)</param>
+        /// <returns>ApiResponse of AgenticVirtualAgentVersion</returns>
+        
+        public ApiResponse< AgenticVirtualAgentVersion > PostAgenticVirtualagentVersionsWithHttpInfo (string virtualAgentId, CreateAgenticVirtualAgentVersion body, bool? validateOnly = null)
+        { 
+            // verify the required parameter 'virtualAgentId' is set
+            if (virtualAgentId == null)
+                throw new ApiException(400, "Missing required parameter 'virtualAgentId' when calling AIStudioApi->PostAgenticVirtualagentVersions");
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling AIStudioApi->PostAgenticVirtualagentVersions");
+
+            var localVarPath = "/api/v2/agentic/virtualagents/{virtualAgentId}/versions";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (virtualAgentId != null) localVarPathParams.Add("virtualAgentId", this.Configuration.ApiClient.ParameterToString(virtualAgentId));
+
+            // Query params
+            if (validateOnly != null) localVarQueryParams.Add(new Tuple<string, string>("validateOnly", this.Configuration.ApiClient.ParameterToString(validateOnly)));
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostAgenticVirtualagentVersions: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostAgenticVirtualagentVersions: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostAgenticVirtualagentVersions: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<AgenticVirtualAgentVersion>(localVarStatusCode,
+                localVarHeaders,
+                (AgenticVirtualAgentVersion) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(AgenticVirtualAgentVersion)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Create a virtual agent version. 
+        /// When validateOnly is true, the request is validated without creating a version.
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="body"></param>
+        /// <param name="validateOnly">Validate the request without creating the version. (optional, default to false)</param>
+        /// <returns>Task of AgenticVirtualAgentVersion</returns>
+        
+        public async System.Threading.Tasks.Task<AgenticVirtualAgentVersion> PostAgenticVirtualagentVersionsAsync (string virtualAgentId, CreateAgenticVirtualAgentVersion body, bool? validateOnly = null)
+        {
+             ApiResponse<AgenticVirtualAgentVersion> localVarResponse = await PostAgenticVirtualagentVersionsAsyncWithHttpInfo(virtualAgentId, body, validateOnly);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Create a virtual agent version. 
+        /// When validateOnly is true, the request is validated without creating a version.
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="body"></param>
+        /// <param name="validateOnly">Validate the request without creating the version. (optional, default to false)</param>
+        /// <returns>Task of ApiResponse (AgenticVirtualAgentVersion)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<AgenticVirtualAgentVersion>> PostAgenticVirtualagentVersionsAsyncWithHttpInfo (string virtualAgentId, CreateAgenticVirtualAgentVersion body, bool? validateOnly = null)
+        { 
+            // verify the required parameter 'virtualAgentId' is set
+            if (virtualAgentId == null)
+                throw new ApiException(400, "Missing required parameter 'virtualAgentId' when calling AIStudioApi->PostAgenticVirtualagentVersions");
+            
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling AIStudioApi->PostAgenticVirtualagentVersions");
+            
+
+            var localVarPath = "/api/v2/agentic/virtualagents/{virtualAgentId}/versions";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (virtualAgentId != null) localVarPathParams.Add("virtualAgentId", this.Configuration.ApiClient.ParameterToString(virtualAgentId));
+
+            // Query params
+            if (validateOnly != null) localVarQueryParams.Add(new Tuple<string, string>("validateOnly", this.Configuration.ApiClient.ParameterToString(validateOnly)));
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostAgenticVirtualagentVersions: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostAgenticVirtualagentVersions: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostAgenticVirtualagentVersions: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<AgenticVirtualAgentVersion>(localVarStatusCode,
+                localVarHeaders,
+                (AgenticVirtualAgentVersion) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(AgenticVirtualAgentVersion)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
         /// Create a virtual agent. 
         /// 
         /// </summary>
@@ -5752,6 +8763,434 @@ namespace PureCloudPlatform.Client.V2.Api
             return new ApiResponse<AgenticVirtualAgent>(localVarStatusCode,
                 localVarHeaders,
                 (AgenticVirtualAgent) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(AgenticVirtualAgent)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Trigger summary preview event generation. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body"></param>
+        /// <returns></returns>
+        
+        public void PostConversationsEmailsSummariesPreview (EmailSummarySettingWithTranscript body)
+        {
+             PostConversationsEmailsSummariesPreviewWithHttpInfo(body);
+        }
+
+        /// <summary>
+        /// Trigger summary preview event generation. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body"></param>
+        /// <returns>ApiResponse of Object(void)</returns>
+        
+        public ApiResponse<Object> PostConversationsEmailsSummariesPreviewWithHttpInfo (EmailSummarySettingWithTranscript body)
+        { 
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling AIStudioApi->PostConversationsEmailsSummariesPreview");
+
+            var localVarPath = "/api/v2/conversations/emails/summaries/preview";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostConversationsEmailsSummariesPreview: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostConversationsEmailsSummariesPreview: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostConversationsEmailsSummariesPreview: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Object>(localVarStatusCode,
+                localVarHeaders,
+                null,
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Trigger summary preview event generation. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body"></param>
+        /// <returns>Task of void</returns>
+        
+        public async System.Threading.Tasks.Task PostConversationsEmailsSummariesPreviewAsync (EmailSummarySettingWithTranscript body)
+        {
+             await PostConversationsEmailsSummariesPreviewAsyncWithHttpInfo(body);
+
+        }
+
+        /// <summary>
+        /// Trigger summary preview event generation. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body"></param>
+        /// <returns>Task of ApiResponse</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<Object>> PostConversationsEmailsSummariesPreviewAsyncWithHttpInfo (EmailSummarySettingWithTranscript body)
+        { 
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling AIStudioApi->PostConversationsEmailsSummariesPreview");
+            
+
+            var localVarPath = "/api/v2/conversations/emails/summaries/preview";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostConversationsEmailsSummariesPreview: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostConversationsEmailsSummariesPreview: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostConversationsEmailsSummariesPreview: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Object>(localVarStatusCode,
+                localVarHeaders,
+                null,
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Create an email summary setting. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body"></param>
+        /// <returns>EmailSummarySetting</returns>
+        
+        public EmailSummarySetting PostConversationsEmailsSummariesSettings (EmailSummarySetting body)
+        {
+             ApiResponse<EmailSummarySetting> localVarResponse = PostConversationsEmailsSummariesSettingsWithHttpInfo(body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create an email summary setting. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body"></param>
+        /// <returns>ApiResponse of EmailSummarySetting</returns>
+        
+        public ApiResponse< EmailSummarySetting > PostConversationsEmailsSummariesSettingsWithHttpInfo (EmailSummarySetting body)
+        { 
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling AIStudioApi->PostConversationsEmailsSummariesSettings");
+
+            var localVarPath = "/api/v2/conversations/emails/summaries/settings";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostConversationsEmailsSummariesSettings: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostConversationsEmailsSummariesSettings: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostConversationsEmailsSummariesSettings: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<EmailSummarySetting>(localVarStatusCode,
+                localVarHeaders,
+                (EmailSummarySetting) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(EmailSummarySetting)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Create an email summary setting. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body"></param>
+        /// <returns>Task of EmailSummarySetting</returns>
+        
+        public async System.Threading.Tasks.Task<EmailSummarySetting> PostConversationsEmailsSummariesSettingsAsync (EmailSummarySetting body)
+        {
+             ApiResponse<EmailSummarySetting> localVarResponse = await PostConversationsEmailsSummariesSettingsAsyncWithHttpInfo(body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Create an email summary setting. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body"></param>
+        /// <returns>Task of ApiResponse (EmailSummarySetting)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<EmailSummarySetting>> PostConversationsEmailsSummariesSettingsAsyncWithHttpInfo (EmailSummarySetting body)
+        { 
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling AIStudioApi->PostConversationsEmailsSummariesSettings");
+            
+
+            var localVarPath = "/api/v2/conversations/emails/summaries/settings";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostConversationsEmailsSummariesSettings: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostConversationsEmailsSummariesSettings: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostConversationsEmailsSummariesSettings: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<EmailSummarySetting>(localVarStatusCode,
+                localVarHeaders,
+                (EmailSummarySetting) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(EmailSummarySetting)),
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }
@@ -7320,6 +10759,449 @@ namespace PureCloudPlatform.Client.V2.Api
 
 
         /// <summary>
+        /// Create a discovery job. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body"></param>
+        /// <returns>DiscoveryResponse</returns>
+        
+        public DiscoveryResponse PostGuidesTranscriptsDiscovery (DiscoveryRequest body)
+        {
+             ApiResponse<DiscoveryResponse> localVarResponse = PostGuidesTranscriptsDiscoveryWithHttpInfo(body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create a discovery job. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body"></param>
+        /// <returns>ApiResponse of DiscoveryResponse</returns>
+        
+        public ApiResponse< DiscoveryResponse > PostGuidesTranscriptsDiscoveryWithHttpInfo (DiscoveryRequest body)
+        { 
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling AIStudioApi->PostGuidesTranscriptsDiscovery");
+
+            var localVarPath = "/api/v2/guides/transcripts/discovery";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostGuidesTranscriptsDiscovery: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostGuidesTranscriptsDiscovery: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostGuidesTranscriptsDiscovery: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<DiscoveryResponse>(localVarStatusCode,
+                localVarHeaders,
+                (DiscoveryResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(DiscoveryResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Create a discovery job. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body"></param>
+        /// <returns>Task of DiscoveryResponse</returns>
+        
+        public async System.Threading.Tasks.Task<DiscoveryResponse> PostGuidesTranscriptsDiscoveryAsync (DiscoveryRequest body)
+        {
+             ApiResponse<DiscoveryResponse> localVarResponse = await PostGuidesTranscriptsDiscoveryAsyncWithHttpInfo(body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Create a discovery job. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body"></param>
+        /// <returns>Task of ApiResponse (DiscoveryResponse)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<DiscoveryResponse>> PostGuidesTranscriptsDiscoveryAsyncWithHttpInfo (DiscoveryRequest body)
+        { 
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling AIStudioApi->PostGuidesTranscriptsDiscovery");
+            
+
+            var localVarPath = "/api/v2/guides/transcripts/discovery";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostGuidesTranscriptsDiscovery: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostGuidesTranscriptsDiscovery: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostGuidesTranscriptsDiscovery: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<DiscoveryResponse>(localVarStatusCode,
+                localVarHeaders,
+                (DiscoveryResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(DiscoveryResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Create a guide generation job. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="snapshotId">Snapshot ID</param>
+        /// <param name="body"></param>
+        /// <returns>GenerateEntryResponse</returns>
+        
+        public GenerateEntryResponse PostGuidesTranscriptsSnapshotGenerate (string snapshotId, GenerateEntryRequest body)
+        {
+             ApiResponse<GenerateEntryResponse> localVarResponse = PostGuidesTranscriptsSnapshotGenerateWithHttpInfo(snapshotId, body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create a guide generation job. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="snapshotId">Snapshot ID</param>
+        /// <param name="body"></param>
+        /// <returns>ApiResponse of GenerateEntryResponse</returns>
+        
+        public ApiResponse< GenerateEntryResponse > PostGuidesTranscriptsSnapshotGenerateWithHttpInfo (string snapshotId, GenerateEntryRequest body)
+        { 
+            // verify the required parameter 'snapshotId' is set
+            if (snapshotId == null)
+                throw new ApiException(400, "Missing required parameter 'snapshotId' when calling AIStudioApi->PostGuidesTranscriptsSnapshotGenerate");
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling AIStudioApi->PostGuidesTranscriptsSnapshotGenerate");
+
+            var localVarPath = "/api/v2/guides/transcripts/snapshots/{snapshotId}/generate";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (snapshotId != null) localVarPathParams.Add("snapshotId", this.Configuration.ApiClient.ParameterToString(snapshotId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostGuidesTranscriptsSnapshotGenerate: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostGuidesTranscriptsSnapshotGenerate: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostGuidesTranscriptsSnapshotGenerate: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<GenerateEntryResponse>(localVarStatusCode,
+                localVarHeaders,
+                (GenerateEntryResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(GenerateEntryResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Create a guide generation job. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="snapshotId">Snapshot ID</param>
+        /// <param name="body"></param>
+        /// <returns>Task of GenerateEntryResponse</returns>
+        
+        public async System.Threading.Tasks.Task<GenerateEntryResponse> PostGuidesTranscriptsSnapshotGenerateAsync (string snapshotId, GenerateEntryRequest body)
+        {
+             ApiResponse<GenerateEntryResponse> localVarResponse = await PostGuidesTranscriptsSnapshotGenerateAsyncWithHttpInfo(snapshotId, body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Create a guide generation job. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="snapshotId">Snapshot ID</param>
+        /// <param name="body"></param>
+        /// <returns>Task of ApiResponse (GenerateEntryResponse)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<GenerateEntryResponse>> PostGuidesTranscriptsSnapshotGenerateAsyncWithHttpInfo (string snapshotId, GenerateEntryRequest body)
+        { 
+            // verify the required parameter 'snapshotId' is set
+            if (snapshotId == null)
+                throw new ApiException(400, "Missing required parameter 'snapshotId' when calling AIStudioApi->PostGuidesTranscriptsSnapshotGenerate");
+            
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling AIStudioApi->PostGuidesTranscriptsSnapshotGenerate");
+            
+
+            var localVarPath = "/api/v2/guides/transcripts/snapshots/{snapshotId}/generate";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (snapshotId != null) localVarPathParams.Add("snapshotId", this.Configuration.ApiClient.ParameterToString(snapshotId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostGuidesTranscriptsSnapshotGenerate: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostGuidesTranscriptsSnapshotGenerate: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostGuidesTranscriptsSnapshotGenerate: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<GenerateEntryResponse>(localVarStatusCode,
+                localVarHeaders,
+                (GenerateEntryResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(GenerateEntryResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
         /// Generate presigned URL for uploading a file content to generate guide 
         /// 
         /// </summary>
@@ -7528,6 +11410,234 @@ namespace PureCloudPlatform.Client.V2.Api
             return new ApiResponse<UploadUrlResponse>(localVarStatusCode,
                 localVarHeaders,
                 (UploadUrlResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(UploadUrlResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Update an email summary setting. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="summarySettingId">Summary setting id</param>
+        /// <param name="body"></param>
+        /// <returns>EmailSummarySetting</returns>
+        
+        public EmailSummarySetting PutConversationsEmailsSummariesSetting (string summarySettingId, EmailSummarySetting body)
+        {
+             ApiResponse<EmailSummarySetting> localVarResponse = PutConversationsEmailsSummariesSettingWithHttpInfo(summarySettingId, body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Update an email summary setting. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="summarySettingId">Summary setting id</param>
+        /// <param name="body"></param>
+        /// <returns>ApiResponse of EmailSummarySetting</returns>
+        
+        public ApiResponse< EmailSummarySetting > PutConversationsEmailsSummariesSettingWithHttpInfo (string summarySettingId, EmailSummarySetting body)
+        { 
+            // verify the required parameter 'summarySettingId' is set
+            if (summarySettingId == null)
+                throw new ApiException(400, "Missing required parameter 'summarySettingId' when calling AIStudioApi->PutConversationsEmailsSummariesSetting");
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling AIStudioApi->PutConversationsEmailsSummariesSetting");
+
+            var localVarPath = "/api/v2/conversations/emails/summaries/settings/{summarySettingId}";
+            var localVarHttpMethod = "Put";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (summarySettingId != null) localVarPathParams.Add("summarySettingId", this.Configuration.ApiClient.ParameterToString(summarySettingId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PutConversationsEmailsSummariesSetting: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PutConversationsEmailsSummariesSetting: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PutConversationsEmailsSummariesSetting: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<EmailSummarySetting>(localVarStatusCode,
+                localVarHeaders,
+                (EmailSummarySetting) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(EmailSummarySetting)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Update an email summary setting. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="summarySettingId">Summary setting id</param>
+        /// <param name="body"></param>
+        /// <returns>Task of EmailSummarySetting</returns>
+        
+        public async System.Threading.Tasks.Task<EmailSummarySetting> PutConversationsEmailsSummariesSettingAsync (string summarySettingId, EmailSummarySetting body)
+        {
+             ApiResponse<EmailSummarySetting> localVarResponse = await PutConversationsEmailsSummariesSettingAsyncWithHttpInfo(summarySettingId, body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Update an email summary setting. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="summarySettingId">Summary setting id</param>
+        /// <param name="body"></param>
+        /// <returns>Task of ApiResponse (EmailSummarySetting)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<EmailSummarySetting>> PutConversationsEmailsSummariesSettingAsyncWithHttpInfo (string summarySettingId, EmailSummarySetting body)
+        { 
+            // verify the required parameter 'summarySettingId' is set
+            if (summarySettingId == null)
+                throw new ApiException(400, "Missing required parameter 'summarySettingId' when calling AIStudioApi->PutConversationsEmailsSummariesSetting");
+            
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling AIStudioApi->PutConversationsEmailsSummariesSetting");
+            
+
+            var localVarPath = "/api/v2/conversations/emails/summaries/settings/{summarySettingId}";
+            var localVarHttpMethod = "Put";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (summarySettingId != null) localVarPathParams.Add("summarySettingId", this.Configuration.ApiClient.ParameterToString(summarySettingId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PutConversationsEmailsSummariesSetting: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PutConversationsEmailsSummariesSetting: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PutConversationsEmailsSummariesSetting: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<EmailSummarySetting>(localVarStatusCode,
+                localVarHeaders,
+                (EmailSummarySetting) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(EmailSummarySetting)),
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }

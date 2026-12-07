@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -26,15 +27,13 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="Participant">Participant.</param>
         /// <param name="TopicPhrase">TopicPhrase.</param>
         /// <param name="MatchedTranscript">MatchedTranscript.</param>
-        /// <param name="Confidence">Confidence.</param>
-        public V2StaTopicsDetectedRealtimeTopicRealTimeTopicTag(string TopicId = null, string TopicName = null, string Participant = null, string TopicPhrase = null, string MatchedTranscript = null, long? Confidence = null)
+        public V2StaTopicsDetectedRealtimeTopicRealTimeTopicTag(string TopicId = null, string TopicName = null, string Participant = null, string TopicPhrase = null, string MatchedTranscript = null)
         {
             this.TopicId = TopicId;
             this.TopicName = TopicName;
             this.Participant = Participant;
             this.TopicPhrase = TopicPhrase;
             this.MatchedTranscript = MatchedTranscript;
-            this.Confidence = Confidence;
             
         }
         
@@ -79,14 +78,6 @@ namespace PureCloudPlatform.Client.V2.Model
         public string MatchedTranscript { get; set; }
 
 
-
-        /// <summary>
-        /// Gets or Sets Confidence
-        /// </summary>
-        [DataMember(Name="confidence", EmitDefaultValue=false)]
-        public long? Confidence { get; set; }
-
-
         /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
@@ -101,7 +92,6 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  Participant: ").Append(Participant).Append("\n");
             sb.Append("  TopicPhrase: ").Append(TopicPhrase).Append("\n");
             sb.Append("  MatchedTranscript: ").Append(MatchedTranscript).Append("\n");
-            sb.Append("  Confidence: ").Append(Confidence).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -166,11 +156,6 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.MatchedTranscript == other.MatchedTranscript ||
                     this.MatchedTranscript != null &&
                     this.MatchedTranscript.Equals(other.MatchedTranscript)
-                ) &&
-                (
-                    this.Confidence == other.Confidence ||
-                    this.Confidence != null &&
-                    this.Confidence.Equals(other.Confidence)
                 );
         }
 
@@ -199,9 +184,6 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.MatchedTranscript != null)
                     hash = hash * 59 + this.MatchedTranscript.GetHashCode();
-
-                if (this.Confidence != null)
-                    hash = hash * 59 + this.Confidence.GetHashCode();
 
                 return hash;
             }

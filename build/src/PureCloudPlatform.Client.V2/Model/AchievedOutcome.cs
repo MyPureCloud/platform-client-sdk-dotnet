@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -28,9 +29,11 @@ namespace PureCloudPlatform.Client.V2.Model
         /// Initializes a new instance of the <see cref="AchievedOutcome" /> class.
         /// </summary>
         /// <param name="Id">The ID of the outcome achieved. (required).</param>
-        public AchievedOutcome(string Id = null)
+        /// <param name="SelfUri">SelfUri.</param>
+        public AchievedOutcome(string Id = null, string SelfUri = null)
         {
             this.Id = Id;
+            this.SelfUri = SelfUri;
             
         }
         
@@ -46,11 +49,10 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
         /// <summary>
-        /// The URI for this object
+        /// Gets or Sets SelfUri
         /// </summary>
-        /// <value>The URI for this object</value>
         [DataMember(Name="selfUri", EmitDefaultValue=false)]
-        public string SelfUri { get; private set; }
+        public string SelfUri { get; set; }
 
 
         /// <summary>

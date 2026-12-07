@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -26,13 +27,15 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="Success">Indicated whether or not the operation was successful.</param>
         /// <param name="Result">The result of the operation.</param>
         /// <param name="Error">Error that occurred during the operation.</param>
-        public TestExecutionOperationResult(int? Step = null, string Name = null, bool? Success = null, Object Result = null, ErrorBody Error = null)
+        /// <param name="DurationMs">Time in milliseconds taken to execute this step.</param>
+        public TestExecutionOperationResult(int? Step = null, string Name = null, bool? Success = null, Object Result = null, ErrorBody Error = null, long? DurationMs = null)
         {
             this.Step = Step;
             this.Name = Name;
             this.Success = Success;
             this.Result = Result;
             this.Error = Error;
+            this.DurationMs = DurationMs;
             
         }
         
@@ -82,6 +85,15 @@ namespace PureCloudPlatform.Client.V2.Model
         public ErrorBody Error { get; set; }
 
 
+
+        /// <summary>
+        /// Time in milliseconds taken to execute this step
+        /// </summary>
+        /// <value>Time in milliseconds taken to execute this step</value>
+        [DataMember(Name="durationMs", EmitDefaultValue=false)]
+        public long? DurationMs { get; set; }
+
+
         /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
@@ -96,6 +108,7 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  Success: ").Append(Success).Append("\n");
             sb.Append("  Result: ").Append(Result).Append("\n");
             sb.Append("  Error: ").Append(Error).Append("\n");
+            sb.Append("  DurationMs: ").Append(DurationMs).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -160,6 +173,11 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.Error == other.Error ||
                     this.Error != null &&
                     this.Error.Equals(other.Error)
+                ) &&
+                (
+                    this.DurationMs == other.DurationMs ||
+                    this.DurationMs != null &&
+                    this.DurationMs.Equals(other.DurationMs)
                 );
         }
 
@@ -188,6 +206,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.Error != null)
                     hash = hash * 59 + this.Error.GetHashCode();
+
+                if (this.DurationMs != null)
+                    hash = hash * 59 + this.DurationMs.GetHashCode();
 
                 return hash;
             }

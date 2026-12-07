@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -46,11 +47,50 @@ namespace PureCloudPlatform.Client.V2.Model
             Notmatches
         }
         /// <summary>
+        /// Optional operator on how to match array attributes, default is MatchAny. Valid values: MatchAny, MatchAll, MatchOnly
+        /// </summary>
+        /// <value>Optional operator on how to match array attributes, default is MatchAny. Valid values: MatchAny, MatchAll, MatchOnly</value>
+        [JsonConverter(typeof(UpgradeSdkEnumConverter))]
+        public enum ArrayOperatorEnum
+        {
+            /// <summary>
+            /// Your SDK version is out of date and an unknown enum value was encountered. 
+            /// Please upgrade the SDK using the command "Upgrade-Package PureCloudApiSdk" 
+            /// in the Package Manager Console
+            /// </summary>
+            [EnumMember(Value = "OUTDATED_SDK_VERSION")]
+            OutdatedSdkVersion,
+            
+            /// <summary>
+            /// Enum Matchany for "MatchAny"
+            /// </summary>
+            [EnumMember(Value = "MatchAny")]
+            Matchany,
+            
+            /// <summary>
+            /// Enum Matchall for "MatchAll"
+            /// </summary>
+            [EnumMember(Value = "MatchAll")]
+            Matchall,
+            
+            /// <summary>
+            /// Enum Matchonly for "MatchOnly"
+            /// </summary>
+            [EnumMember(Value = "MatchOnly")]
+            Matchonly
+        }
+        /// <summary>
         /// Optional operator, default is Matches. Valid values: Matches, NotMatches
         /// </summary>
         /// <value>Optional operator, default is Matches. Valid values: Matches, NotMatches</value>
         [DataMember(Name="operator", EmitDefaultValue=false)]
         public OperatorEnum? Operator { get; set; }
+        /// <summary>
+        /// Optional operator on how to match array attributes, default is MatchAny. Valid values: MatchAny, MatchAll, MatchOnly
+        /// </summary>
+        /// <value>Optional operator on how to match array attributes, default is MatchAny. Valid values: MatchAny, MatchAll, MatchOnly</value>
+        [DataMember(Name="arrayOperator", EmitDefaultValue=false)]
+        public ArrayOperatorEnum? ArrayOperator { get; set; }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="JourneyViewElementFilterPredicate" /> class.
@@ -63,12 +103,14 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="Dimension">the element&#39;s attribute being filtered on (required).</param>
         /// <param name="Values">the values of the attribute to filter on (required).</param>
         /// <param name="Operator">Optional operator, default is Matches. Valid values: Matches, NotMatches.</param>
+        /// <param name="ArrayOperator">Optional operator on how to match array attributes, default is MatchAny. Valid values: MatchAny, MatchAll, MatchOnly.</param>
         /// <param name="NoValue">set this to true if no specific value to be considered.</param>
-        public JourneyViewElementFilterPredicate(string Dimension = null, List<string> Values = null, OperatorEnum? Operator = null, bool? NoValue = null)
+        public JourneyViewElementFilterPredicate(string Dimension = null, List<string> Values = null, OperatorEnum? Operator = null, ArrayOperatorEnum? ArrayOperator = null, bool? NoValue = null)
         {
             this.Dimension = Dimension;
             this.Values = Values;
             this.Operator = Operator;
+            this.ArrayOperator = ArrayOperator;
             this.NoValue = NoValue;
             
         }
@@ -95,6 +137,8 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
 
+
+
         /// <summary>
         /// set this to true if no specific value to be considered
         /// </summary>
@@ -115,6 +159,7 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  Dimension: ").Append(Dimension).Append("\n");
             sb.Append("  Values: ").Append(Values).Append("\n");
             sb.Append("  Operator: ").Append(Operator).Append("\n");
+            sb.Append("  ArrayOperator: ").Append(ArrayOperator).Append("\n");
             sb.Append("  NoValue: ").Append(NoValue).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -172,6 +217,11 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.Operator.Equals(other.Operator)
                 ) &&
                 (
+                    this.ArrayOperator == other.ArrayOperator ||
+                    this.ArrayOperator != null &&
+                    this.ArrayOperator.Equals(other.ArrayOperator)
+                ) &&
+                (
                     this.NoValue == other.NoValue ||
                     this.NoValue != null &&
                     this.NoValue.Equals(other.NoValue)
@@ -197,6 +247,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.Operator != null)
                     hash = hash * 59 + this.Operator.GetHashCode();
+
+                if (this.ArrayOperator != null)
+                    hash = hash * 59 + this.ArrayOperator.GetHashCode();
 
                 if (this.NoValue != null)
                     hash = hash * 59 + this.NoValue.GetHashCode();

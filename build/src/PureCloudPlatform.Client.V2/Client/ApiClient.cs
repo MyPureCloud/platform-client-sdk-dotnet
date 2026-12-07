@@ -14,6 +14,7 @@ using Newtonsoft.Json;
 using PureCloudPlatform.Client.V2.Extensions;
 using System.Net.Http;
 using System.Security.Cryptography.X509Certificates;
+using PureCloudPlatform.Client.V2.Model;
 
 namespace PureCloudPlatform.Client.V2.Client
 {
@@ -100,6 +101,8 @@ namespace PureCloudPlatform.Client.V2.Client
             serializerSettings.Converters.Add(new Iso8601DateTimeConverter());
             serializerSettings.Converters.Add(new UpgradeSdkEnumConverter());
             serializerSettings.Converters.Add(new YearMonthConverter());
+            serializerSettings.Converters.Add(new AgenticVirtualAgentStructuredConditionConverter());
+            serializerSettings.Converters.Add(new AgenticVirtualAgentStructuredOutputConditionConverter());
             // Future - To enable for serialization (currently unused)
             // apiSerializerSettings.Converters.Add(new YearMonthConverter());
         }
@@ -271,7 +274,7 @@ namespace PureCloudPlatform.Client.V2.Client
 
         private void HandleExpiredAccessToken()
         {
-            if (Monitor.TryEnter(Configuration, 0))
+            if (System.Threading.Monitor.TryEnter(Configuration, 0))
             {
                 try
                 {
@@ -283,18 +286,18 @@ namespace PureCloudPlatform.Client.V2.Client
                 }
                 finally
                 {
-                    Monitor.Exit(Configuration);
+                    System.Threading.Monitor.Exit(Configuration);
                 }
             }
             else
             {
                 // Abort with error if we have waited the configured time and refresh still isn't complete
-                if (!Monitor.TryEnter(Configuration, TimeSpan.FromSeconds(Configuration.RefreshTokenWaitTime))) {
+                if (!System.Threading.Monitor.TryEnter(Configuration, TimeSpan.FromSeconds(Configuration.RefreshTokenWaitTime))) {
                     throw new ApiException(500, $"Token refresh took longer than {Configuration.RefreshTokenWaitTime} seconds");
                 }
                 else
                 {
-                    Monitor.Exit(Configuration);
+                    System.Threading.Monitor.Exit(Configuration);
                 }
             }
         }
@@ -331,7 +334,7 @@ namespace PureCloudPlatform.Client.V2.Client
             );
 
             // Set SDK version
-            requestOptions.AddHeaderParam("purecloud-sdk", "277.0.0");
+            requestOptions.AddHeaderParam("purecloud-sdk", "278.0.0");
 
             Retry retry = new Retry(this.RetryConfig);
             

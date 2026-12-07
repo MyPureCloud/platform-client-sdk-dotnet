@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -19,8 +20,9 @@ namespace PureCloudPlatform.Client.V2.Model
     public partial class DurationCondition :  IEquatable<DurationCondition>
     {
         /// <summary>
-        /// Gets or Sets DurationTarget
+        /// Whether durationRange holds a single duration to compare using durationOperator (DURATION), or a start/end range (DURATION_RANGE).
         /// </summary>
+        /// <value>Whether durationRange holds a single duration to compare using durationOperator (DURATION), or a start/end range (DURATION_RANGE).</value>
         [JsonConverter(typeof(UpgradeSdkEnumConverter))]
         public enum DurationTargetEnum
         {
@@ -45,8 +47,9 @@ namespace PureCloudPlatform.Client.V2.Model
             DurationRange
         }
         /// <summary>
-        /// Gets or Sets DurationMode
+        /// How the range was entered: Between, Over or Under. It describes the range for display and does not change which conversations match; durationTarget, durationOperator and durationRange decide that.
         /// </summary>
+        /// <value>How the range was entered: Between, Over or Under. It describes the range for display and does not change which conversations match; durationTarget, durationOperator and durationRange decide that.</value>
         [JsonConverter(typeof(UpgradeSdkEnumConverter))]
         public enum DurationModeEnum
         {
@@ -77,22 +80,24 @@ namespace PureCloudPlatform.Client.V2.Model
             Under
         }
         /// <summary>
-        /// Gets or Sets DurationTarget
+        /// Whether durationRange holds a single duration to compare using durationOperator (DURATION), or a start/end range (DURATION_RANGE).
         /// </summary>
+        /// <value>Whether durationRange holds a single duration to compare using durationOperator (DURATION), or a start/end range (DURATION_RANGE).</value>
         [DataMember(Name="durationTarget", EmitDefaultValue=false)]
         public DurationTargetEnum? DurationTarget { get; set; }
         /// <summary>
-        /// Gets or Sets DurationMode
+        /// How the range was entered: Between, Over or Under. It describes the range for display and does not change which conversations match; durationTarget, durationOperator and durationRange decide that.
         /// </summary>
+        /// <value>How the range was entered: Between, Over or Under. It describes the range for display and does not change which conversations match; durationTarget, durationOperator and durationRange decide that.</value>
         [DataMember(Name="durationMode", EmitDefaultValue=false)]
         public DurationModeEnum? DurationMode { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="DurationCondition" /> class.
         /// </summary>
-        /// <param name="DurationTarget">DurationTarget.</param>
-        /// <param name="DurationOperator">DurationOperator.</param>
-        /// <param name="DurationRange">DurationRange.</param>
-        /// <param name="DurationMode">DurationMode.</param>
+        /// <param name="DurationTarget">Whether durationRange holds a single duration to compare using durationOperator (DURATION), or a start/end range (DURATION_RANGE)..</param>
+        /// <param name="DurationOperator">Comparison operator, one of &gt;, &lt;, &gt;&#x3D;, &lt;&#x3D;, &#x3D;&#x3D; or !&#x3D;. Required when durationTarget is DURATION, and must not be set when durationTarget is DURATION_RANGE..</param>
+        /// <param name="DurationRange">Duration in milliseconds. For DURATION this is a single value, for example 60000. For DURATION_RANGE this is a start and end separated by a slash, for example 60000/120000, where the start is inclusive, the end is inclusive and the start is less than the end..</param>
+        /// <param name="DurationMode">How the range was entered: Between, Over or Under. It describes the range for display and does not change which conversations match; durationTarget, durationOperator and durationRange decide that..</param>
         public DurationCondition(DurationTargetEnum? DurationTarget = null, string DurationOperator = null, string DurationRange = null, DurationModeEnum? DurationMode = null)
         {
             this.DurationTarget = DurationTarget;
@@ -107,16 +112,18 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
         /// <summary>
-        /// Gets or Sets DurationOperator
+        /// Comparison operator, one of &gt;, &lt;, &gt;&#x3D;, &lt;&#x3D;, &#x3D;&#x3D; or !&#x3D;. Required when durationTarget is DURATION, and must not be set when durationTarget is DURATION_RANGE.
         /// </summary>
+        /// <value>Comparison operator, one of &gt;, &lt;, &gt;&#x3D;, &lt;&#x3D;, &#x3D;&#x3D; or !&#x3D;. Required when durationTarget is DURATION, and must not be set when durationTarget is DURATION_RANGE.</value>
         [DataMember(Name="durationOperator", EmitDefaultValue=false)]
         public string DurationOperator { get; set; }
 
 
 
         /// <summary>
-        /// Gets or Sets DurationRange
+        /// Duration in milliseconds. For DURATION this is a single value, for example 60000. For DURATION_RANGE this is a start and end separated by a slash, for example 60000/120000, where the start is inclusive, the end is inclusive and the start is less than the end.
         /// </summary>
+        /// <value>Duration in milliseconds. For DURATION this is a single value, for example 60000. For DURATION_RANGE this is a start and end separated by a slash, for example 60000/120000, where the start is inclusive, the end is inclusive and the start is less than the end.</value>
         [DataMember(Name="durationRange", EmitDefaultValue=false)]
         public string DurationRange { get; set; }
 

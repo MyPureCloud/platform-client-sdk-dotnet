@@ -1842,6 +1842,30 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<ContactListTemplateEntityListing> GetOutboundContactlisttemplatesWithHttpInfo (int? pageSize = null, int? pageNumber = null, bool? allowEmptyResult = null, string filterType = null, string name = null, string timeZone = null, string sortBy = null, string sortOrder = null);
 
         /// <summary>
+        /// Get current state for a campaign
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="campaignId">Campaign ID</param>
+        /// <returns>CampaignDiagnosticCurrentState</returns>
+        
+        CampaignDiagnosticCurrentState GetOutboundDiagnosticsCampaignCurrentstate (string campaignId);
+
+        /// <summary>
+        /// Get current state for a campaign
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="campaignId">Campaign ID</param>
+        /// <returns>ApiResponse of CampaignDiagnosticCurrentState</returns>
+        
+        ApiResponse<CampaignDiagnosticCurrentState> GetOutboundDiagnosticsCampaignCurrentstateWithHttpInfo (string campaignId);
+
+        /// <summary>
         /// Get diagnostic summary for a single campaign
         /// </summary>
         /// <remarks>
@@ -3494,6 +3518,32 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<ContactListingResponse> PostOutboundContactlistContactsSearchWithHttpInfo (string contactListId, ContactListingRequest body);
 
         /// <summary>
+        /// Count contacts from a contact list matching filter criteria.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="contactListId">Contact List ID</param>
+        /// <param name="body">Contact count parameters.</param>
+        /// <returns>ContactSearchCountResponse</returns>
+        
+        ContactSearchCountResponse PostOutboundContactlistContactsSearchCounts (string contactListId, ContactSearchCountRequest body);
+
+        /// <summary>
+        /// Count contacts from a contact list matching filter criteria.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="contactListId">Contact List ID</param>
+        /// <param name="body">Contact count parameters.</param>
+        /// <returns>ApiResponse of ContactSearchCountResponse</returns>
+        
+        ApiResponse<ContactSearchCountResponse> PostOutboundContactlistContactsSearchCountsWithHttpInfo (string contactListId, ContactSearchCountRequest body);
+
+        /// <summary>
         /// Initiate the export of a contact list.
         /// </summary>
         /// <remarks>
@@ -3758,6 +3808,30 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>ApiResponse of Object(void)</returns>
         
         ApiResponse<Object> PostOutboundConversationDncWithHttpInfo (string conversationId);
+
+        /// <summary>
+        /// Get current state for multiple campaigns
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Campaign IDs to retrieve diagnostic state for.</param>
+        /// <returns>CampaignDiagnosticCurrentStateEntityListing</returns>
+        
+        CampaignDiagnosticCurrentStateEntityListing PostOutboundDiagnosticsCampaignsCurrentstateBulk (CampaignDiagnosticCurrentStateBulkRetrieveBody body);
+
+        /// <summary>
+        /// Get current state for multiple campaigns
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Campaign IDs to retrieve diagnostic state for.</param>
+        /// <returns>ApiResponse of CampaignDiagnosticCurrentStateEntityListing</returns>
+        
+        ApiResponse<CampaignDiagnosticCurrentStateEntityListing> PostOutboundDiagnosticsCampaignsCurrentstateBulkWithHttpInfo (CampaignDiagnosticCurrentStateBulkRetrieveBody body);
 
         /// <summary>
         /// Create an Outbound Digital Rule Set
@@ -6558,6 +6632,30 @@ namespace PureCloudPlatform.Client.V2.Api
         System.Threading.Tasks.Task<ApiResponse<ContactListTemplateEntityListing>> GetOutboundContactlisttemplatesAsyncWithHttpInfo (int? pageSize = null, int? pageNumber = null, bool? allowEmptyResult = null, string filterType = null, string name = null, string timeZone = null, string sortBy = null, string sortOrder = null);
 
         /// <summary>
+        /// Get current state for a campaign
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="campaignId">Campaign ID</param>
+        /// <returns>Task of CampaignDiagnosticCurrentState</returns>
+        
+        System.Threading.Tasks.Task<CampaignDiagnosticCurrentState> GetOutboundDiagnosticsCampaignCurrentstateAsync (string campaignId);
+
+        /// <summary>
+        /// Get current state for a campaign
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="campaignId">Campaign ID</param>
+        /// <returns>Task of ApiResponse (CampaignDiagnosticCurrentState)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<CampaignDiagnosticCurrentState>> GetOutboundDiagnosticsCampaignCurrentstateAsyncWithHttpInfo (string campaignId);
+
+        /// <summary>
         /// Get diagnostic summary for a single campaign
         /// </summary>
         /// <remarks>
@@ -8210,6 +8308,32 @@ namespace PureCloudPlatform.Client.V2.Api
         System.Threading.Tasks.Task<ApiResponse<ContactListingResponse>> PostOutboundContactlistContactsSearchAsyncWithHttpInfo (string contactListId, ContactListingRequest body);
 
         /// <summary>
+        /// Count contacts from a contact list matching filter criteria.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="contactListId">Contact List ID</param>
+        /// <param name="body">Contact count parameters.</param>
+        /// <returns>Task of ContactSearchCountResponse</returns>
+        
+        System.Threading.Tasks.Task<ContactSearchCountResponse> PostOutboundContactlistContactsSearchCountsAsync (string contactListId, ContactSearchCountRequest body);
+
+        /// <summary>
+        /// Count contacts from a contact list matching filter criteria.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="contactListId">Contact List ID</param>
+        /// <param name="body">Contact count parameters.</param>
+        /// <returns>Task of ApiResponse (ContactSearchCountResponse)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<ContactSearchCountResponse>> PostOutboundContactlistContactsSearchCountsAsyncWithHttpInfo (string contactListId, ContactSearchCountRequest body);
+
+        /// <summary>
         /// Initiate the export of a contact list.
         /// </summary>
         /// <remarks>
@@ -8474,6 +8598,30 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>Task of ApiResponse</returns>
         
         System.Threading.Tasks.Task<ApiResponse<Object>> PostOutboundConversationDncAsyncWithHttpInfo (string conversationId);
+
+        /// <summary>
+        /// Get current state for multiple campaigns
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Campaign IDs to retrieve diagnostic state for.</param>
+        /// <returns>Task of CampaignDiagnosticCurrentStateEntityListing</returns>
+        
+        System.Threading.Tasks.Task<CampaignDiagnosticCurrentStateEntityListing> PostOutboundDiagnosticsCampaignsCurrentstateBulkAsync (CampaignDiagnosticCurrentStateBulkRetrieveBody body);
+
+        /// <summary>
+        /// Get current state for multiple campaigns
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Campaign IDs to retrieve diagnostic state for.</param>
+        /// <returns>Task of ApiResponse (CampaignDiagnosticCurrentStateEntityListing)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<CampaignDiagnosticCurrentStateEntityListing>> PostOutboundDiagnosticsCampaignsCurrentstateBulkAsyncWithHttpInfo (CampaignDiagnosticCurrentStateBulkRetrieveBody body);
 
         /// <summary>
         /// Create an Outbound Digital Rule Set
@@ -23809,6 +23957,211 @@ namespace PureCloudPlatform.Client.V2.Api
 
 
         /// <summary>
+        /// Get current state for a campaign 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="campaignId">Campaign ID</param>
+        /// <returns>CampaignDiagnosticCurrentState</returns>
+        
+        public CampaignDiagnosticCurrentState GetOutboundDiagnosticsCampaignCurrentstate (string campaignId)
+        {
+             ApiResponse<CampaignDiagnosticCurrentState> localVarResponse = GetOutboundDiagnosticsCampaignCurrentstateWithHttpInfo(campaignId);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get current state for a campaign 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="campaignId">Campaign ID</param>
+        /// <returns>ApiResponse of CampaignDiagnosticCurrentState</returns>
+        
+        public ApiResponse< CampaignDiagnosticCurrentState > GetOutboundDiagnosticsCampaignCurrentstateWithHttpInfo (string campaignId)
+        { 
+            // verify the required parameter 'campaignId' is set
+            if (campaignId == null)
+                throw new ApiException(400, "Missing required parameter 'campaignId' when calling OutboundApi->GetOutboundDiagnosticsCampaignCurrentstate");
+
+            var localVarPath = "/api/v2/outbound/diagnostics/campaigns/{campaignId}/currentstate";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (campaignId != null) localVarPathParams.Add("campaignId", this.Configuration.ApiClient.ParameterToString(campaignId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetOutboundDiagnosticsCampaignCurrentstate: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetOutboundDiagnosticsCampaignCurrentstate: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetOutboundDiagnosticsCampaignCurrentstate: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<CampaignDiagnosticCurrentState>(localVarStatusCode,
+                localVarHeaders,
+                (CampaignDiagnosticCurrentState) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(CampaignDiagnosticCurrentState)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Get current state for a campaign 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="campaignId">Campaign ID</param>
+        /// <returns>Task of CampaignDiagnosticCurrentState</returns>
+        
+        public async System.Threading.Tasks.Task<CampaignDiagnosticCurrentState> GetOutboundDiagnosticsCampaignCurrentstateAsync (string campaignId)
+        {
+             ApiResponse<CampaignDiagnosticCurrentState> localVarResponse = await GetOutboundDiagnosticsCampaignCurrentstateAsyncWithHttpInfo(campaignId);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Get current state for a campaign 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="campaignId">Campaign ID</param>
+        /// <returns>Task of ApiResponse (CampaignDiagnosticCurrentState)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<CampaignDiagnosticCurrentState>> GetOutboundDiagnosticsCampaignCurrentstateAsyncWithHttpInfo (string campaignId)
+        { 
+            // verify the required parameter 'campaignId' is set
+            if (campaignId == null)
+                throw new ApiException(400, "Missing required parameter 'campaignId' when calling OutboundApi->GetOutboundDiagnosticsCampaignCurrentstate");
+            
+
+            var localVarPath = "/api/v2/outbound/diagnostics/campaigns/{campaignId}/currentstate";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (campaignId != null) localVarPathParams.Add("campaignId", this.Configuration.ApiClient.ParameterToString(campaignId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetOutboundDiagnosticsCampaignCurrentstate: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetOutboundDiagnosticsCampaignCurrentstate: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetOutboundDiagnosticsCampaignCurrentstate: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<CampaignDiagnosticCurrentState>(localVarStatusCode,
+                localVarHeaders,
+                (CampaignDiagnosticCurrentState) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(CampaignDiagnosticCurrentState)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
         /// Get diagnostic summary for a single campaign 
         /// 
         /// </summary>
@@ -37022,6 +37375,234 @@ namespace PureCloudPlatform.Client.V2.Api
 
 
         /// <summary>
+        /// Count contacts from a contact list matching filter criteria. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="contactListId">Contact List ID</param>
+        /// <param name="body">Contact count parameters.</param>
+        /// <returns>ContactSearchCountResponse</returns>
+        
+        public ContactSearchCountResponse PostOutboundContactlistContactsSearchCounts (string contactListId, ContactSearchCountRequest body)
+        {
+             ApiResponse<ContactSearchCountResponse> localVarResponse = PostOutboundContactlistContactsSearchCountsWithHttpInfo(contactListId, body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Count contacts from a contact list matching filter criteria. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="contactListId">Contact List ID</param>
+        /// <param name="body">Contact count parameters.</param>
+        /// <returns>ApiResponse of ContactSearchCountResponse</returns>
+        
+        public ApiResponse< ContactSearchCountResponse > PostOutboundContactlistContactsSearchCountsWithHttpInfo (string contactListId, ContactSearchCountRequest body)
+        { 
+            // verify the required parameter 'contactListId' is set
+            if (contactListId == null)
+                throw new ApiException(400, "Missing required parameter 'contactListId' when calling OutboundApi->PostOutboundContactlistContactsSearchCounts");
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling OutboundApi->PostOutboundContactlistContactsSearchCounts");
+
+            var localVarPath = "/api/v2/outbound/contactlists/{contactListId}/contacts/search/counts";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (contactListId != null) localVarPathParams.Add("contactListId", this.Configuration.ApiClient.ParameterToString(contactListId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostOutboundContactlistContactsSearchCounts: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostOutboundContactlistContactsSearchCounts: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostOutboundContactlistContactsSearchCounts: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<ContactSearchCountResponse>(localVarStatusCode,
+                localVarHeaders,
+                (ContactSearchCountResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(ContactSearchCountResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Count contacts from a contact list matching filter criteria. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="contactListId">Contact List ID</param>
+        /// <param name="body">Contact count parameters.</param>
+        /// <returns>Task of ContactSearchCountResponse</returns>
+        
+        public async System.Threading.Tasks.Task<ContactSearchCountResponse> PostOutboundContactlistContactsSearchCountsAsync (string contactListId, ContactSearchCountRequest body)
+        {
+             ApiResponse<ContactSearchCountResponse> localVarResponse = await PostOutboundContactlistContactsSearchCountsAsyncWithHttpInfo(contactListId, body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Count contacts from a contact list matching filter criteria. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="contactListId">Contact List ID</param>
+        /// <param name="body">Contact count parameters.</param>
+        /// <returns>Task of ApiResponse (ContactSearchCountResponse)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<ContactSearchCountResponse>> PostOutboundContactlistContactsSearchCountsAsyncWithHttpInfo (string contactListId, ContactSearchCountRequest body)
+        { 
+            // verify the required parameter 'contactListId' is set
+            if (contactListId == null)
+                throw new ApiException(400, "Missing required parameter 'contactListId' when calling OutboundApi->PostOutboundContactlistContactsSearchCounts");
+            
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling OutboundApi->PostOutboundContactlistContactsSearchCounts");
+            
+
+            var localVarPath = "/api/v2/outbound/contactlists/{contactListId}/contacts/search/counts";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (contactListId != null) localVarPathParams.Add("contactListId", this.Configuration.ApiClient.ParameterToString(contactListId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostOutboundContactlistContactsSearchCounts: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostOutboundContactlistContactsSearchCounts: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostOutboundContactlistContactsSearchCounts: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<ContactSearchCountResponse>(localVarStatusCode,
+                localVarHeaders,
+                (ContactSearchCountResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(ContactSearchCountResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
         /// Initiate the export of a contact list. 
         /// Returns 200 if received OK.
         /// </summary>
@@ -39374,6 +39955,221 @@ namespace PureCloudPlatform.Client.V2.Api
             return new ApiResponse<Object>(localVarStatusCode,
                 localVarHeaders,
                 null,
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Get current state for multiple campaigns 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Campaign IDs to retrieve diagnostic state for.</param>
+        /// <returns>CampaignDiagnosticCurrentStateEntityListing</returns>
+        
+        public CampaignDiagnosticCurrentStateEntityListing PostOutboundDiagnosticsCampaignsCurrentstateBulk (CampaignDiagnosticCurrentStateBulkRetrieveBody body)
+        {
+             ApiResponse<CampaignDiagnosticCurrentStateEntityListing> localVarResponse = PostOutboundDiagnosticsCampaignsCurrentstateBulkWithHttpInfo(body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get current state for multiple campaigns 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Campaign IDs to retrieve diagnostic state for.</param>
+        /// <returns>ApiResponse of CampaignDiagnosticCurrentStateEntityListing</returns>
+        
+        public ApiResponse< CampaignDiagnosticCurrentStateEntityListing > PostOutboundDiagnosticsCampaignsCurrentstateBulkWithHttpInfo (CampaignDiagnosticCurrentStateBulkRetrieveBody body)
+        { 
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling OutboundApi->PostOutboundDiagnosticsCampaignsCurrentstateBulk");
+
+            var localVarPath = "/api/v2/outbound/diagnostics/campaigns/currentstate/bulk";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostOutboundDiagnosticsCampaignsCurrentstateBulk: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostOutboundDiagnosticsCampaignsCurrentstateBulk: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostOutboundDiagnosticsCampaignsCurrentstateBulk: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<CampaignDiagnosticCurrentStateEntityListing>(localVarStatusCode,
+                localVarHeaders,
+                (CampaignDiagnosticCurrentStateEntityListing) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(CampaignDiagnosticCurrentStateEntityListing)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Get current state for multiple campaigns 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Campaign IDs to retrieve diagnostic state for.</param>
+        /// <returns>Task of CampaignDiagnosticCurrentStateEntityListing</returns>
+        
+        public async System.Threading.Tasks.Task<CampaignDiagnosticCurrentStateEntityListing> PostOutboundDiagnosticsCampaignsCurrentstateBulkAsync (CampaignDiagnosticCurrentStateBulkRetrieveBody body)
+        {
+             ApiResponse<CampaignDiagnosticCurrentStateEntityListing> localVarResponse = await PostOutboundDiagnosticsCampaignsCurrentstateBulkAsyncWithHttpInfo(body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Get current state for multiple campaigns 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Campaign IDs to retrieve diagnostic state for.</param>
+        /// <returns>Task of ApiResponse (CampaignDiagnosticCurrentStateEntityListing)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<CampaignDiagnosticCurrentStateEntityListing>> PostOutboundDiagnosticsCampaignsCurrentstateBulkAsyncWithHttpInfo (CampaignDiagnosticCurrentStateBulkRetrieveBody body)
+        { 
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling OutboundApi->PostOutboundDiagnosticsCampaignsCurrentstateBulk");
+            
+
+            var localVarPath = "/api/v2/outbound/diagnostics/campaigns/currentstate/bulk";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostOutboundDiagnosticsCampaignsCurrentstateBulk: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostOutboundDiagnosticsCampaignsCurrentstateBulk: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostOutboundDiagnosticsCampaignsCurrentstateBulk: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<CampaignDiagnosticCurrentStateEntityListing>(localVarStatusCode,
+                localVarHeaders,
+                (CampaignDiagnosticCurrentStateEntityListing) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(CampaignDiagnosticCurrentStateEntityListing)),
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }

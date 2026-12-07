@@ -81,6 +81,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PostTaskmanagementWorktypeStatuses**](#PostTaskmanagementWorktypeStatuses) | **Post** /api/v2/taskmanagement/worktypes/{worktypeId}/statuses | Add a status to a worktype |
 | [**PostTaskmanagementWorktypes**](#PostTaskmanagementWorktypes) | **Post** /api/v2/taskmanagement/worktypes | Create a worktype |
 | [**PostTaskmanagementWorktypesQuery**](#PostTaskmanagementWorktypesQuery) | **Post** /api/v2/taskmanagement/worktypes/query | Query for worktypes |
+| [**PutTaskmanagementWorkitemAccessattributes**](#PutTaskmanagementWorkitemAccessattributes) | **Put** /api/v2/taskmanagement/workitems/{workitemId}/accessattributes | Set the access attributes on a workitem |
 | [**PutTaskmanagementWorkitemsSchema**](#PutTaskmanagementWorkitemsSchema) | **Put** /api/v2/taskmanagement/workitems/schemas/{schemaId} | Update a schema |
 
 
@@ -4859,6 +4860,71 @@ namespace Example
 [**WorktypeQueryEntityListing**](WorktypeQueryEntityListing)
 
 
+## PutTaskmanagementWorkitemAccessattributes
+
+> void PutTaskmanagementWorkitemAccessattributes (string workitemId, WorkitemAccessAttributesUpdate body)
+
+
+Set the access attributes on a workitem
+
+PutTaskmanagementWorkitemAccessattributes is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+
+Requires ANY permissions: 
+
+* workitems:workitemAccessAttributes:edit
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PutTaskmanagementWorkitemAccessattributesExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new TaskManagementApi();
+            var workitemId = workitemId_example;  // string | Workitem ID
+            var body = new WorkitemAccessAttributesUpdate(); // WorkitemAccessAttributesUpdate | Access attributes
+
+            try
+            { 
+                // Set the access attributes on a workitem
+                apiInstance.PutTaskmanagementWorkitemAccessattributes(workitemId, body);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling TaskManagementApi.PutTaskmanagementWorkitemAccessattributes: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **workitemId** | **string**| Workitem ID |  |
+| **body** | [**WorkitemAccessAttributesUpdate**](WorkitemAccessAttributesUpdate)| Access attributes |  |
+
+### Return type
+
+void (empty response body)
+
+
 ## PutTaskmanagementWorkitemsSchema
 
 > [**DataSchema**](DataSchema) PutTaskmanagementWorkitemsSchema (string schemaId, DataSchema body)
@@ -4923,4 +4989,4 @@ namespace Example
 [**DataSchema**](DataSchema)
 
 
-_PureCloudPlatform.Client.V2 277.0.0_
+_PureCloudPlatform.Client.V2 278.0.0_

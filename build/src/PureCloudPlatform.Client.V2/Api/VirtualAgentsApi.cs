@@ -90,6 +90,60 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<AgenticVirtualAgentJob> GetAgenticVirtualagentJobWithHttpInfo (string virtualAgentId, string jobId);
 
         /// <summary>
+        /// Get a virtual agent version.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <returns>AgenticVirtualAgentVersion</returns>
+        
+        AgenticVirtualAgentVersion GetAgenticVirtualagentVersion (string virtualAgentId, string versionId);
+
+        /// <summary>
+        /// Get a virtual agent version.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <returns>ApiResponse of AgenticVirtualAgentVersion</returns>
+        
+        ApiResponse<AgenticVirtualAgentVersion> GetAgenticVirtualagentVersionWithHttpInfo (string virtualAgentId, string versionId);
+
+        /// <summary>
+        /// Get the status of the publishing job for this virtual agent version.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <param name="jobId">jobId</param>
+        /// <returns>AgenticVirtualAgentVersionJob</returns>
+        
+        AgenticVirtualAgentVersionJob GetAgenticVirtualagentVersionJob (string virtualAgentId, string versionId, string jobId);
+
+        /// <summary>
+        /// Get the status of the publishing job for this virtual agent version.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <param name="jobId">jobId</param>
+        /// <returns>ApiResponse of AgenticVirtualAgentVersionJob</returns>
+        
+        ApiResponse<AgenticVirtualAgentVersionJob> GetAgenticVirtualagentVersionJobWithHttpInfo (string virtualAgentId, string versionId, string jobId);
+
+        /// <summary>
         /// Get all virtual agents.
         /// </summary>
         /// <remarks>
@@ -152,6 +206,36 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<AgenticVirtualAgent> PatchAgenticVirtualagentWithHttpInfo (string virtualAgentId, UpdateAgenticVirtualAgent body);
 
         /// <summary>
+        /// Update a virtual agent version.
+        /// </summary>
+        /// <remarks>
+        /// When validateOnly is true, the update is validated without saving the version.
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <param name="body"></param>
+        /// <param name="validateOnly">Validate the update without saving the version. (optional, default to false)</param>
+        /// <returns>AgenticVirtualAgentVersion</returns>
+        
+        AgenticVirtualAgentVersion PatchAgenticVirtualagentVersion (string virtualAgentId, string versionId, UpdateAgenticVirtualAgentVersion body, bool? validateOnly = null);
+
+        /// <summary>
+        /// Update a virtual agent version.
+        /// </summary>
+        /// <remarks>
+        /// When validateOnly is true, the update is validated without saving the version.
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <param name="body"></param>
+        /// <param name="validateOnly">Validate the update without saving the version. (optional, default to false)</param>
+        /// <returns>ApiResponse of AgenticVirtualAgentVersion</returns>
+        
+        ApiResponse<AgenticVirtualAgentVersion> PatchAgenticVirtualagentVersionWithHttpInfo (string virtualAgentId, string versionId, UpdateAgenticVirtualAgentVersion body, bool? validateOnly = null);
+
+        /// <summary>
         /// Start the publishing of a virtual agent version.
         /// </summary>
         /// <remarks>
@@ -178,6 +262,34 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>ApiResponse of AgenticVirtualAgentVersionPublishJob</returns>
         
         ApiResponse<AgenticVirtualAgentVersionPublishJob> PostAgenticVirtualagentVersionJobsWithHttpInfo (string virtualAgentId, string versionId, AgenticVirtualAgentVersionPublishJobRequest body);
+
+        /// <summary>
+        /// Create a virtual agent version.
+        /// </summary>
+        /// <remarks>
+        /// When validateOnly is true, the request is validated without creating a version.
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="body"></param>
+        /// <param name="validateOnly">Validate the request without creating the version. (optional, default to false)</param>
+        /// <returns>AgenticVirtualAgentVersion</returns>
+        
+        AgenticVirtualAgentVersion PostAgenticVirtualagentVersions (string virtualAgentId, CreateAgenticVirtualAgentVersion body, bool? validateOnly = null);
+
+        /// <summary>
+        /// Create a virtual agent version.
+        /// </summary>
+        /// <remarks>
+        /// When validateOnly is true, the request is validated without creating a version.
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="body"></param>
+        /// <param name="validateOnly">Validate the request without creating the version. (optional, default to false)</param>
+        /// <returns>ApiResponse of AgenticVirtualAgentVersion</returns>
+        
+        ApiResponse<AgenticVirtualAgentVersion> PostAgenticVirtualagentVersionsWithHttpInfo (string virtualAgentId, CreateAgenticVirtualAgentVersion body, bool? validateOnly = null);
 
         /// <summary>
         /// Create a virtual agent.
@@ -282,6 +394,60 @@ namespace PureCloudPlatform.Client.V2.Api
         System.Threading.Tasks.Task<ApiResponse<AgenticVirtualAgentJob>> GetAgenticVirtualagentJobAsyncWithHttpInfo (string virtualAgentId, string jobId);
 
         /// <summary>
+        /// Get a virtual agent version.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <returns>Task of AgenticVirtualAgentVersion</returns>
+        
+        System.Threading.Tasks.Task<AgenticVirtualAgentVersion> GetAgenticVirtualagentVersionAsync (string virtualAgentId, string versionId);
+
+        /// <summary>
+        /// Get a virtual agent version.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <returns>Task of ApiResponse (AgenticVirtualAgentVersion)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<AgenticVirtualAgentVersion>> GetAgenticVirtualagentVersionAsyncWithHttpInfo (string virtualAgentId, string versionId);
+
+        /// <summary>
+        /// Get the status of the publishing job for this virtual agent version.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <param name="jobId">jobId</param>
+        /// <returns>Task of AgenticVirtualAgentVersionJob</returns>
+        
+        System.Threading.Tasks.Task<AgenticVirtualAgentVersionJob> GetAgenticVirtualagentVersionJobAsync (string virtualAgentId, string versionId, string jobId);
+
+        /// <summary>
+        /// Get the status of the publishing job for this virtual agent version.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <param name="jobId">jobId</param>
+        /// <returns>Task of ApiResponse (AgenticVirtualAgentVersionJob)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<AgenticVirtualAgentVersionJob>> GetAgenticVirtualagentVersionJobAsyncWithHttpInfo (string virtualAgentId, string versionId, string jobId);
+
+        /// <summary>
         /// Get all virtual agents.
         /// </summary>
         /// <remarks>
@@ -344,6 +510,36 @@ namespace PureCloudPlatform.Client.V2.Api
         System.Threading.Tasks.Task<ApiResponse<AgenticVirtualAgent>> PatchAgenticVirtualagentAsyncWithHttpInfo (string virtualAgentId, UpdateAgenticVirtualAgent body);
 
         /// <summary>
+        /// Update a virtual agent version.
+        /// </summary>
+        /// <remarks>
+        /// When validateOnly is true, the update is validated without saving the version.
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <param name="body"></param>
+        /// <param name="validateOnly">Validate the update without saving the version. (optional, default to false)</param>
+        /// <returns>Task of AgenticVirtualAgentVersion</returns>
+        
+        System.Threading.Tasks.Task<AgenticVirtualAgentVersion> PatchAgenticVirtualagentVersionAsync (string virtualAgentId, string versionId, UpdateAgenticVirtualAgentVersion body, bool? validateOnly = null);
+
+        /// <summary>
+        /// Update a virtual agent version.
+        /// </summary>
+        /// <remarks>
+        /// When validateOnly is true, the update is validated without saving the version.
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <param name="body"></param>
+        /// <param name="validateOnly">Validate the update without saving the version. (optional, default to false)</param>
+        /// <returns>Task of ApiResponse (AgenticVirtualAgentVersion)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<AgenticVirtualAgentVersion>> PatchAgenticVirtualagentVersionAsyncWithHttpInfo (string virtualAgentId, string versionId, UpdateAgenticVirtualAgentVersion body, bool? validateOnly = null);
+
+        /// <summary>
         /// Start the publishing of a virtual agent version.
         /// </summary>
         /// <remarks>
@@ -370,6 +566,34 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>Task of ApiResponse (AgenticVirtualAgentVersionPublishJob)</returns>
         
         System.Threading.Tasks.Task<ApiResponse<AgenticVirtualAgentVersionPublishJob>> PostAgenticVirtualagentVersionJobsAsyncWithHttpInfo (string virtualAgentId, string versionId, AgenticVirtualAgentVersionPublishJobRequest body);
+
+        /// <summary>
+        /// Create a virtual agent version.
+        /// </summary>
+        /// <remarks>
+        /// When validateOnly is true, the request is validated without creating a version.
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="body"></param>
+        /// <param name="validateOnly">Validate the request without creating the version. (optional, default to false)</param>
+        /// <returns>Task of AgenticVirtualAgentVersion</returns>
+        
+        System.Threading.Tasks.Task<AgenticVirtualAgentVersion> PostAgenticVirtualagentVersionsAsync (string virtualAgentId, CreateAgenticVirtualAgentVersion body, bool? validateOnly = null);
+
+        /// <summary>
+        /// Create a virtual agent version.
+        /// </summary>
+        /// <remarks>
+        /// When validateOnly is true, the request is validated without creating a version.
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="body"></param>
+        /// <param name="validateOnly">Validate the request without creating the version. (optional, default to false)</param>
+        /// <returns>Task of ApiResponse (AgenticVirtualAgentVersion)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<AgenticVirtualAgentVersion>> PostAgenticVirtualagentVersionsAsyncWithHttpInfo (string virtualAgentId, CreateAgenticVirtualAgentVersion body, bool? validateOnly = null);
 
         /// <summary>
         /// Create a virtual agent.
@@ -1116,6 +1340,455 @@ namespace PureCloudPlatform.Client.V2.Api
 
 
         /// <summary>
+        /// Get a virtual agent version. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <returns>AgenticVirtualAgentVersion</returns>
+        
+        public AgenticVirtualAgentVersion GetAgenticVirtualagentVersion (string virtualAgentId, string versionId)
+        {
+             ApiResponse<AgenticVirtualAgentVersion> localVarResponse = GetAgenticVirtualagentVersionWithHttpInfo(virtualAgentId, versionId);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get a virtual agent version. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <returns>ApiResponse of AgenticVirtualAgentVersion</returns>
+        
+        public ApiResponse< AgenticVirtualAgentVersion > GetAgenticVirtualagentVersionWithHttpInfo (string virtualAgentId, string versionId)
+        { 
+            // verify the required parameter 'virtualAgentId' is set
+            if (virtualAgentId == null)
+                throw new ApiException(400, "Missing required parameter 'virtualAgentId' when calling VirtualAgentsApi->GetAgenticVirtualagentVersion");
+            // verify the required parameter 'versionId' is set
+            if (versionId == null)
+                throw new ApiException(400, "Missing required parameter 'versionId' when calling VirtualAgentsApi->GetAgenticVirtualagentVersion");
+
+            var localVarPath = "/api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (virtualAgentId != null) localVarPathParams.Add("virtualAgentId", this.Configuration.ApiClient.ParameterToString(virtualAgentId));
+            if (versionId != null) localVarPathParams.Add("versionId", this.Configuration.ApiClient.ParameterToString(versionId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetAgenticVirtualagentVersion: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetAgenticVirtualagentVersion: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetAgenticVirtualagentVersion: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<AgenticVirtualAgentVersion>(localVarStatusCode,
+                localVarHeaders,
+                (AgenticVirtualAgentVersion) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(AgenticVirtualAgentVersion)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Get a virtual agent version. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <returns>Task of AgenticVirtualAgentVersion</returns>
+        
+        public async System.Threading.Tasks.Task<AgenticVirtualAgentVersion> GetAgenticVirtualagentVersionAsync (string virtualAgentId, string versionId)
+        {
+             ApiResponse<AgenticVirtualAgentVersion> localVarResponse = await GetAgenticVirtualagentVersionAsyncWithHttpInfo(virtualAgentId, versionId);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Get a virtual agent version. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <returns>Task of ApiResponse (AgenticVirtualAgentVersion)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<AgenticVirtualAgentVersion>> GetAgenticVirtualagentVersionAsyncWithHttpInfo (string virtualAgentId, string versionId)
+        { 
+            // verify the required parameter 'virtualAgentId' is set
+            if (virtualAgentId == null)
+                throw new ApiException(400, "Missing required parameter 'virtualAgentId' when calling VirtualAgentsApi->GetAgenticVirtualagentVersion");
+            
+            // verify the required parameter 'versionId' is set
+            if (versionId == null)
+                throw new ApiException(400, "Missing required parameter 'versionId' when calling VirtualAgentsApi->GetAgenticVirtualagentVersion");
+            
+
+            var localVarPath = "/api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (virtualAgentId != null) localVarPathParams.Add("virtualAgentId", this.Configuration.ApiClient.ParameterToString(virtualAgentId));
+            if (versionId != null) localVarPathParams.Add("versionId", this.Configuration.ApiClient.ParameterToString(versionId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetAgenticVirtualagentVersion: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetAgenticVirtualagentVersion: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetAgenticVirtualagentVersion: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<AgenticVirtualAgentVersion>(localVarStatusCode,
+                localVarHeaders,
+                (AgenticVirtualAgentVersion) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(AgenticVirtualAgentVersion)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Get the status of the publishing job for this virtual agent version. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <param name="jobId">jobId</param>
+        /// <returns>AgenticVirtualAgentVersionJob</returns>
+        
+        public AgenticVirtualAgentVersionJob GetAgenticVirtualagentVersionJob (string virtualAgentId, string versionId, string jobId)
+        {
+             ApiResponse<AgenticVirtualAgentVersionJob> localVarResponse = GetAgenticVirtualagentVersionJobWithHttpInfo(virtualAgentId, versionId, jobId);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get the status of the publishing job for this virtual agent version. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <param name="jobId">jobId</param>
+        /// <returns>ApiResponse of AgenticVirtualAgentVersionJob</returns>
+        
+        public ApiResponse< AgenticVirtualAgentVersionJob > GetAgenticVirtualagentVersionJobWithHttpInfo (string virtualAgentId, string versionId, string jobId)
+        { 
+            // verify the required parameter 'virtualAgentId' is set
+            if (virtualAgentId == null)
+                throw new ApiException(400, "Missing required parameter 'virtualAgentId' when calling VirtualAgentsApi->GetAgenticVirtualagentVersionJob");
+            // verify the required parameter 'versionId' is set
+            if (versionId == null)
+                throw new ApiException(400, "Missing required parameter 'versionId' when calling VirtualAgentsApi->GetAgenticVirtualagentVersionJob");
+            // verify the required parameter 'jobId' is set
+            if (jobId == null)
+                throw new ApiException(400, "Missing required parameter 'jobId' when calling VirtualAgentsApi->GetAgenticVirtualagentVersionJob");
+
+            var localVarPath = "/api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId}/jobs/{jobId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (virtualAgentId != null) localVarPathParams.Add("virtualAgentId", this.Configuration.ApiClient.ParameterToString(virtualAgentId));
+            if (versionId != null) localVarPathParams.Add("versionId", this.Configuration.ApiClient.ParameterToString(versionId));
+            if (jobId != null) localVarPathParams.Add("jobId", this.Configuration.ApiClient.ParameterToString(jobId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetAgenticVirtualagentVersionJob: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetAgenticVirtualagentVersionJob: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetAgenticVirtualagentVersionJob: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<AgenticVirtualAgentVersionJob>(localVarStatusCode,
+                localVarHeaders,
+                (AgenticVirtualAgentVersionJob) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(AgenticVirtualAgentVersionJob)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Get the status of the publishing job for this virtual agent version. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <param name="jobId">jobId</param>
+        /// <returns>Task of AgenticVirtualAgentVersionJob</returns>
+        
+        public async System.Threading.Tasks.Task<AgenticVirtualAgentVersionJob> GetAgenticVirtualagentVersionJobAsync (string virtualAgentId, string versionId, string jobId)
+        {
+             ApiResponse<AgenticVirtualAgentVersionJob> localVarResponse = await GetAgenticVirtualagentVersionJobAsyncWithHttpInfo(virtualAgentId, versionId, jobId);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Get the status of the publishing job for this virtual agent version. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <param name="jobId">jobId</param>
+        /// <returns>Task of ApiResponse (AgenticVirtualAgentVersionJob)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<AgenticVirtualAgentVersionJob>> GetAgenticVirtualagentVersionJobAsyncWithHttpInfo (string virtualAgentId, string versionId, string jobId)
+        { 
+            // verify the required parameter 'virtualAgentId' is set
+            if (virtualAgentId == null)
+                throw new ApiException(400, "Missing required parameter 'virtualAgentId' when calling VirtualAgentsApi->GetAgenticVirtualagentVersionJob");
+            
+            // verify the required parameter 'versionId' is set
+            if (versionId == null)
+                throw new ApiException(400, "Missing required parameter 'versionId' when calling VirtualAgentsApi->GetAgenticVirtualagentVersionJob");
+            
+            // verify the required parameter 'jobId' is set
+            if (jobId == null)
+                throw new ApiException(400, "Missing required parameter 'jobId' when calling VirtualAgentsApi->GetAgenticVirtualagentVersionJob");
+            
+
+            var localVarPath = "/api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId}/jobs/{jobId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (virtualAgentId != null) localVarPathParams.Add("virtualAgentId", this.Configuration.ApiClient.ParameterToString(virtualAgentId));
+            if (versionId != null) localVarPathParams.Add("versionId", this.Configuration.ApiClient.ParameterToString(versionId));
+            if (jobId != null) localVarPathParams.Add("jobId", this.Configuration.ApiClient.ParameterToString(jobId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetAgenticVirtualagentVersionJob: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetAgenticVirtualagentVersionJob: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetAgenticVirtualagentVersionJob: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<AgenticVirtualAgentVersionJob>(localVarStatusCode,
+                localVarHeaders,
+                (AgenticVirtualAgentVersionJob) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(AgenticVirtualAgentVersionJob)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
         /// Get all virtual agents. 
         /// 
         /// </summary>
@@ -1578,6 +2251,253 @@ namespace PureCloudPlatform.Client.V2.Api
 
 
         /// <summary>
+        /// Update a virtual agent version. 
+        /// When validateOnly is true, the update is validated without saving the version.
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <param name="body"></param>
+        /// <param name="validateOnly">Validate the update without saving the version. (optional, default to false)</param>
+        /// <returns>AgenticVirtualAgentVersion</returns>
+        
+        public AgenticVirtualAgentVersion PatchAgenticVirtualagentVersion (string virtualAgentId, string versionId, UpdateAgenticVirtualAgentVersion body, bool? validateOnly = null)
+        {
+             ApiResponse<AgenticVirtualAgentVersion> localVarResponse = PatchAgenticVirtualagentVersionWithHttpInfo(virtualAgentId, versionId, body, validateOnly);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Update a virtual agent version. 
+        /// When validateOnly is true, the update is validated without saving the version.
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <param name="body"></param>
+        /// <param name="validateOnly">Validate the update without saving the version. (optional, default to false)</param>
+        /// <returns>ApiResponse of AgenticVirtualAgentVersion</returns>
+        
+        public ApiResponse< AgenticVirtualAgentVersion > PatchAgenticVirtualagentVersionWithHttpInfo (string virtualAgentId, string versionId, UpdateAgenticVirtualAgentVersion body, bool? validateOnly = null)
+        { 
+            // verify the required parameter 'virtualAgentId' is set
+            if (virtualAgentId == null)
+                throw new ApiException(400, "Missing required parameter 'virtualAgentId' when calling VirtualAgentsApi->PatchAgenticVirtualagentVersion");
+            // verify the required parameter 'versionId' is set
+            if (versionId == null)
+                throw new ApiException(400, "Missing required parameter 'versionId' when calling VirtualAgentsApi->PatchAgenticVirtualagentVersion");
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling VirtualAgentsApi->PatchAgenticVirtualagentVersion");
+
+            var localVarPath = "/api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId}";
+            var localVarHttpMethod = "Patch";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (virtualAgentId != null) localVarPathParams.Add("virtualAgentId", this.Configuration.ApiClient.ParameterToString(virtualAgentId));
+            if (versionId != null) localVarPathParams.Add("versionId", this.Configuration.ApiClient.ParameterToString(versionId));
+
+            // Query params
+            if (validateOnly != null) localVarQueryParams.Add(new Tuple<string, string>("validateOnly", this.Configuration.ApiClient.ParameterToString(validateOnly)));
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PatchAgenticVirtualagentVersion: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PatchAgenticVirtualagentVersion: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PatchAgenticVirtualagentVersion: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<AgenticVirtualAgentVersion>(localVarStatusCode,
+                localVarHeaders,
+                (AgenticVirtualAgentVersion) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(AgenticVirtualAgentVersion)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Update a virtual agent version. 
+        /// When validateOnly is true, the update is validated without saving the version.
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <param name="body"></param>
+        /// <param name="validateOnly">Validate the update without saving the version. (optional, default to false)</param>
+        /// <returns>Task of AgenticVirtualAgentVersion</returns>
+        
+        public async System.Threading.Tasks.Task<AgenticVirtualAgentVersion> PatchAgenticVirtualagentVersionAsync (string virtualAgentId, string versionId, UpdateAgenticVirtualAgentVersion body, bool? validateOnly = null)
+        {
+             ApiResponse<AgenticVirtualAgentVersion> localVarResponse = await PatchAgenticVirtualagentVersionAsyncWithHttpInfo(virtualAgentId, versionId, body, validateOnly);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Update a virtual agent version. 
+        /// When validateOnly is true, the update is validated without saving the version.
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="versionId">Version ID</param>
+        /// <param name="body"></param>
+        /// <param name="validateOnly">Validate the update without saving the version. (optional, default to false)</param>
+        /// <returns>Task of ApiResponse (AgenticVirtualAgentVersion)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<AgenticVirtualAgentVersion>> PatchAgenticVirtualagentVersionAsyncWithHttpInfo (string virtualAgentId, string versionId, UpdateAgenticVirtualAgentVersion body, bool? validateOnly = null)
+        { 
+            // verify the required parameter 'virtualAgentId' is set
+            if (virtualAgentId == null)
+                throw new ApiException(400, "Missing required parameter 'virtualAgentId' when calling VirtualAgentsApi->PatchAgenticVirtualagentVersion");
+            
+            // verify the required parameter 'versionId' is set
+            if (versionId == null)
+                throw new ApiException(400, "Missing required parameter 'versionId' when calling VirtualAgentsApi->PatchAgenticVirtualagentVersion");
+            
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling VirtualAgentsApi->PatchAgenticVirtualagentVersion");
+            
+
+            var localVarPath = "/api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId}";
+            var localVarHttpMethod = "Patch";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (virtualAgentId != null) localVarPathParams.Add("virtualAgentId", this.Configuration.ApiClient.ParameterToString(virtualAgentId));
+            if (versionId != null) localVarPathParams.Add("versionId", this.Configuration.ApiClient.ParameterToString(versionId));
+
+            // Query params
+            if (validateOnly != null) localVarQueryParams.Add(new Tuple<string, string>("validateOnly", this.Configuration.ApiClient.ParameterToString(validateOnly)));
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PatchAgenticVirtualagentVersion: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PatchAgenticVirtualagentVersion: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PatchAgenticVirtualagentVersion: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<AgenticVirtualAgentVersion>(localVarStatusCode,
+                localVarHeaders,
+                (AgenticVirtualAgentVersion) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(AgenticVirtualAgentVersion)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
         /// Start the publishing of a virtual agent version. 
         /// 
         /// </summary>
@@ -1812,6 +2732,240 @@ namespace PureCloudPlatform.Client.V2.Api
             return new ApiResponse<AgenticVirtualAgentVersionPublishJob>(localVarStatusCode,
                 localVarHeaders,
                 (AgenticVirtualAgentVersionPublishJob) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(AgenticVirtualAgentVersionPublishJob)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Create a virtual agent version. 
+        /// When validateOnly is true, the request is validated without creating a version.
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="body"></param>
+        /// <param name="validateOnly">Validate the request without creating the version. (optional, default to false)</param>
+        /// <returns>AgenticVirtualAgentVersion</returns>
+        
+        public AgenticVirtualAgentVersion PostAgenticVirtualagentVersions (string virtualAgentId, CreateAgenticVirtualAgentVersion body, bool? validateOnly = null)
+        {
+             ApiResponse<AgenticVirtualAgentVersion> localVarResponse = PostAgenticVirtualagentVersionsWithHttpInfo(virtualAgentId, body, validateOnly);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create a virtual agent version. 
+        /// When validateOnly is true, the request is validated without creating a version.
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="body"></param>
+        /// <param name="validateOnly">Validate the request without creating the version. (optional, default to false)</param>
+        /// <returns>ApiResponse of AgenticVirtualAgentVersion</returns>
+        
+        public ApiResponse< AgenticVirtualAgentVersion > PostAgenticVirtualagentVersionsWithHttpInfo (string virtualAgentId, CreateAgenticVirtualAgentVersion body, bool? validateOnly = null)
+        { 
+            // verify the required parameter 'virtualAgentId' is set
+            if (virtualAgentId == null)
+                throw new ApiException(400, "Missing required parameter 'virtualAgentId' when calling VirtualAgentsApi->PostAgenticVirtualagentVersions");
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling VirtualAgentsApi->PostAgenticVirtualagentVersions");
+
+            var localVarPath = "/api/v2/agentic/virtualagents/{virtualAgentId}/versions";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (virtualAgentId != null) localVarPathParams.Add("virtualAgentId", this.Configuration.ApiClient.ParameterToString(virtualAgentId));
+
+            // Query params
+            if (validateOnly != null) localVarQueryParams.Add(new Tuple<string, string>("validateOnly", this.Configuration.ApiClient.ParameterToString(validateOnly)));
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostAgenticVirtualagentVersions: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostAgenticVirtualagentVersions: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostAgenticVirtualagentVersions: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<AgenticVirtualAgentVersion>(localVarStatusCode,
+                localVarHeaders,
+                (AgenticVirtualAgentVersion) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(AgenticVirtualAgentVersion)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Create a virtual agent version. 
+        /// When validateOnly is true, the request is validated without creating a version.
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="body"></param>
+        /// <param name="validateOnly">Validate the request without creating the version. (optional, default to false)</param>
+        /// <returns>Task of AgenticVirtualAgentVersion</returns>
+        
+        public async System.Threading.Tasks.Task<AgenticVirtualAgentVersion> PostAgenticVirtualagentVersionsAsync (string virtualAgentId, CreateAgenticVirtualAgentVersion body, bool? validateOnly = null)
+        {
+             ApiResponse<AgenticVirtualAgentVersion> localVarResponse = await PostAgenticVirtualagentVersionsAsyncWithHttpInfo(virtualAgentId, body, validateOnly);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Create a virtual agent version. 
+        /// When validateOnly is true, the request is validated without creating a version.
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="virtualAgentId">Virtual Agent ID</param>
+        /// <param name="body"></param>
+        /// <param name="validateOnly">Validate the request without creating the version. (optional, default to false)</param>
+        /// <returns>Task of ApiResponse (AgenticVirtualAgentVersion)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<AgenticVirtualAgentVersion>> PostAgenticVirtualagentVersionsAsyncWithHttpInfo (string virtualAgentId, CreateAgenticVirtualAgentVersion body, bool? validateOnly = null)
+        { 
+            // verify the required parameter 'virtualAgentId' is set
+            if (virtualAgentId == null)
+                throw new ApiException(400, "Missing required parameter 'virtualAgentId' when calling VirtualAgentsApi->PostAgenticVirtualagentVersions");
+            
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling VirtualAgentsApi->PostAgenticVirtualagentVersions");
+            
+
+            var localVarPath = "/api/v2/agentic/virtualagents/{virtualAgentId}/versions";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (virtualAgentId != null) localVarPathParams.Add("virtualAgentId", this.Configuration.ApiClient.ParameterToString(virtualAgentId));
+
+            // Query params
+            if (validateOnly != null) localVarQueryParams.Add(new Tuple<string, string>("validateOnly", this.Configuration.ApiClient.ParameterToString(validateOnly)));
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostAgenticVirtualagentVersions: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostAgenticVirtualagentVersions: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostAgenticVirtualagentVersions: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<AgenticVirtualAgentVersion>(localVarStatusCode,
+                localVarHeaders,
+                (AgenticVirtualAgentVersion) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(AgenticVirtualAgentVersion)),
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }

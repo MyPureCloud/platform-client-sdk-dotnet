@@ -35,6 +35,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**GetRecordingRecordingkeys**](#GetRecordingRecordingkeys) | **Get** /api/v2/recording/recordingkeys | Get encryption key list |
 | [**GetRecordingRecordingkeysRotationschedule**](#GetRecordingRecordingkeysRotationschedule) | **Get** /api/v2/recording/recordingkeys/rotationschedule | Get key rotation schedule |
 | [**GetRecordingSettings**](#GetRecordingSettings) | **Get** /api/v2/recording/settings | Get the Recording Settings for the Organization |
+| [**GetRecordingSnippetsSettings**](#GetRecordingSnippetsSettings) | **Get** /api/v2/recording/snippets/settings | Get the Snippet Recording Settings for the Organization |
 | [**GetRecordingUploadsReport**](#GetRecordingUploadsReport) | **Get** /api/v2/recording/uploads/reports/{reportId} | Get the status of a recording upload status report |
 | [**GetRecordingsRetentionQuery**](#GetRecordingsRetentionQuery) | **Get** /api/v2/recordings/retention/query | Query for recording retention data |
 | [**GetRecordingsScreensessionsDetails**](#GetRecordingsScreensessionsDetails) | **Get** /api/v2/recordings/screensessions/details | Retrieves an object containing the total number of concurrent active screen recordings |
@@ -62,6 +63,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PutRecordingMediaretentionpolicy**](#PutRecordingMediaretentionpolicy) | **Put** /api/v2/recording/mediaretentionpolicies/{policyId} | Update a media retention policy |
 | [**PutRecordingRecordingkeysRotationschedule**](#PutRecordingRecordingkeysRotationschedule) | **Put** /api/v2/recording/recordingkeys/rotationschedule | Update key rotation schedule |
 | [**PutRecordingSettings**](#PutRecordingSettings) | **Put** /api/v2/recording/settings | Update the Recording Settings for the Organization |
+| [**PutRecordingSnippetsSettings**](#PutRecordingSnippetsSettings) | **Put** /api/v2/recording/snippets/settings | Update the Snippet Recording Settings for the Organization |
 | [**PutRecordingsDeletionprotection**](#PutRecordingsDeletionprotection) | **Put** /api/v2/recordings/deletionprotection | Apply or revoke recording protection for conversations |
 
 
@@ -2018,6 +2020,63 @@ namespace Example
 [**RecordingSettings**](RecordingSettings)
 
 
+## GetRecordingSnippetsSettings
+
+> [**SnippetRecordingSettings**](SnippetRecordingSettings) GetRecordingSnippetsSettings ()
+
+
+Get the Snippet Recording Settings for the Organization
+
+Requires ALL permissions: 
+
+* recording:snippetRecordingSettings:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetRecordingSnippetsSettingsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new RecordingApi();
+
+            try
+            { 
+                // Get the Snippet Recording Settings for the Organization
+                SnippetRecordingSettings result = apiInstance.GetRecordingSnippetsSettings();
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling RecordingApi.GetRecordingSnippetsSettings: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does require any parameters.
+
+### Return type
+
+[**SnippetRecordingSettings**](SnippetRecordingSettings)
+
+
 ## GetRecordingUploadsReport
 
 > [**RecordingUploadReport**](RecordingUploadReport) GetRecordingUploadsReport (string reportId)
@@ -3759,6 +3818,68 @@ namespace Example
 [**RecordingSettings**](RecordingSettings)
 
 
+## PutRecordingSnippetsSettings
+
+> [**SnippetRecordingSettings**](SnippetRecordingSettings) PutRecordingSnippetsSettings (SnippetRecordingSettings body)
+
+
+Update the Snippet Recording Settings for the Organization
+
+Requires ALL permissions: 
+
+* recording:snippetRecordingSettings:edit
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PutRecordingSnippetsSettingsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new RecordingApi();
+            var body = new SnippetRecordingSettings(); // SnippetRecordingSettings | Snippet recording settings
+
+            try
+            { 
+                // Update the Snippet Recording Settings for the Organization
+                SnippetRecordingSettings result = apiInstance.PutRecordingSnippetsSettings(body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling RecordingApi.PutRecordingSnippetsSettings: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **body** | [**SnippetRecordingSettings**](SnippetRecordingSettings)| Snippet recording settings |  |
+
+### Return type
+
+[**SnippetRecordingSettings**](SnippetRecordingSettings)
+
+
 ## PutRecordingsDeletionprotection
 
 > [**ManageDeleteProtectionResult**](ManageDeleteProtectionResult) PutRecordingsDeletionprotection (bool? protect = null, ConversationDeletionProtectionQuery body = null)
@@ -3824,4 +3945,4 @@ namespace Example
 [**ManageDeleteProtectionResult**](ManageDeleteProtectionResult)
 
 
-_PureCloudPlatform.Client.V2 277.0.0_
+_PureCloudPlatform.Client.V2 278.0.0_

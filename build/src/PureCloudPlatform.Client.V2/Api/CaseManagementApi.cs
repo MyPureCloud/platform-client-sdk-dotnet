@@ -916,6 +916,36 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<Case> PatchCasemanagementCasePriorityWithHttpInfo (string caseId, CasePriorityUpdate body);
 
         /// <summary>
+        /// Update the attributes of a Stage.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// PatchCasemanagementCaseStage is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="stageId">Stage identifier.</param>
+        /// <param name="body">Stage update.</param>
+        /// <returns>Stage</returns>
+        
+        Stage PatchCasemanagementCaseStage (string caseId, string stageId, StageUpdate body);
+
+        /// <summary>
+        /// Update the attributes of a Stage.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// PatchCasemanagementCaseStage is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="stageId">Stage identifier.</param>
+        /// <param name="body">Stage update.</param>
+        /// <returns>ApiResponse of Stage</returns>
+        
+        ApiResponse<Stage> PatchCasemanagementCaseStageWithHttpInfo (string caseId, string stageId, StageUpdate body);
+
+        /// <summary>
         /// Update summary of a Case.
         /// </summary>
         /// <remarks>
@@ -2306,6 +2336,36 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>Task of ApiResponse (Case)</returns>
         
         System.Threading.Tasks.Task<ApiResponse<Case>> PatchCasemanagementCasePriorityAsyncWithHttpInfo (string caseId, CasePriorityUpdate body);
+
+        /// <summary>
+        /// Update the attributes of a Stage.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// PatchCasemanagementCaseStage is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="stageId">Stage identifier.</param>
+        /// <param name="body">Stage update.</param>
+        /// <returns>Task of Stage</returns>
+        
+        System.Threading.Tasks.Task<Stage> PatchCasemanagementCaseStageAsync (string caseId, string stageId, StageUpdate body);
+
+        /// <summary>
+        /// Update the attributes of a Stage.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// PatchCasemanagementCaseStage is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="stageId">Stage identifier.</param>
+        /// <param name="body">Stage update.</param>
+        /// <returns>Task of ApiResponse (Stage)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<Stage>> PatchCasemanagementCaseStageAsyncWithHttpInfo (string caseId, string stageId, StageUpdate body);
 
         /// <summary>
         /// Update summary of a Case.
@@ -10191,6 +10251,251 @@ namespace PureCloudPlatform.Client.V2.Api
             return new ApiResponse<Case>(localVarStatusCode,
                 localVarHeaders,
                 (Case) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(Case)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Update the attributes of a Stage. 
+        /// 
+        /// PatchCasemanagementCaseStage is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="stageId">Stage identifier.</param>
+        /// <param name="body">Stage update.</param>
+        /// <returns>Stage</returns>
+        
+        public Stage PatchCasemanagementCaseStage (string caseId, string stageId, StageUpdate body)
+        {
+             ApiResponse<Stage> localVarResponse = PatchCasemanagementCaseStageWithHttpInfo(caseId, stageId, body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Update the attributes of a Stage. 
+        /// 
+        /// PatchCasemanagementCaseStage is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="stageId">Stage identifier.</param>
+        /// <param name="body">Stage update.</param>
+        /// <returns>ApiResponse of Stage</returns>
+        
+        public ApiResponse< Stage > PatchCasemanagementCaseStageWithHttpInfo (string caseId, string stageId, StageUpdate body)
+        { 
+            // verify the required parameter 'caseId' is set
+            if (caseId == null)
+                throw new ApiException(400, "Missing required parameter 'caseId' when calling CaseManagementApi->PatchCasemanagementCaseStage");
+            // verify the required parameter 'stageId' is set
+            if (stageId == null)
+                throw new ApiException(400, "Missing required parameter 'stageId' when calling CaseManagementApi->PatchCasemanagementCaseStage");
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling CaseManagementApi->PatchCasemanagementCaseStage");
+
+            var localVarPath = "/api/v2/casemanagement/cases/{caseId}/stages/{stageId}";
+            var localVarHttpMethod = "Patch";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (caseId != null) localVarPathParams.Add("caseId", this.Configuration.ApiClient.ParameterToString(caseId));
+            if (stageId != null) localVarPathParams.Add("stageId", this.Configuration.ApiClient.ParameterToString(stageId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PatchCasemanagementCaseStage: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PatchCasemanagementCaseStage: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PatchCasemanagementCaseStage: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Stage>(localVarStatusCode,
+                localVarHeaders,
+                (Stage) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(Stage)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Update the attributes of a Stage. 
+        /// 
+        /// PatchCasemanagementCaseStage is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="stageId">Stage identifier.</param>
+        /// <param name="body">Stage update.</param>
+        /// <returns>Task of Stage</returns>
+        
+        public async System.Threading.Tasks.Task<Stage> PatchCasemanagementCaseStageAsync (string caseId, string stageId, StageUpdate body)
+        {
+             ApiResponse<Stage> localVarResponse = await PatchCasemanagementCaseStageAsyncWithHttpInfo(caseId, stageId, body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Update the attributes of a Stage. 
+        /// 
+        /// PatchCasemanagementCaseStage is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="stageId">Stage identifier.</param>
+        /// <param name="body">Stage update.</param>
+        /// <returns>Task of ApiResponse (Stage)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<Stage>> PatchCasemanagementCaseStageAsyncWithHttpInfo (string caseId, string stageId, StageUpdate body)
+        { 
+            // verify the required parameter 'caseId' is set
+            if (caseId == null)
+                throw new ApiException(400, "Missing required parameter 'caseId' when calling CaseManagementApi->PatchCasemanagementCaseStage");
+            
+            // verify the required parameter 'stageId' is set
+            if (stageId == null)
+                throw new ApiException(400, "Missing required parameter 'stageId' when calling CaseManagementApi->PatchCasemanagementCaseStage");
+            
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling CaseManagementApi->PatchCasemanagementCaseStage");
+            
+
+            var localVarPath = "/api/v2/casemanagement/cases/{caseId}/stages/{stageId}";
+            var localVarHttpMethod = "Patch";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (caseId != null) localVarPathParams.Add("caseId", this.Configuration.ApiClient.ParameterToString(caseId));
+            if (stageId != null) localVarPathParams.Add("stageId", this.Configuration.ApiClient.ParameterToString(stageId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PatchCasemanagementCaseStage: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PatchCasemanagementCaseStage: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PatchCasemanagementCaseStage: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Stage>(localVarStatusCode,
+                localVarHeaders,
+                (Stage) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(Stage)),
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }

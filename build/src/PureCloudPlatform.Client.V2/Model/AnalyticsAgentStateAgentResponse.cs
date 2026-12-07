@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -449,7 +450,9 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="ScheduledActivityCodeId">The id of the user&#39;s scheduled activity code.</param>
         /// <param name="ScheduledActivityCategory">The user&#39;s scheduled activity category.</param>
         /// <param name="ActualActivityCategory">The user&#39;s actual activity category.</param>
-        public AnalyticsAgentStateAgentResponse(string UserId = null, string DivisionId = null, string UserName = null, string ManagerId = null, int? SessionCount = null, List<AnalyticsAgentStateAgentSessionResult> Sessions = null, SystemPresenceEnum? SystemPresence = null, string OrganizationPresenceId = null, DateTime? PresenceDate = null, RoutingStatusEnum? RoutingStatus = null, DateTime? RoutingStatusDate = null, bool? IsOutOfOffice = null, string ManagementUnitId = null, string BusinessUnitId = null, AdherenceStateEnum? AdherenceState = null, AdherenceImpactEnum? AdherenceImpact = null, DateTime? AdherenceDate = null, string ScheduledActivityCodeId = null, ScheduledActivityCategoryEnum? ScheduledActivityCategory = null, ActualActivityCategoryEnum? ActualActivityCategory = null)
+        /// <param name="WorkitemCount">The count of workitems assigned to the user.</param>
+        /// <param name="Workitems">List of workitems assigned to the user.</param>
+        public AnalyticsAgentStateAgentResponse(string UserId = null, string DivisionId = null, string UserName = null, string ManagerId = null, int? SessionCount = null, List<AnalyticsAgentStateAgentSessionResult> Sessions = null, SystemPresenceEnum? SystemPresence = null, string OrganizationPresenceId = null, DateTime? PresenceDate = null, RoutingStatusEnum? RoutingStatus = null, DateTime? RoutingStatusDate = null, bool? IsOutOfOffice = null, string ManagementUnitId = null, string BusinessUnitId = null, AdherenceStateEnum? AdherenceState = null, AdherenceImpactEnum? AdherenceImpact = null, DateTime? AdherenceDate = null, string ScheduledActivityCodeId = null, ScheduledActivityCategoryEnum? ScheduledActivityCategory = null, ActualActivityCategoryEnum? ActualActivityCategory = null, int? WorkitemCount = null, List<AnalyticsAgentStateAgentWorkitemResult> Workitems = null)
         {
             this.UserId = UserId;
             this.DivisionId = DivisionId;
@@ -471,6 +474,8 @@ namespace PureCloudPlatform.Client.V2.Model
             this.ScheduledActivityCodeId = ScheduledActivityCodeId;
             this.ScheduledActivityCategory = ScheduledActivityCategory;
             this.ActualActivityCategory = ActualActivityCategory;
+            this.WorkitemCount = WorkitemCount;
+            this.Workitems = Workitems;
             
         }
         
@@ -613,6 +618,24 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
 
+
+        /// <summary>
+        /// The count of workitems assigned to the user
+        /// </summary>
+        /// <value>The count of workitems assigned to the user</value>
+        [DataMember(Name="workitemCount", EmitDefaultValue=false)]
+        public int? WorkitemCount { get; set; }
+
+
+
+        /// <summary>
+        /// List of workitems assigned to the user
+        /// </summary>
+        /// <value>List of workitems assigned to the user</value>
+        [DataMember(Name="workitems", EmitDefaultValue=false)]
+        public List<AnalyticsAgentStateAgentWorkitemResult> Workitems { get; set; }
+
+
         /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
@@ -642,6 +665,8 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  ScheduledActivityCodeId: ").Append(ScheduledActivityCodeId).Append("\n");
             sb.Append("  ScheduledActivityCategory: ").Append(ScheduledActivityCategory).Append("\n");
             sb.Append("  ActualActivityCategory: ").Append(ActualActivityCategory).Append("\n");
+            sb.Append("  WorkitemCount: ").Append(WorkitemCount).Append("\n");
+            sb.Append("  Workitems: ").Append(Workitems).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -781,6 +806,16 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.ActualActivityCategory == other.ActualActivityCategory ||
                     this.ActualActivityCategory != null &&
                     this.ActualActivityCategory.Equals(other.ActualActivityCategory)
+                ) &&
+                (
+                    this.WorkitemCount == other.WorkitemCount ||
+                    this.WorkitemCount != null &&
+                    this.WorkitemCount.Equals(other.WorkitemCount)
+                ) &&
+                (
+                    this.Workitems == other.Workitems ||
+                    this.Workitems != null &&
+                    this.Workitems.SequenceEqual(other.Workitems)
                 );
         }
 
@@ -854,6 +889,12 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.ActualActivityCategory != null)
                     hash = hash * 59 + this.ActualActivityCategory.GetHashCode();
+
+                if (this.WorkitemCount != null)
+                    hash = hash * 59 + this.WorkitemCount.GetHashCode();
+
+                if (this.Workitems != null)
+                    hash = hash * 59 + this.Workitems.GetHashCode();
 
                 return hash;
             }

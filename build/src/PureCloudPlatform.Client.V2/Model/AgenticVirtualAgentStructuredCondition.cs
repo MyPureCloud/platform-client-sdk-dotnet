@@ -8,90 +8,79 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
 {
     /// <summary>
     /// A structured input validation condition.
+    /// AgenticVirtualAgentStructuredCondition is an interface (abstract class). It is one of the following class variants, which implement this interface: AgenticVirtualAgentStructuredRule, AgenticVirtualAgentStructuredConditionGroup, or AgenticVirtualAgentStructuredConditionOutdatedSdkVersion.
+    /// AgenticVirtualAgentStructuredConditionOutdatedSdkVersion is used to prevent deserialization errors - e.g. outdated SDK version: a new class variant has been introduced in the Platform API (compared to the version of the Platform API used to build this version of the SDK).
     /// </summary>
-    [DataContract]
-    public partial class AgenticVirtualAgentStructuredCondition :  IEquatable<AgenticVirtualAgentStructuredCondition>
+    public interface AgenticVirtualAgentStructuredCondition
     {
-        /// <summary>
-        /// Initializes a new instance of the <see cref="AgenticVirtualAgentStructuredCondition" /> class.
-        /// </summary>
-        public AgenticVirtualAgentStructuredCondition()
-        {
-            
-        }
-        
+    }
 
-        /// <summary>
-        /// Returns the string presentation of the object
-        /// </summary>
-        /// <returns>String presentation of the object</returns>
-        public override string ToString()
+    public class AgenticVirtualAgentStructuredConditionConverter : JsonConverter
+    {
+        public override bool CanConvert(Type objectType)
         {
-            var sb = new StringBuilder();
-            sb.Append("class AgenticVirtualAgentStructuredCondition {\n");
-
-            sb.Append("}\n");
-            return sb.ToString();
+            return objectType == typeof(AgenticVirtualAgentStructuredCondition);
         }
-  
-        /// <summary>
-        /// Returns the JSON string presentation of the object
-        /// </summary>
-        /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+
+        public override object ReadJson(
+            JsonReader reader,
+            Type objectType,
+            object existingValue,
+            JsonSerializer serializer)
         {
-            return JsonConvert.SerializeObject(this, new JsonSerializerSettings
+            if (reader.TokenType == JsonToken.Null)
             {
-                MetadataPropertyHandling = MetadataPropertyHandling.Ignore,
-                Formatting = Formatting.Indented
-            });
-        }
-
-        /// <summary>
-        /// Returns true if objects are equal
-        /// </summary>
-        /// <param name="obj">Object to be compared</param>
-        /// <returns>Boolean</returns>
-        public override bool Equals(object obj)
-        {
-            // credit: http://stackoverflow.com/a/10454552/677735
-            return this.Equals(obj as AgenticVirtualAgentStructuredCondition);
-        }
-
-        /// <summary>
-        /// Returns true if AgenticVirtualAgentStructuredCondition instances are equal
-        /// </summary>
-        /// <param name="other">Instance of AgenticVirtualAgentStructuredCondition to be compared</param>
-        /// <returns>Boolean</returns>
-        public bool Equals(AgenticVirtualAgentStructuredCondition other)
-        {
-            // credit: http://stackoverflow.com/a/10454552/677735
-            if (other == null)
-                return false;
-
-            return true && false;
-        }
-
-        /// <summary>
-        /// Gets the hash code
-        /// </summary>
-        /// <returns>Hash code</returns>
-        public override int GetHashCode()
-        {
-            // credit: http://stackoverflow.com/a/263416/677735
-            unchecked // Overflow is fine, just wrap
-            {
-                int hash = 41;
-                // Suitable nullity checks etc, of course :)
-                return hash;
+                return null;
             }
+
+            JObject jsonObject = JObject.Load(reader);
+
+            int countMatch = 0;
+
+            bool isAgenticVirtualAgentStructuredRuleMatch = AgenticVirtualAgentStructuredRule.matchesJsonData(jsonObject);
+            if (isAgenticVirtualAgentStructuredRuleMatch) countMatch++;
+            bool isAgenticVirtualAgentStructuredConditionGroupMatch = AgenticVirtualAgentStructuredConditionGroup.matchesJsonData(jsonObject);
+            if (isAgenticVirtualAgentStructuredConditionGroupMatch) countMatch++;
+
+            // Defaults to default
+            // countMatch == 0 - Value does not match any oneOf alternative
+            // countMatch > 1 - Value matches more than one oneOf alternative
+
+            if (countMatch == 0) {
+                return jsonObject.ToObject<AgenticVirtualAgentStructuredConditionOutdatedSdkVersion>(serializer);
+            }
+
+            if (countMatch > 1) {
+                return jsonObject.ToObject<AgenticVirtualAgentStructuredConditionOutdatedSdkVersion>(serializer);
+            }
+
+            if (isAgenticVirtualAgentStructuredRuleMatch) {
+                return jsonObject.ToObject<AgenticVirtualAgentStructuredRule>(serializer);
+            }
+            if (isAgenticVirtualAgentStructuredConditionGroupMatch) {
+                return jsonObject.ToObject<AgenticVirtualAgentStructuredConditionGroup>(serializer);
+            }
+
+            return jsonObject.ToObject<AgenticVirtualAgentStructuredConditionOutdatedSdkVersion>(serializer);
+        }
+
+        public override bool CanWrite => false;
+
+        public override void WriteJson(
+            JsonWriter writer,
+            object value,
+            JsonSerializer serializer)
+        {
+            throw new NotImplementedException();
         }
     }
+
 
 }

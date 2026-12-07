@@ -720,9 +720,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="expand">If &#39;expand&#x3D;publishHistory&#39;, then each unpublished evaluation form includes a listing of its published versions (optional)</param>
         /// <param name="name">Name (optional)</param>
         /// <param name="sortOrder">Order to sort results, either asc or desc (optional)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <returns>EvaluationFormResponseEntityListing</returns>
         [Obsolete]
-        EvaluationFormResponseEntityListing GetQualityForms (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null);
+        EvaluationFormResponseEntityListing GetQualityForms (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null, string evaluationFormType = null);
 
         /// <summary>
         /// Get the list of evaluation forms. If you set \&quot;expand&#x3D;publishHistory\&quot;, then you will be able to get published versions for each corresponding evaluation form.
@@ -739,9 +740,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="expand">If &#39;expand&#x3D;publishHistory&#39;, then each unpublished evaluation form includes a listing of its published versions (optional)</param>
         /// <param name="name">Name (optional)</param>
         /// <param name="sortOrder">Order to sort results, either asc or desc (optional)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <returns>ApiResponse of EvaluationFormResponseEntityListing</returns>
         [Obsolete]
-        ApiResponse<EvaluationFormResponseEntityListing> GetQualityFormsWithHttpInfo (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null);
+        ApiResponse<EvaluationFormResponseEntityListing> GetQualityFormsWithHttpInfo (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null, string evaluationFormType = null);
 
         /// <summary>
         /// Get an evaluation form
@@ -812,9 +814,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="expand">If &#39;expand&#x3D;publishHistory&#39;, then each unpublished evaluation form includes a listing of its published versions (optional)</param>
         /// <param name="name">Name (optional)</param>
         /// <param name="sortOrder">Order to sort results, either asc or desc (optional)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <returns>EvaluationFormResponseEntityListing</returns>
         
-        EvaluationFormResponseEntityListing GetQualityFormsEvaluations (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null);
+        EvaluationFormResponseEntityListing GetQualityFormsEvaluations (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null, string evaluationFormType = null);
 
         /// <summary>
         /// Get the list of evaluation forms
@@ -831,9 +834,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="expand">If &#39;expand&#x3D;publishHistory&#39;, then each unpublished evaluation form includes a listing of its published versions (optional)</param>
         /// <param name="name">Name (optional)</param>
         /// <param name="sortOrder">Order to sort results, either asc or desc (optional)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <returns>ApiResponse of EvaluationFormResponseEntityListing</returns>
         
-        ApiResponse<EvaluationFormResponseEntityListing> GetQualityFormsEvaluationsWithHttpInfo (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null);
+        ApiResponse<EvaluationFormResponseEntityListing> GetQualityFormsEvaluationsWithHttpInfo (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null, string evaluationFormType = null);
 
         /// <summary>
         /// Retrieve a list of evaluation forms by their ids
@@ -1110,9 +1114,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="pageNumber">Page number (optional, default to 1)</param>
         /// <param name="name">Name (optional)</param>
         /// <param name="onlyLatestPerContext">onlyLatestPerContext (optional, default to false)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <returns>EvaluationFormResponseEntityListing</returns>
         [Obsolete]
-        EvaluationFormResponseEntityListing GetQualityPublishedforms (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null);
+        EvaluationFormResponseEntityListing GetQualityPublishedforms (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null, string evaluationFormType = null);
 
         /// <summary>
         /// Get the published evaluation forms.
@@ -1125,9 +1130,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="pageNumber">Page number (optional, default to 1)</param>
         /// <param name="name">Name (optional)</param>
         /// <param name="onlyLatestPerContext">onlyLatestPerContext (optional, default to false)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <returns>ApiResponse of EvaluationFormResponseEntityListing</returns>
         [Obsolete]
-        ApiResponse<EvaluationFormResponseEntityListing> GetQualityPublishedformsWithHttpInfo (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null);
+        ApiResponse<EvaluationFormResponseEntityListing> GetQualityPublishedformsWithHttpInfo (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null, string evaluationFormType = null);
 
         /// <summary>
         /// Get the most recent published version of an evaluation form.
@@ -1164,9 +1170,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="pageNumber">Page number (optional, default to 1)</param>
         /// <param name="name">Name (optional)</param>
         /// <param name="onlyLatestPerContext">onlyLatestPerContext (optional, default to false)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <returns>EvaluationFormResponseEntityListing</returns>
         
-        EvaluationFormResponseEntityListing GetQualityPublishedformsEvaluations (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null);
+        EvaluationFormResponseEntityListing GetQualityPublishedformsEvaluations (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null, string evaluationFormType = null);
 
         /// <summary>
         /// Get the published evaluation forms.
@@ -1179,9 +1186,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="pageNumber">Page number (optional, default to 1)</param>
         /// <param name="name">Name (optional)</param>
         /// <param name="onlyLatestPerContext">onlyLatestPerContext (optional, default to false)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <returns>ApiResponse of EvaluationFormResponseEntityListing</returns>
         
-        ApiResponse<EvaluationFormResponseEntityListing> GetQualityPublishedformsEvaluationsWithHttpInfo (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null);
+        ApiResponse<EvaluationFormResponseEntityListing> GetQualityPublishedformsEvaluationsWithHttpInfo (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null, string evaluationFormType = null);
 
         /// <summary>
         /// Get the most recent published version of an evaluation form across any division.
@@ -1218,10 +1226,11 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="pageSize">Page size (optional, default to 25)</param>
         /// <param name="pageNumber">Page number (optional, default to 1)</param>
         /// <param name="name">Name (optional)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <param name="divisionId">divisionId (optional)</param>
         /// <returns>EvaluationFormDivisionViewListing</returns>
         
-        EvaluationFormDivisionViewListing GetQualityPublishedformsEvaluationsDivisionviews (List<string> id, int? pageSize = null, int? pageNumber = null, string name = null, string divisionId = null);
+        EvaluationFormDivisionViewListing GetQualityPublishedformsEvaluationsDivisionviews (List<string> id, int? pageSize = null, int? pageNumber = null, string name = null, string evaluationFormType = null, string divisionId = null);
 
         /// <summary>
         /// Get the published evaluation forms across any division.
@@ -1234,10 +1243,11 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="pageSize">Page size (optional, default to 25)</param>
         /// <param name="pageNumber">Page number (optional, default to 1)</param>
         /// <param name="name">Name (optional)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <param name="divisionId">divisionId (optional)</param>
         /// <returns>ApiResponse of EvaluationFormDivisionViewListing</returns>
         
-        ApiResponse<EvaluationFormDivisionViewListing> GetQualityPublishedformsEvaluationsDivisionviewsWithHttpInfo (List<string> id, int? pageSize = null, int? pageNumber = null, string name = null, string divisionId = null);
+        ApiResponse<EvaluationFormDivisionViewListing> GetQualityPublishedformsEvaluationsDivisionviewsWithHttpInfo (List<string> id, int? pageSize = null, int? pageNumber = null, string name = null, string evaluationFormType = null, string divisionId = null);
 
         /// <summary>
         /// Get the most recent published version of a survey form.
@@ -2812,9 +2822,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="expand">If &#39;expand&#x3D;publishHistory&#39;, then each unpublished evaluation form includes a listing of its published versions (optional)</param>
         /// <param name="name">Name (optional)</param>
         /// <param name="sortOrder">Order to sort results, either asc or desc (optional)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <returns>Task of EvaluationFormResponseEntityListing</returns>
         [Obsolete]
-        System.Threading.Tasks.Task<EvaluationFormResponseEntityListing> GetQualityFormsAsync (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null);
+        System.Threading.Tasks.Task<EvaluationFormResponseEntityListing> GetQualityFormsAsync (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null, string evaluationFormType = null);
 
         /// <summary>
         /// Get the list of evaluation forms. If you set \&quot;expand&#x3D;publishHistory\&quot;, then you will be able to get published versions for each corresponding evaluation form.
@@ -2831,9 +2842,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="expand">If &#39;expand&#x3D;publishHistory&#39;, then each unpublished evaluation form includes a listing of its published versions (optional)</param>
         /// <param name="name">Name (optional)</param>
         /// <param name="sortOrder">Order to sort results, either asc or desc (optional)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <returns>Task of ApiResponse (EvaluationFormResponseEntityListing)</returns>
         [Obsolete]
-        System.Threading.Tasks.Task<ApiResponse<EvaluationFormResponseEntityListing>> GetQualityFormsAsyncWithHttpInfo (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null);
+        System.Threading.Tasks.Task<ApiResponse<EvaluationFormResponseEntityListing>> GetQualityFormsAsyncWithHttpInfo (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null, string evaluationFormType = null);
 
         /// <summary>
         /// Get an evaluation form
@@ -2904,9 +2916,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="expand">If &#39;expand&#x3D;publishHistory&#39;, then each unpublished evaluation form includes a listing of its published versions (optional)</param>
         /// <param name="name">Name (optional)</param>
         /// <param name="sortOrder">Order to sort results, either asc or desc (optional)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <returns>Task of EvaluationFormResponseEntityListing</returns>
         
-        System.Threading.Tasks.Task<EvaluationFormResponseEntityListing> GetQualityFormsEvaluationsAsync (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null);
+        System.Threading.Tasks.Task<EvaluationFormResponseEntityListing> GetQualityFormsEvaluationsAsync (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null, string evaluationFormType = null);
 
         /// <summary>
         /// Get the list of evaluation forms
@@ -2923,9 +2936,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="expand">If &#39;expand&#x3D;publishHistory&#39;, then each unpublished evaluation form includes a listing of its published versions (optional)</param>
         /// <param name="name">Name (optional)</param>
         /// <param name="sortOrder">Order to sort results, either asc or desc (optional)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <returns>Task of ApiResponse (EvaluationFormResponseEntityListing)</returns>
         
-        System.Threading.Tasks.Task<ApiResponse<EvaluationFormResponseEntityListing>> GetQualityFormsEvaluationsAsyncWithHttpInfo (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null);
+        System.Threading.Tasks.Task<ApiResponse<EvaluationFormResponseEntityListing>> GetQualityFormsEvaluationsAsyncWithHttpInfo (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null, string evaluationFormType = null);
 
         /// <summary>
         /// Retrieve a list of evaluation forms by their ids
@@ -3202,9 +3216,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="pageNumber">Page number (optional, default to 1)</param>
         /// <param name="name">Name (optional)</param>
         /// <param name="onlyLatestPerContext">onlyLatestPerContext (optional, default to false)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <returns>Task of EvaluationFormResponseEntityListing</returns>
         [Obsolete]
-        System.Threading.Tasks.Task<EvaluationFormResponseEntityListing> GetQualityPublishedformsAsync (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null);
+        System.Threading.Tasks.Task<EvaluationFormResponseEntityListing> GetQualityPublishedformsAsync (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null, string evaluationFormType = null);
 
         /// <summary>
         /// Get the published evaluation forms.
@@ -3217,9 +3232,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="pageNumber">Page number (optional, default to 1)</param>
         /// <param name="name">Name (optional)</param>
         /// <param name="onlyLatestPerContext">onlyLatestPerContext (optional, default to false)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <returns>Task of ApiResponse (EvaluationFormResponseEntityListing)</returns>
         [Obsolete]
-        System.Threading.Tasks.Task<ApiResponse<EvaluationFormResponseEntityListing>> GetQualityPublishedformsAsyncWithHttpInfo (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null);
+        System.Threading.Tasks.Task<ApiResponse<EvaluationFormResponseEntityListing>> GetQualityPublishedformsAsyncWithHttpInfo (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null, string evaluationFormType = null);
 
         /// <summary>
         /// Get the most recent published version of an evaluation form.
@@ -3256,9 +3272,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="pageNumber">Page number (optional, default to 1)</param>
         /// <param name="name">Name (optional)</param>
         /// <param name="onlyLatestPerContext">onlyLatestPerContext (optional, default to false)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <returns>Task of EvaluationFormResponseEntityListing</returns>
         
-        System.Threading.Tasks.Task<EvaluationFormResponseEntityListing> GetQualityPublishedformsEvaluationsAsync (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null);
+        System.Threading.Tasks.Task<EvaluationFormResponseEntityListing> GetQualityPublishedformsEvaluationsAsync (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null, string evaluationFormType = null);
 
         /// <summary>
         /// Get the published evaluation forms.
@@ -3271,9 +3288,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="pageNumber">Page number (optional, default to 1)</param>
         /// <param name="name">Name (optional)</param>
         /// <param name="onlyLatestPerContext">onlyLatestPerContext (optional, default to false)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <returns>Task of ApiResponse (EvaluationFormResponseEntityListing)</returns>
         
-        System.Threading.Tasks.Task<ApiResponse<EvaluationFormResponseEntityListing>> GetQualityPublishedformsEvaluationsAsyncWithHttpInfo (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null);
+        System.Threading.Tasks.Task<ApiResponse<EvaluationFormResponseEntityListing>> GetQualityPublishedformsEvaluationsAsyncWithHttpInfo (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null, string evaluationFormType = null);
 
         /// <summary>
         /// Get the most recent published version of an evaluation form across any division.
@@ -3310,10 +3328,11 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="pageSize">Page size (optional, default to 25)</param>
         /// <param name="pageNumber">Page number (optional, default to 1)</param>
         /// <param name="name">Name (optional)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <param name="divisionId">divisionId (optional)</param>
         /// <returns>Task of EvaluationFormDivisionViewListing</returns>
         
-        System.Threading.Tasks.Task<EvaluationFormDivisionViewListing> GetQualityPublishedformsEvaluationsDivisionviewsAsync (List<string> id, int? pageSize = null, int? pageNumber = null, string name = null, string divisionId = null);
+        System.Threading.Tasks.Task<EvaluationFormDivisionViewListing> GetQualityPublishedformsEvaluationsDivisionviewsAsync (List<string> id, int? pageSize = null, int? pageNumber = null, string name = null, string evaluationFormType = null, string divisionId = null);
 
         /// <summary>
         /// Get the published evaluation forms across any division.
@@ -3326,10 +3345,11 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="pageSize">Page size (optional, default to 25)</param>
         /// <param name="pageNumber">Page number (optional, default to 1)</param>
         /// <param name="name">Name (optional)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <param name="divisionId">divisionId (optional)</param>
         /// <returns>Task of ApiResponse (EvaluationFormDivisionViewListing)</returns>
         
-        System.Threading.Tasks.Task<ApiResponse<EvaluationFormDivisionViewListing>> GetQualityPublishedformsEvaluationsDivisionviewsAsyncWithHttpInfo (List<string> id, int? pageSize = null, int? pageNumber = null, string name = null, string divisionId = null);
+        System.Threading.Tasks.Task<ApiResponse<EvaluationFormDivisionViewListing>> GetQualityPublishedformsEvaluationsDivisionviewsAsyncWithHttpInfo (List<string> id, int? pageSize = null, int? pageNumber = null, string name = null, string evaluationFormType = null, string divisionId = null);
 
         /// <summary>
         /// Get the most recent published version of a survey form.
@@ -9424,11 +9444,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="expand">If &#39;expand&#x3D;publishHistory&#39;, then each unpublished evaluation form includes a listing of its published versions (optional)</param>
         /// <param name="name">Name (optional)</param>
         /// <param name="sortOrder">Order to sort results, either asc or desc (optional)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <returns>EvaluationFormResponseEntityListing</returns>
         [Obsolete]
-        public EvaluationFormResponseEntityListing GetQualityForms (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null)
+        public EvaluationFormResponseEntityListing GetQualityForms (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null, string evaluationFormType = null)
         {
-             ApiResponse<EvaluationFormResponseEntityListing> localVarResponse = GetQualityFormsWithHttpInfo(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder);
+             ApiResponse<EvaluationFormResponseEntityListing> localVarResponse = GetQualityFormsWithHttpInfo(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder, evaluationFormType);
              return localVarResponse.Data;
         }
 
@@ -9445,9 +9466,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="expand">If &#39;expand&#x3D;publishHistory&#39;, then each unpublished evaluation form includes a listing of its published versions (optional)</param>
         /// <param name="name">Name (optional)</param>
         /// <param name="sortOrder">Order to sort results, either asc or desc (optional)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <returns>ApiResponse of EvaluationFormResponseEntityListing</returns>
         [Obsolete]
-        public ApiResponse< EvaluationFormResponseEntityListing > GetQualityFormsWithHttpInfo (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null)
+        public ApiResponse< EvaluationFormResponseEntityListing > GetQualityFormsWithHttpInfo (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null, string evaluationFormType = null)
         { 
 
             var localVarPath = "/api/v2/quality/forms";
@@ -9491,6 +9513,7 @@ namespace PureCloudPlatform.Client.V2.Api
             if (expand != null) localVarQueryParams.Add(new Tuple<string, string>("expand", this.Configuration.ApiClient.ParameterToString(expand)));
             if (name != null) localVarQueryParams.Add(new Tuple<string, string>("name", this.Configuration.ApiClient.ParameterToString(name)));
             if (sortOrder != null) localVarQueryParams.Add(new Tuple<string, string>("sortOrder", this.Configuration.ApiClient.ParameterToString(sortOrder)));
+            if (evaluationFormType != null) localVarQueryParams.Add(new Tuple<string, string>("evaluationFormType", this.Configuration.ApiClient.ParameterToString(evaluationFormType)));
 
             // Header params
 
@@ -9543,11 +9566,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="expand">If &#39;expand&#x3D;publishHistory&#39;, then each unpublished evaluation form includes a listing of its published versions (optional)</param>
         /// <param name="name">Name (optional)</param>
         /// <param name="sortOrder">Order to sort results, either asc or desc (optional)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <returns>Task of EvaluationFormResponseEntityListing</returns>
         [Obsolete]
-        public async System.Threading.Tasks.Task<EvaluationFormResponseEntityListing> GetQualityFormsAsync (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null)
+        public async System.Threading.Tasks.Task<EvaluationFormResponseEntityListing> GetQualityFormsAsync (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null, string evaluationFormType = null)
         {
-             ApiResponse<EvaluationFormResponseEntityListing> localVarResponse = await GetQualityFormsAsyncWithHttpInfo(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder);
+             ApiResponse<EvaluationFormResponseEntityListing> localVarResponse = await GetQualityFormsAsyncWithHttpInfo(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder, evaluationFormType);
              return localVarResponse.Data;
 
         }
@@ -9565,9 +9589,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="expand">If &#39;expand&#x3D;publishHistory&#39;, then each unpublished evaluation form includes a listing of its published versions (optional)</param>
         /// <param name="name">Name (optional)</param>
         /// <param name="sortOrder">Order to sort results, either asc or desc (optional)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <returns>Task of ApiResponse (EvaluationFormResponseEntityListing)</returns>
         [Obsolete]
-        public async System.Threading.Tasks.Task<ApiResponse<EvaluationFormResponseEntityListing>> GetQualityFormsAsyncWithHttpInfo (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null)
+        public async System.Threading.Tasks.Task<ApiResponse<EvaluationFormResponseEntityListing>> GetQualityFormsAsyncWithHttpInfo (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null, string evaluationFormType = null)
         { 
 
             var localVarPath = "/api/v2/quality/forms";
@@ -9611,6 +9636,7 @@ namespace PureCloudPlatform.Client.V2.Api
             if (expand != null) localVarQueryParams.Add(new Tuple<string, string>("expand", this.Configuration.ApiClient.ParameterToString(expand)));
             if (name != null) localVarQueryParams.Add(new Tuple<string, string>("name", this.Configuration.ApiClient.ParameterToString(name)));
             if (sortOrder != null) localVarQueryParams.Add(new Tuple<string, string>("sortOrder", this.Configuration.ApiClient.ParameterToString(sortOrder)));
+            if (evaluationFormType != null) localVarQueryParams.Add(new Tuple<string, string>("evaluationFormType", this.Configuration.ApiClient.ParameterToString(evaluationFormType)));
 
             // Header params
 
@@ -10092,11 +10118,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="expand">If &#39;expand&#x3D;publishHistory&#39;, then each unpublished evaluation form includes a listing of its published versions (optional)</param>
         /// <param name="name">Name (optional)</param>
         /// <param name="sortOrder">Order to sort results, either asc or desc (optional)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <returns>EvaluationFormResponseEntityListing</returns>
         
-        public EvaluationFormResponseEntityListing GetQualityFormsEvaluations (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null)
+        public EvaluationFormResponseEntityListing GetQualityFormsEvaluations (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null, string evaluationFormType = null)
         {
-             ApiResponse<EvaluationFormResponseEntityListing> localVarResponse = GetQualityFormsEvaluationsWithHttpInfo(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder);
+             ApiResponse<EvaluationFormResponseEntityListing> localVarResponse = GetQualityFormsEvaluationsWithHttpInfo(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder, evaluationFormType);
              return localVarResponse.Data;
         }
 
@@ -10113,9 +10140,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="expand">If &#39;expand&#x3D;publishHistory&#39;, then each unpublished evaluation form includes a listing of its published versions (optional)</param>
         /// <param name="name">Name (optional)</param>
         /// <param name="sortOrder">Order to sort results, either asc or desc (optional)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <returns>ApiResponse of EvaluationFormResponseEntityListing</returns>
         
-        public ApiResponse< EvaluationFormResponseEntityListing > GetQualityFormsEvaluationsWithHttpInfo (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null)
+        public ApiResponse< EvaluationFormResponseEntityListing > GetQualityFormsEvaluationsWithHttpInfo (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null, string evaluationFormType = null)
         { 
 
             var localVarPath = "/api/v2/quality/forms/evaluations";
@@ -10159,6 +10187,7 @@ namespace PureCloudPlatform.Client.V2.Api
             if (expand != null) localVarQueryParams.Add(new Tuple<string, string>("expand", this.Configuration.ApiClient.ParameterToString(expand)));
             if (name != null) localVarQueryParams.Add(new Tuple<string, string>("name", this.Configuration.ApiClient.ParameterToString(name)));
             if (sortOrder != null) localVarQueryParams.Add(new Tuple<string, string>("sortOrder", this.Configuration.ApiClient.ParameterToString(sortOrder)));
+            if (evaluationFormType != null) localVarQueryParams.Add(new Tuple<string, string>("evaluationFormType", this.Configuration.ApiClient.ParameterToString(evaluationFormType)));
 
             // Header params
 
@@ -10211,11 +10240,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="expand">If &#39;expand&#x3D;publishHistory&#39;, then each unpublished evaluation form includes a listing of its published versions (optional)</param>
         /// <param name="name">Name (optional)</param>
         /// <param name="sortOrder">Order to sort results, either asc or desc (optional)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <returns>Task of EvaluationFormResponseEntityListing</returns>
         
-        public async System.Threading.Tasks.Task<EvaluationFormResponseEntityListing> GetQualityFormsEvaluationsAsync (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null)
+        public async System.Threading.Tasks.Task<EvaluationFormResponseEntityListing> GetQualityFormsEvaluationsAsync (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null, string evaluationFormType = null)
         {
-             ApiResponse<EvaluationFormResponseEntityListing> localVarResponse = await GetQualityFormsEvaluationsAsyncWithHttpInfo(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder);
+             ApiResponse<EvaluationFormResponseEntityListing> localVarResponse = await GetQualityFormsEvaluationsAsyncWithHttpInfo(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder, evaluationFormType);
              return localVarResponse.Data;
 
         }
@@ -10233,9 +10263,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="expand">If &#39;expand&#x3D;publishHistory&#39;, then each unpublished evaluation form includes a listing of its published versions (optional)</param>
         /// <param name="name">Name (optional)</param>
         /// <param name="sortOrder">Order to sort results, either asc or desc (optional)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <returns>Task of ApiResponse (EvaluationFormResponseEntityListing)</returns>
         
-        public async System.Threading.Tasks.Task<ApiResponse<EvaluationFormResponseEntityListing>> GetQualityFormsEvaluationsAsyncWithHttpInfo (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null)
+        public async System.Threading.Tasks.Task<ApiResponse<EvaluationFormResponseEntityListing>> GetQualityFormsEvaluationsAsyncWithHttpInfo (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null, string evaluationFormType = null)
         { 
 
             var localVarPath = "/api/v2/quality/forms/evaluations";
@@ -10279,6 +10310,7 @@ namespace PureCloudPlatform.Client.V2.Api
             if (expand != null) localVarQueryParams.Add(new Tuple<string, string>("expand", this.Configuration.ApiClient.ParameterToString(expand)));
             if (name != null) localVarQueryParams.Add(new Tuple<string, string>("name", this.Configuration.ApiClient.ParameterToString(name)));
             if (sortOrder != null) localVarQueryParams.Add(new Tuple<string, string>("sortOrder", this.Configuration.ApiClient.ParameterToString(sortOrder)));
+            if (evaluationFormType != null) localVarQueryParams.Add(new Tuple<string, string>("evaluationFormType", this.Configuration.ApiClient.ParameterToString(evaluationFormType)));
 
             // Header params
 
@@ -12450,11 +12482,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="pageNumber">Page number (optional, default to 1)</param>
         /// <param name="name">Name (optional)</param>
         /// <param name="onlyLatestPerContext">onlyLatestPerContext (optional, default to false)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <returns>EvaluationFormResponseEntityListing</returns>
         [Obsolete]
-        public EvaluationFormResponseEntityListing GetQualityPublishedforms (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null)
+        public EvaluationFormResponseEntityListing GetQualityPublishedforms (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null, string evaluationFormType = null)
         {
-             ApiResponse<EvaluationFormResponseEntityListing> localVarResponse = GetQualityPublishedformsWithHttpInfo(pageSize, pageNumber, name, onlyLatestPerContext);
+             ApiResponse<EvaluationFormResponseEntityListing> localVarResponse = GetQualityPublishedformsWithHttpInfo(pageSize, pageNumber, name, onlyLatestPerContext, evaluationFormType);
              return localVarResponse.Data;
         }
 
@@ -12467,9 +12500,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="pageNumber">Page number (optional, default to 1)</param>
         /// <param name="name">Name (optional)</param>
         /// <param name="onlyLatestPerContext">onlyLatestPerContext (optional, default to false)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <returns>ApiResponse of EvaluationFormResponseEntityListing</returns>
         [Obsolete]
-        public ApiResponse< EvaluationFormResponseEntityListing > GetQualityPublishedformsWithHttpInfo (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null)
+        public ApiResponse< EvaluationFormResponseEntityListing > GetQualityPublishedformsWithHttpInfo (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null, string evaluationFormType = null)
         { 
 
             var localVarPath = "/api/v2/quality/publishedforms";
@@ -12509,6 +12543,7 @@ namespace PureCloudPlatform.Client.V2.Api
             if (pageNumber != null) localVarQueryParams.Add(new Tuple<string, string>("pageNumber", this.Configuration.ApiClient.ParameterToString(pageNumber)));
             if (name != null) localVarQueryParams.Add(new Tuple<string, string>("name", this.Configuration.ApiClient.ParameterToString(name)));
             if (onlyLatestPerContext != null) localVarQueryParams.Add(new Tuple<string, string>("onlyLatestPerContext", this.Configuration.ApiClient.ParameterToString(onlyLatestPerContext)));
+            if (evaluationFormType != null) localVarQueryParams.Add(new Tuple<string, string>("evaluationFormType", this.Configuration.ApiClient.ParameterToString(evaluationFormType)));
 
             // Header params
 
@@ -12557,11 +12592,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="pageNumber">Page number (optional, default to 1)</param>
         /// <param name="name">Name (optional)</param>
         /// <param name="onlyLatestPerContext">onlyLatestPerContext (optional, default to false)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <returns>Task of EvaluationFormResponseEntityListing</returns>
         [Obsolete]
-        public async System.Threading.Tasks.Task<EvaluationFormResponseEntityListing> GetQualityPublishedformsAsync (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null)
+        public async System.Threading.Tasks.Task<EvaluationFormResponseEntityListing> GetQualityPublishedformsAsync (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null, string evaluationFormType = null)
         {
-             ApiResponse<EvaluationFormResponseEntityListing> localVarResponse = await GetQualityPublishedformsAsyncWithHttpInfo(pageSize, pageNumber, name, onlyLatestPerContext);
+             ApiResponse<EvaluationFormResponseEntityListing> localVarResponse = await GetQualityPublishedformsAsyncWithHttpInfo(pageSize, pageNumber, name, onlyLatestPerContext, evaluationFormType);
              return localVarResponse.Data;
 
         }
@@ -12575,9 +12611,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="pageNumber">Page number (optional, default to 1)</param>
         /// <param name="name">Name (optional)</param>
         /// <param name="onlyLatestPerContext">onlyLatestPerContext (optional, default to false)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <returns>Task of ApiResponse (EvaluationFormResponseEntityListing)</returns>
         [Obsolete]
-        public async System.Threading.Tasks.Task<ApiResponse<EvaluationFormResponseEntityListing>> GetQualityPublishedformsAsyncWithHttpInfo (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null)
+        public async System.Threading.Tasks.Task<ApiResponse<EvaluationFormResponseEntityListing>> GetQualityPublishedformsAsyncWithHttpInfo (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null, string evaluationFormType = null)
         { 
 
             var localVarPath = "/api/v2/quality/publishedforms";
@@ -12617,6 +12654,7 @@ namespace PureCloudPlatform.Client.V2.Api
             if (pageNumber != null) localVarQueryParams.Add(new Tuple<string, string>("pageNumber", this.Configuration.ApiClient.ParameterToString(pageNumber)));
             if (name != null) localVarQueryParams.Add(new Tuple<string, string>("name", this.Configuration.ApiClient.ParameterToString(name)));
             if (onlyLatestPerContext != null) localVarQueryParams.Add(new Tuple<string, string>("onlyLatestPerContext", this.Configuration.ApiClient.ParameterToString(onlyLatestPerContext)));
+            if (evaluationFormType != null) localVarQueryParams.Add(new Tuple<string, string>("evaluationFormType", this.Configuration.ApiClient.ParameterToString(evaluationFormType)));
 
             // Header params
 
@@ -12871,11 +12909,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="pageNumber">Page number (optional, default to 1)</param>
         /// <param name="name">Name (optional)</param>
         /// <param name="onlyLatestPerContext">onlyLatestPerContext (optional, default to false)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <returns>EvaluationFormResponseEntityListing</returns>
         
-        public EvaluationFormResponseEntityListing GetQualityPublishedformsEvaluations (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null)
+        public EvaluationFormResponseEntityListing GetQualityPublishedformsEvaluations (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null, string evaluationFormType = null)
         {
-             ApiResponse<EvaluationFormResponseEntityListing> localVarResponse = GetQualityPublishedformsEvaluationsWithHttpInfo(pageSize, pageNumber, name, onlyLatestPerContext);
+             ApiResponse<EvaluationFormResponseEntityListing> localVarResponse = GetQualityPublishedformsEvaluationsWithHttpInfo(pageSize, pageNumber, name, onlyLatestPerContext, evaluationFormType);
              return localVarResponse.Data;
         }
 
@@ -12888,9 +12927,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="pageNumber">Page number (optional, default to 1)</param>
         /// <param name="name">Name (optional)</param>
         /// <param name="onlyLatestPerContext">onlyLatestPerContext (optional, default to false)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <returns>ApiResponse of EvaluationFormResponseEntityListing</returns>
         
-        public ApiResponse< EvaluationFormResponseEntityListing > GetQualityPublishedformsEvaluationsWithHttpInfo (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null)
+        public ApiResponse< EvaluationFormResponseEntityListing > GetQualityPublishedformsEvaluationsWithHttpInfo (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null, string evaluationFormType = null)
         { 
 
             var localVarPath = "/api/v2/quality/publishedforms/evaluations";
@@ -12930,6 +12970,7 @@ namespace PureCloudPlatform.Client.V2.Api
             if (pageNumber != null) localVarQueryParams.Add(new Tuple<string, string>("pageNumber", this.Configuration.ApiClient.ParameterToString(pageNumber)));
             if (name != null) localVarQueryParams.Add(new Tuple<string, string>("name", this.Configuration.ApiClient.ParameterToString(name)));
             if (onlyLatestPerContext != null) localVarQueryParams.Add(new Tuple<string, string>("onlyLatestPerContext", this.Configuration.ApiClient.ParameterToString(onlyLatestPerContext)));
+            if (evaluationFormType != null) localVarQueryParams.Add(new Tuple<string, string>("evaluationFormType", this.Configuration.ApiClient.ParameterToString(evaluationFormType)));
 
             // Header params
 
@@ -12978,11 +13019,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="pageNumber">Page number (optional, default to 1)</param>
         /// <param name="name">Name (optional)</param>
         /// <param name="onlyLatestPerContext">onlyLatestPerContext (optional, default to false)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <returns>Task of EvaluationFormResponseEntityListing</returns>
         
-        public async System.Threading.Tasks.Task<EvaluationFormResponseEntityListing> GetQualityPublishedformsEvaluationsAsync (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null)
+        public async System.Threading.Tasks.Task<EvaluationFormResponseEntityListing> GetQualityPublishedformsEvaluationsAsync (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null, string evaluationFormType = null)
         {
-             ApiResponse<EvaluationFormResponseEntityListing> localVarResponse = await GetQualityPublishedformsEvaluationsAsyncWithHttpInfo(pageSize, pageNumber, name, onlyLatestPerContext);
+             ApiResponse<EvaluationFormResponseEntityListing> localVarResponse = await GetQualityPublishedformsEvaluationsAsyncWithHttpInfo(pageSize, pageNumber, name, onlyLatestPerContext, evaluationFormType);
              return localVarResponse.Data;
 
         }
@@ -12996,9 +13038,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="pageNumber">Page number (optional, default to 1)</param>
         /// <param name="name">Name (optional)</param>
         /// <param name="onlyLatestPerContext">onlyLatestPerContext (optional, default to false)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <returns>Task of ApiResponse (EvaluationFormResponseEntityListing)</returns>
         
-        public async System.Threading.Tasks.Task<ApiResponse<EvaluationFormResponseEntityListing>> GetQualityPublishedformsEvaluationsAsyncWithHttpInfo (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null)
+        public async System.Threading.Tasks.Task<ApiResponse<EvaluationFormResponseEntityListing>> GetQualityPublishedformsEvaluationsAsyncWithHttpInfo (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null, string evaluationFormType = null)
         { 
 
             var localVarPath = "/api/v2/quality/publishedforms/evaluations";
@@ -13038,6 +13081,7 @@ namespace PureCloudPlatform.Client.V2.Api
             if (pageNumber != null) localVarQueryParams.Add(new Tuple<string, string>("pageNumber", this.Configuration.ApiClient.ParameterToString(pageNumber)));
             if (name != null) localVarQueryParams.Add(new Tuple<string, string>("name", this.Configuration.ApiClient.ParameterToString(name)));
             if (onlyLatestPerContext != null) localVarQueryParams.Add(new Tuple<string, string>("onlyLatestPerContext", this.Configuration.ApiClient.ParameterToString(onlyLatestPerContext)));
+            if (evaluationFormType != null) localVarQueryParams.Add(new Tuple<string, string>("evaluationFormType", this.Configuration.ApiClient.ParameterToString(evaluationFormType)));
 
             // Header params
 
@@ -13292,12 +13336,13 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="pageSize">Page size (optional, default to 25)</param>
         /// <param name="pageNumber">Page number (optional, default to 1)</param>
         /// <param name="name">Name (optional)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <param name="divisionId">divisionId (optional)</param>
         /// <returns>EvaluationFormDivisionViewListing</returns>
         
-        public EvaluationFormDivisionViewListing GetQualityPublishedformsEvaluationsDivisionviews (List<string> id, int? pageSize = null, int? pageNumber = null, string name = null, string divisionId = null)
+        public EvaluationFormDivisionViewListing GetQualityPublishedformsEvaluationsDivisionviews (List<string> id, int? pageSize = null, int? pageNumber = null, string name = null, string evaluationFormType = null, string divisionId = null)
         {
-             ApiResponse<EvaluationFormDivisionViewListing> localVarResponse = GetQualityPublishedformsEvaluationsDivisionviewsWithHttpInfo(id, pageSize, pageNumber, name, divisionId);
+             ApiResponse<EvaluationFormDivisionViewListing> localVarResponse = GetQualityPublishedformsEvaluationsDivisionviewsWithHttpInfo(id, pageSize, pageNumber, name, evaluationFormType, divisionId);
              return localVarResponse.Data;
         }
 
@@ -13310,10 +13355,11 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="pageSize">Page size (optional, default to 25)</param>
         /// <param name="pageNumber">Page number (optional, default to 1)</param>
         /// <param name="name">Name (optional)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <param name="divisionId">divisionId (optional)</param>
         /// <returns>ApiResponse of EvaluationFormDivisionViewListing</returns>
         
-        public ApiResponse< EvaluationFormDivisionViewListing > GetQualityPublishedformsEvaluationsDivisionviewsWithHttpInfo (List<string> id, int? pageSize = null, int? pageNumber = null, string name = null, string divisionId = null)
+        public ApiResponse< EvaluationFormDivisionViewListing > GetQualityPublishedformsEvaluationsDivisionviewsWithHttpInfo (List<string> id, int? pageSize = null, int? pageNumber = null, string name = null, string evaluationFormType = null, string divisionId = null)
         { 
             // verify the required parameter 'id' is set
             if (id == null)
@@ -13355,6 +13401,7 @@ namespace PureCloudPlatform.Client.V2.Api
             if (pageSize != null) localVarQueryParams.Add(new Tuple<string, string>("pageSize", this.Configuration.ApiClient.ParameterToString(pageSize)));
             if (pageNumber != null) localVarQueryParams.Add(new Tuple<string, string>("pageNumber", this.Configuration.ApiClient.ParameterToString(pageNumber)));
             if (name != null) localVarQueryParams.Add(new Tuple<string, string>("name", this.Configuration.ApiClient.ParameterToString(name)));
+            if (evaluationFormType != null) localVarQueryParams.Add(new Tuple<string, string>("evaluationFormType", this.Configuration.ApiClient.ParameterToString(evaluationFormType)));
             if (divisionId != null) localVarQueryParams.Add(new Tuple<string, string>("divisionId", this.Configuration.ApiClient.ParameterToString(divisionId)));
             if (id != null) id.ForEach(obj => { localVarQueryParams.Add(new Tuple<string, string>("id", this.Configuration.ApiClient.ParameterToString(obj))); });
 
@@ -13405,12 +13452,13 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="pageSize">Page size (optional, default to 25)</param>
         /// <param name="pageNumber">Page number (optional, default to 1)</param>
         /// <param name="name">Name (optional)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <param name="divisionId">divisionId (optional)</param>
         /// <returns>Task of EvaluationFormDivisionViewListing</returns>
         
-        public async System.Threading.Tasks.Task<EvaluationFormDivisionViewListing> GetQualityPublishedformsEvaluationsDivisionviewsAsync (List<string> id, int? pageSize = null, int? pageNumber = null, string name = null, string divisionId = null)
+        public async System.Threading.Tasks.Task<EvaluationFormDivisionViewListing> GetQualityPublishedformsEvaluationsDivisionviewsAsync (List<string> id, int? pageSize = null, int? pageNumber = null, string name = null, string evaluationFormType = null, string divisionId = null)
         {
-             ApiResponse<EvaluationFormDivisionViewListing> localVarResponse = await GetQualityPublishedformsEvaluationsDivisionviewsAsyncWithHttpInfo(id, pageSize, pageNumber, name, divisionId);
+             ApiResponse<EvaluationFormDivisionViewListing> localVarResponse = await GetQualityPublishedformsEvaluationsDivisionviewsAsyncWithHttpInfo(id, pageSize, pageNumber, name, evaluationFormType, divisionId);
              return localVarResponse.Data;
 
         }
@@ -13424,10 +13472,11 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="pageSize">Page size (optional, default to 25)</param>
         /// <param name="pageNumber">Page number (optional, default to 1)</param>
         /// <param name="name">Name (optional)</param>
+        /// <param name="evaluationFormType">Return only forms of this type. (optional)</param>
         /// <param name="divisionId">divisionId (optional)</param>
         /// <returns>Task of ApiResponse (EvaluationFormDivisionViewListing)</returns>
         
-        public async System.Threading.Tasks.Task<ApiResponse<EvaluationFormDivisionViewListing>> GetQualityPublishedformsEvaluationsDivisionviewsAsyncWithHttpInfo (List<string> id, int? pageSize = null, int? pageNumber = null, string name = null, string divisionId = null)
+        public async System.Threading.Tasks.Task<ApiResponse<EvaluationFormDivisionViewListing>> GetQualityPublishedformsEvaluationsDivisionviewsAsyncWithHttpInfo (List<string> id, int? pageSize = null, int? pageNumber = null, string name = null, string evaluationFormType = null, string divisionId = null)
         { 
             // verify the required parameter 'id' is set
             if (id == null)
@@ -13470,6 +13519,7 @@ namespace PureCloudPlatform.Client.V2.Api
             if (pageSize != null) localVarQueryParams.Add(new Tuple<string, string>("pageSize", this.Configuration.ApiClient.ParameterToString(pageSize)));
             if (pageNumber != null) localVarQueryParams.Add(new Tuple<string, string>("pageNumber", this.Configuration.ApiClient.ParameterToString(pageNumber)));
             if (name != null) localVarQueryParams.Add(new Tuple<string, string>("name", this.Configuration.ApiClient.ParameterToString(name)));
+            if (evaluationFormType != null) localVarQueryParams.Add(new Tuple<string, string>("evaluationFormType", this.Configuration.ApiClient.ParameterToString(evaluationFormType)));
             if (divisionId != null) localVarQueryParams.Add(new Tuple<string, string>("divisionId", this.Configuration.ApiClient.ParameterToString(divisionId)));
             if (id != null) id.ForEach(obj => { localVarQueryParams.Add(new Tuple<string, string>("id", this.Configuration.ApiClient.ParameterToString(obj))); });
 

@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -199,6 +200,84 @@ namespace PureCloudPlatform.Client.V2.Model
             Desc
         }
         /// <summary>
+        /// Search workitem order dimension names; default to dateCreated
+        /// </summary>
+        /// <value>Search workitem order dimension names; default to dateCreated</value>
+        [JsonConverter(typeof(UpgradeSdkEnumConverter))]
+        public enum WorkitemOrderByEnum
+        {
+            /// <summary>
+            /// Your SDK version is out of date and an unknown enum value was encountered. 
+            /// Please upgrade the SDK using the command "Upgrade-Package PureCloudApiSdk" 
+            /// in the Package Manager Console
+            /// </summary>
+            [EnumMember(Value = "OUTDATED_SDK_VERSION")]
+            OutdatedSdkVersion,
+            
+            /// <summary>
+            /// Enum Datedue for "dateDue"
+            /// </summary>
+            [EnumMember(Value = "dateDue")]
+            Datedue,
+            
+            /// <summary>
+            /// Enum Dateexpires for "dateExpires"
+            /// </summary>
+            [EnumMember(Value = "dateExpires")]
+            Dateexpires,
+            
+            /// <summary>
+            /// Enum Datestatuschanged for "dateStatusChanged"
+            /// </summary>
+            [EnumMember(Value = "dateStatusChanged")]
+            Datestatuschanged,
+            
+            /// <summary>
+            /// Enum Priority for "priority"
+            /// </summary>
+            [EnumMember(Value = "priority")]
+            Priority,
+            
+            /// <summary>
+            /// Enum Dateassignmentstatechanged for "dateAssignmentStateChanged"
+            /// </summary>
+            [EnumMember(Value = "dateAssignmentStateChanged")]
+            Dateassignmentstatechanged,
+            
+            /// <summary>
+            /// Enum Datecreated for "dateCreated"
+            /// </summary>
+            [EnumMember(Value = "dateCreated")]
+            Datecreated
+        }
+        /// <summary>
+        /// Search workitem order direction; default to asc
+        /// </summary>
+        /// <value>Search workitem order direction; default to asc</value>
+        [JsonConverter(typeof(UpgradeSdkEnumConverter))]
+        public enum WorkitemOrderEnum
+        {
+            /// <summary>
+            /// Your SDK version is out of date and an unknown enum value was encountered. 
+            /// Please upgrade the SDK using the command "Upgrade-Package PureCloudApiSdk" 
+            /// in the Package Manager Console
+            /// </summary>
+            [EnumMember(Value = "OUTDATED_SDK_VERSION")]
+            OutdatedSdkVersion,
+            
+            /// <summary>
+            /// Enum Asc for "asc"
+            /// </summary>
+            [EnumMember(Value = "asc")]
+            Asc,
+            
+            /// <summary>
+            /// Enum Desc for "desc"
+            /// </summary>
+            [EnumMember(Value = "desc")]
+            Desc
+        }
+        /// <summary>
         /// Search user order dimension names; default to userName
         /// </summary>
         /// <value>Search user order dimension names; default to userName</value>
@@ -223,6 +302,18 @@ namespace PureCloudPlatform.Client.V2.Model
         [DataMember(Name="sessionOrder", EmitDefaultValue=false)]
         public SessionOrderEnum? SessionOrder { get; set; }
         /// <summary>
+        /// Search workitem order dimension names; default to dateCreated
+        /// </summary>
+        /// <value>Search workitem order dimension names; default to dateCreated</value>
+        [DataMember(Name="workitemOrderBy", EmitDefaultValue=false)]
+        public WorkitemOrderByEnum? WorkitemOrderBy { get; set; }
+        /// <summary>
+        /// Search workitem order direction; default to asc
+        /// </summary>
+        /// <value>Search workitem order direction; default to asc</value>
+        [DataMember(Name="workitemOrder", EmitDefaultValue=false)]
+        public WorkitemOrderEnum? WorkitemOrder { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="AgentStateQueryRequest" /> class.
         /// </summary>
         /// <param name="UserFilter">Filters that target user-level data.</param>
@@ -231,7 +322,10 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="UserOrder">Search user order direction; default to asc.</param>
         /// <param name="SessionOrderBy">Search session order dimension names; default to segmentStart.</param>
         /// <param name="SessionOrder">Search session order direction; default to asc.</param>
-        public AgentStateQueryRequest(AgentStateUserFilter UserFilter = null, AgentStateSessionFilter SessionFilter = null, UserOrderByEnum? UserOrderBy = null, UserOrderEnum? UserOrder = null, SessionOrderByEnum? SessionOrderBy = null, SessionOrderEnum? SessionOrder = null)
+        /// <param name="WorkitemFilter">Filters that target workitem-level data.</param>
+        /// <param name="WorkitemOrderBy">Search workitem order dimension names; default to dateCreated.</param>
+        /// <param name="WorkitemOrder">Search workitem order direction; default to asc.</param>
+        public AgentStateQueryRequest(AgentStateUserFilter UserFilter = null, AgentStateSessionFilter SessionFilter = null, UserOrderByEnum? UserOrderBy = null, UserOrderEnum? UserOrder = null, SessionOrderByEnum? SessionOrderBy = null, SessionOrderEnum? SessionOrder = null, AgentStateWorkitemFilter WorkitemFilter = null, WorkitemOrderByEnum? WorkitemOrderBy = null, WorkitemOrderEnum? WorkitemOrder = null)
         {
             this.UserFilter = UserFilter;
             this.SessionFilter = SessionFilter;
@@ -239,6 +333,9 @@ namespace PureCloudPlatform.Client.V2.Model
             this.UserOrder = UserOrder;
             this.SessionOrderBy = SessionOrderBy;
             this.SessionOrder = SessionOrder;
+            this.WorkitemFilter = WorkitemFilter;
+            this.WorkitemOrderBy = WorkitemOrderBy;
+            this.WorkitemOrder = WorkitemOrder;
             
         }
         
@@ -269,6 +366,19 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
 
+
+        /// <summary>
+        /// Filters that target workitem-level data
+        /// </summary>
+        /// <value>Filters that target workitem-level data</value>
+        [DataMember(Name="workitemFilter", EmitDefaultValue=false)]
+        public AgentStateWorkitemFilter WorkitemFilter { get; set; }
+
+
+
+
+
+
         /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
@@ -284,6 +394,9 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  UserOrder: ").Append(UserOrder).Append("\n");
             sb.Append("  SessionOrderBy: ").Append(SessionOrderBy).Append("\n");
             sb.Append("  SessionOrder: ").Append(SessionOrder).Append("\n");
+            sb.Append("  WorkitemFilter: ").Append(WorkitemFilter).Append("\n");
+            sb.Append("  WorkitemOrderBy: ").Append(WorkitemOrderBy).Append("\n");
+            sb.Append("  WorkitemOrder: ").Append(WorkitemOrder).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -353,6 +466,21 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.SessionOrder == other.SessionOrder ||
                     this.SessionOrder != null &&
                     this.SessionOrder.Equals(other.SessionOrder)
+                ) &&
+                (
+                    this.WorkitemFilter == other.WorkitemFilter ||
+                    this.WorkitemFilter != null &&
+                    this.WorkitemFilter.Equals(other.WorkitemFilter)
+                ) &&
+                (
+                    this.WorkitemOrderBy == other.WorkitemOrderBy ||
+                    this.WorkitemOrderBy != null &&
+                    this.WorkitemOrderBy.Equals(other.WorkitemOrderBy)
+                ) &&
+                (
+                    this.WorkitemOrder == other.WorkitemOrder ||
+                    this.WorkitemOrder != null &&
+                    this.WorkitemOrder.Equals(other.WorkitemOrder)
                 );
         }
 
@@ -384,6 +512,15 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.SessionOrder != null)
                     hash = hash * 59 + this.SessionOrder.GetHashCode();
+
+                if (this.WorkitemFilter != null)
+                    hash = hash * 59 + this.WorkitemFilter.GetHashCode();
+
+                if (this.WorkitemOrderBy != null)
+                    hash = hash * 59 + this.WorkitemOrderBy.GetHashCode();
+
+                if (this.WorkitemOrder != null)
+                    hash = hash * 59 + this.WorkitemOrder.GetHashCode();
 
                 return hash;
             }

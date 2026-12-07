@@ -8,24 +8,37 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
 {
     /// <summary>
     /// ListValues
+    /// ListValues is the parent class of DynamicListValues, StaticListValues, and ListValuesOutdatedSdkVersion.
+    /// ListValuesOutdatedSdkVersion is used to prevent deserialization errors - e.g. outdated SDK version: a new child class variant has been added to the ListValues class, in the Platform API (compared to the version of the Platform API used to build this version of the SDK).
     /// </summary>
     [DataContract]
-    public partial class ListValues :  IEquatable<ListValues>
+    [JsonConverter(typeof(ListValuesConverter))]
+    public abstract partial class ListValues :  IEquatable<ListValues>
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="ListValues" /> class.
         /// </summary>
-        public ListValues()
+        /// <param name="Type">Validation type discriminator..</param>
+        public ListValues(string Type = null)
         {
+            this.Type = Type;
             
         }
         
+        /// <summary>
+        /// Validation type discriminator.
+        /// </summary>
+        /// <value>Validation type discriminator.</value>
+        [DataMember(Name="type", EmitDefaultValue=false)]
+        [JsonProperty("type", Required = Required.Always)]
+        public abstract string Type { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -36,6 +49,7 @@ namespace PureCloudPlatform.Client.V2.Model
             var sb = new StringBuilder();
             sb.Append("class ListValues {\n");
 
+            sb.Append("  Type: ").Append(Type).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -75,7 +89,12 @@ namespace PureCloudPlatform.Client.V2.Model
             if (other == null)
                 return false;
 
-            return true && false;
+            return true &&
+                (
+                    this.Type == other.Type ||
+                    this.Type != null &&
+                    this.Type.Equals(other.Type)
+                );
         }
 
         /// <summary>
@@ -89,9 +108,61 @@ namespace PureCloudPlatform.Client.V2.Model
             {
                 int hash = 41;
                 // Suitable nullity checks etc, of course :)
+                if (this.Type != null)
+                    hash = hash * 59 + this.Type.GetHashCode();
+
                 return hash;
             }
         }
+    }
+
+    public class ListValuesConverter : JsonConverter
+    {
+        public override bool CanConvert(Type objectType)
+        {
+            return objectType == typeof(ListValues);
+        }
+
+        public override object ReadJson(
+            JsonReader reader,
+            Type objectType,
+            object existingValue,
+            JsonSerializer serializer)
+        {
+            var jsonObject = JObject.Load(reader);
+
+            var discriminator = jsonObject["type"]?.Value<string>();
+
+            ListValues target;
+
+            switch (discriminator)
+            {
+                case "Dynamic":
+                    target = new DynamicListValues();
+                    break;
+                case "Static":
+                    target = new StaticListValues();
+                    break;
+                default:
+                    target = new ListValuesOutdatedSdkVersion();
+                    break;
+            }
+
+            serializer.Populate(jsonObject.CreateReader(), target);
+
+            return target;
+        }
+
+        public override void WriteJson(
+            JsonWriter writer,
+            object value,
+            JsonSerializer serializer)
+        {
+            // We only need this converter for deserialization.
+            throw new NotSupportedException();
+        }
+
+        public override bool CanWrite => false;
     }
 
 }

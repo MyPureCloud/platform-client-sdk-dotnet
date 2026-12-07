@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -19,9 +20,9 @@ namespace PureCloudPlatform.Client.V2.Model
     public partial class BillingContractPeriod :  IEquatable<BillingContractPeriod>
     {
         /// <summary>
-        /// The type of address.
+        /// The status of the billing period. Valid values: Open, Closed.
         /// </summary>
-        /// <value>The type of address.</value>
+        /// <value>The status of the billing period. Valid values: Open, Closed.</value>
         [JsonConverter(typeof(UpgradeSdkEnumConverter))]
         public enum StatusEnum
         {
@@ -46,17 +47,17 @@ namespace PureCloudPlatform.Client.V2.Model
             Closed
         }
         /// <summary>
-        /// The type of address.
+        /// The status of the billing period. Valid values: Open, Closed.
         /// </summary>
-        /// <value>The type of address.</value>
+        /// <value>The status of the billing period. Valid values: Open, Closed.</value>
         [DataMember(Name="status", EmitDefaultValue=false)]
         public StatusEnum? Status { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="BillingContractPeriod" /> class.
         /// </summary>
         /// <param name="DateStart">The date when the Billing Period starts. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd.</param>
-        /// <param name="DateEnd">The date when the Billing Period starts. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd.</param>
-        /// <param name="Status">The type of address..</param>
+        /// <param name="DateEnd">The date when the billing period ends. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd..</param>
+        /// <param name="Status">The status of the billing period. Valid values: Open, Closed..</param>
         public BillingContractPeriod(String DateStart = null, String DateEnd = null, StatusEnum? Status = null)
         {
             this.DateStart = DateStart;
@@ -86,9 +87,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
         /// <summary>
-        /// The date when the Billing Period starts. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd
+        /// The date when the billing period ends. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd.
         /// </summary>
-        /// <value>The date when the Billing Period starts. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd</value>
+        /// <value>The date when the billing period ends. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd.</value>
         [DataMember(Name="dateEnd", EmitDefaultValue=false)]
         public String DateEnd { get; set; }
 

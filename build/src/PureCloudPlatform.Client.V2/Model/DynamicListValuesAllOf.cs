@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -62,7 +63,7 @@ namespace PureCloudPlatform.Client.V2.Model
         /// </summary>
         /// <param name="DataActionId">The ID of the data action to invoke at runtime to retrieve list values and synonyms. (required).</param>
         /// <param name="Inputs">Array of input mappings for the data action. Maps guide variables to data action input parameters..</param>
-        /// <param name="FieldMapping">FieldMapping (required).</param>
+        /// <param name="FieldMapping">Maps data action output fields to list values/synonyms. (required).</param>
         /// <param name="MatchType">Defines how matching should work at runtime. Only &#39;Exact&#39; matching is supported for dynamic lists. (required).</param>
         public DynamicListValuesAllOf(string DataActionId = null, List<DataActionInput> Inputs = null, FieldMapping FieldMapping = null, MatchTypeEnum? MatchType = null)
         {
@@ -94,8 +95,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
         /// <summary>
-        /// Gets or Sets FieldMapping
+        /// Maps data action output fields to list values/synonyms.
         /// </summary>
+        /// <value>Maps data action output fields to list values/synonyms.</value>
         [DataMember(Name="fieldMapping", EmitDefaultValue=false)]
         public FieldMapping FieldMapping { get; set; }
 

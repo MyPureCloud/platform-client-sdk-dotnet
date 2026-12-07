@@ -1,807 +1,1382 @@
-Platform API version: 10972
+Platform API version: 11073
 
 
 
 
-# Major Changes (98 changes)
+# Major Changes (40 changes)
 
-**DELETE /api/v2/users/me/verifiers/{verifierId}** (3 changes)
+**/api/v2/journey/outcomes/{outcomeId}** (1 change)
 
-* Parameter replacementDefaultVerifierId was added
-* Response 204 was removed
-* Response 409 type was changed from ErrorBody to _undefined_
+* Path /api/v2/journey/outcomes/{outcomeId} was removed
 
-**GET /api/v2/casemanagement/cases/{caseId}/associations** (2 changes)
+**/api/v2/journey/outcomes** (1 change)
 
-* Parameter before was removed
-* Parameter pageSize was changed from string to integer
+* Path /api/v2/journey/outcomes was removed
 
-**GET /api/v2/casemanagement/caseplans/{caseplanId}/versions/{versionId}/stageplans** (2 changes)
+**GET /api/v2/quality/forms/evaluations** (1 change)
 
-* Parameter before was removed
-* Parameter pageSize was changed from string to integer
+* Parameter evaluationFormType was added
 
-**GET /api/v2/casemanagement/cases/{caseId}/stages** (2 changes)
+**GET /api/v2/quality/publishedforms/evaluations/divisionviews** (1 change)
 
-* Parameter before was removed
-* Parameter pageSize was changed from string to integer
+* Parameter evaluationFormType was added
 
-**GET /api/v2/casemanagement/caseplans/{caseplanId}/versions/{versionId}/stageplans/{stageplanId}/stepplans** (2 changes)
+**GET /api/v2/quality/publishedforms/evaluations** (1 change)
 
-* Parameter before was removed
-* Parameter pageSize was changed from string to integer
+* Parameter evaluationFormType was added
 
-**GET /api/v2/casemanagement/cases/{caseId}/stages/{stageId}/steps** (2 changes)
+**GET /api/v2/quality/forms** (1 change)
 
-* Parameter before was removed
-* Parameter pageSize was changed from string to integer
+* Parameter evaluationFormType was added
 
-**GET /api/v2/externalcontacts/contacts/{contactId}/journey/segments** (2 changes)
+**GET /api/v2/quality/publishedforms** (1 change)
 
-* Parameter expand was added
-* Parameter segmentIds was added
+* Parameter evaluationFormType was added
 
-**/api/v2/conversations/messages/{conversationId}/communications/{communicationId}/messages/media** (1 change)
+**GET /api/v2/billing/contracts/{contractId}** (1 change)
 
-* Operation POST was removed
+* Parameter includeAiSubItemCharges was added
 
-**GET /api/v2/intents/categories/{categoryId}** (1 change)
+**CopilotSentimentSettings** (1 change)
 
-* Parameter includeUsage was added
+* Model CopilotSentimentSettings was removed
 
-**GET /api/v2/intents/customerintents/{customerIntentId}** (1 change)
+**OutcomePercentileCondition** (1 change)
 
-* Parameter includeUsage was added
+* Model OutcomePercentileCondition was removed
 
-**GET /api/v2/journey/segments** (1 change)
+**OutcomeProbabilityCondition** (1 change)
 
-* Parameter displayNames was added
+* Model OutcomeProbabilityCondition was removed
 
-**PATCH /api/v2/scim/groups/{groupId}** (2 changes)
+**OutcomeQuantileCondition** (1 change)
 
-* Parameter attributes was added
-* Parameter excludedAttributes was added
+* Model OutcomeQuantileCondition was removed
 
-**PATCH /api/v2/scim/v2/groups/{groupId}** (2 changes)
+**AssociatedValueField** (1 change)
 
-* Parameter attributes was added
-* Parameter excludedAttributes was added
+* Model AssociatedValueField was removed
 
-**POST /api/v2/workforcemanagement/agentschedules/mine** (1 change)
+**Outcome** (1 change)
 
-* Parameter expand was added
+* Model Outcome was removed
 
-**GET /api/v2/billing/contracts/invoices** (1 change)
+**PatchAssociatedValueField** (1 change)
 
-* Parameter agreementId was added
+* Model PatchAssociatedValueField was removed
 
-**BuAgentSchedulesSearchResponse** (1 change)
+**PatchOutcome** (1 change)
 
-* Model BuAgentSchedulesSearchResponse was removed
+* Model PatchOutcome was removed
 
-**PublicKeyCredentialCreationResponse** (1 change)
+**OutcomeRequest** (1 change)
 
-* Property clientExtensionResults was changed from Map<object, object> to ClientExtensionResults
+* Model OutcomeRequest was removed
 
-**CaseAssociationQueryEntityListing** (3 changes)
+**OutcomeListing** (1 change)
 
-* Property nextUri was removed
-* Property selfUri was removed
-* Property previousUri was removed
+* Model OutcomeListing was removed
 
-**CaseAssociationListing** (2 changes)
+**JourneyAggregationQuery** (1 change)
 
-* Property selfUri was removed
-* Property previousUri was removed
+* Enum value nJourneyOutcomesAchieved was removed from property metrics
 
-**CaseplanQueryEntityListing** (3 changes)
+**JourneyAggregationSort** (1 change)
 
-* Property nextUri was removed
-* Property selfUri was removed
-* Property previousUri was removed
+* Enum value nJourneyOutcomesAchieved was removed from property name
 
-**CaseplanListing** (2 changes)
+**JourneyAggregationView** (1 change)
 
-* Property selfUri was removed
-* Property previousUri was removed
+* Enum value nJourneyOutcomesAchieved was removed from property target
 
-**CaseListing** (2 changes)
+**JourneyAsyncAggregationQuery** (1 change)
 
-* Property selfUri was removed
-* Property previousUri was removed
+* Enum value nJourneyOutcomesAchieved was removed from property metrics
 
-**CommentListing** (2 changes)
+**ActionMap** (3 changes)
 
-* Property selfUri was removed
-* Property previousUri was removed
+* Property triggerWithOutcomeProbabilityConditions was removed
+* Property triggerWithOutcomePercentileConditions was removed
+* Property triggerWithOutcomeQuantileConditions was removed
 
-**StageplanListing** (2 changes)
+**PatchActionMap** (3 changes)
 
-* Property selfUri was removed
-* Property previousUri was removed
+* Property triggerWithOutcomeProbabilityConditions was removed
+* Property triggerWithOutcomePercentileConditions was removed
+* Property triggerWithOutcomeQuantileConditions was removed
 
-**StageListing** (2 changes)
+**WorkitemOnAttributeChangeCondition** (4 changes)
 
-* Property selfUri was removed
-* Property previousUri was removed
+* Enum value queueId was removed from property attribute
+* Enum value assigneeId was removed from property attribute
+* Enum value languageId was removed from property attribute
+* Enum value externalTag was removed from property attribute
 
-**StepplanListing** (2 changes)
+**WorkitemOnAttributeChangeConditionUpdate** (4 changes)
 
-* Property selfUri was removed
-* Property previousUri was removed
+* Enum value queueId was removed from property attribute
+* Enum value assigneeId was removed from property attribute
+* Enum value languageId was removed from property attribute
+* Enum value externalTag was removed from property attribute
 
-**StepListing** (2 changes)
+**BillingCharge** (4 changes)
 
-* Property selfUri was removed
-* Property previousUri was removed
+* Property fairuseAllocation was removed
+* Property fairuseAmount was removed
+* Property convertedTokenCount was removed
+* Property tokenConversionRate was removed
 
-**WhatsAppBusinessScopedId** (1 change)
 
-* Required property bsuid was added
+# Minor Changes (380 changes)
 
-**TestTopicPhrasePhrase** (7 changes)
-
-* Property strictness was changed from string to integer
-* Enum value 1 was removed from property strictness
-* Enum value 55 was removed from property strictness
-* Enum value 65 was removed from property strictness
-* Enum value 72 was removed from property strictness
-* Enum value 85 was removed from property strictness
-* Enum value 90 was removed from property strictness
-
-**TestTopicPhraseTopic** (7 changes)
-
-* Property strictness was changed from string to integer
-* Enum value 1 was removed from property strictness
-* Enum value 55 was removed from property strictness
-* Enum value 65 was removed from property strictness
-* Enum value 72 was removed from property strictness
-* Enum value 85 was removed from property strictness
-* Enum value 90 was removed from property strictness
-
-**Phrase** (7 changes)
-
-* Property strictness was changed from string to integer
-* Enum value 1 was removed from property strictness
-* Enum value 55 was removed from property strictness
-* Enum value 65 was removed from property strictness
-* Enum value 72 was removed from property strictness
-* Enum value 85 was removed from property strictness
-* Enum value 90 was removed from property strictness
-
-**Topic** (7 changes)
-
-* Property strictness was changed from string to integer
-* Enum value 1 was removed from property strictness
-* Enum value 55 was removed from property strictness
-* Enum value 65 was removed from property strictness
-* Enum value 72 was removed from property strictness
-* Enum value 85 was removed from property strictness
-* Enum value 90 was removed from property strictness
-
-**TopicRequest** (7 changes)
-
-* Property strictness was changed from string to integer
-* Enum value 1 was removed from property strictness
-* Enum value 55 was removed from property strictness
-* Enum value 65 was removed from property strictness
-* Enum value 72 was removed from property strictness
-* Enum value 85 was removed from property strictness
-* Enum value 90 was removed from property strictness
-
-**ListedTopic** (7 changes)
-
-* Property strictness was changed from string to integer
-* Enum value 1 was removed from property strictness
-* Enum value 55 was removed from property strictness
-* Enum value 65 was removed from property strictness
-* Enum value 72 was removed from property strictness
-* Enum value 85 was removed from property strictness
-* Enum value 90 was removed from property strictness
-
-**BuCurrentAgentScheduleSearchResponse** (1 change)
-
-* Property agentSchedules was changed from BuAgentScheduleSearchResponse[] to BuScheduleSearchAgentScheduleResponse[]
-
-**BuAsyncAgentSchedulesSearchResponse** (1 change)
-
-* Property result was changed from BuAgentSchedulesSearchResponse to BuAgentSchedulesSearchResponseBuAgentScheduleSearchResponse
-
-**BillingCharge** (1 change)
-
-* Property fairuseQuantity was removed
-
-**BillingContractPeriodDetail** (1 change)
-
-* Property wallets was removed
-
-**BillingContractListing** (1 change)
-
-* Property entities was changed from BillingContract[] to BillingContractSummary[]
-
-**BillingInvoiceItem** (1 change)
-
-* Property quantity was changed from integer to number
-
-
-# Minor Changes (206 changes)
-
-**DELETE /api/v2/users/me/verifiers/{verifierId}** (1 change)
-
-* Response 200 was added
-
-**/api/v2/users/{userId}/verifiers/{verifierId}** (1 change)
-
-* Operation get was added. Summary: Get a verifier
-
-**PATCH /api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId}** (1 change)
-
-* Response 501 was added
-
-**POST /api/v2/agentic/virtualagents/{virtualAgentId}/versions** (1 change)
-
-* Response 501 was added
-
-**/api/v2/conversations/screenmonitors** (2 changes)
+**/api/v2/authorization/customattributes/itemtypes/{itemType}** (4 changes)
 
 * Path was added
 * Operation GET was added
+* Operation POST was added
+* Operation DELETE was added
 
-**/api/v2/conversations/screenmonitors/{conversationId}** (2 changes)
-
-* Path was added
-* Operation GET was added
-
-**/api/v2/speechandtextanalytics/conversations/{conversationId}/communications/{communicationId}/transcriptoutline** (2 changes)
-
-* Path was added
-* Operation GET was added
-
-**/api/v2/telephony/trunkbasesettings/metrics** (2 changes)
-
-* Path was added
-* Operation GET was added
-
-**/api/v2/telephony/trunkbasesettings/{trunkBaseId}/metrics** (2 changes)
-
-* Path was added
-* Operation GET was added
-
-**/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences** (2 changes)
-
-* Path was added
-* Operation GET was added
-
-**/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId}** (2 changes)
-
-* Path was added
-* Operation GET was added
-
-**/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId}/deletions/jobs** (2 changes)
+**/api/v2/analytics/agenticvirtualagents/aggregates/jobs** (2 changes)
 
 * Path was added
 * Operation POST was added
 
-**/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId}/deletions/jobs/{jobId}** (2 changes)
+**/api/v2/analytics/agenticvirtualagents/aggregates/jobs/{jobId}** (3 changes)
+
+* Path was added
+* Operation GET was added
+* Operation DELETE was added
+
+**/api/v2/analytics/agenticvirtualagents/aggregates/jobs/{jobId}/results** (2 changes)
 
 * Path was added
 * Operation GET was added
 
-**/api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans/forecast/uploadurls** (2 changes)
+**/api/v2/analytics/agenticvirtualagents/aggregates/query** (2 changes)
 
 * Path was added
 * Operation POST was added
 
-**AuthenticationExtensionsLargeBlobOutputs** (1 change)
+**/api/v2/analytics/kpiattributions/aggregates/query** (2 changes)
+
+* Path was added
+* Operation POST was added
+
+**/api/v2/analytics/kpiattributions/aggregates/jobs/{jobId}/results** (2 changes)
+
+* Path was added
+* Operation GET was added
+
+**/api/v2/analytics/kpiattributions/aggregates/jobs** (2 changes)
+
+* Path was added
+* Operation POST was added
+
+**/api/v2/analytics/kpiattributions/aggregates/jobs/{jobId}** (3 changes)
+
+* Path was added
+* Operation GET was added
+* Operation DELETE was added
+
+**/api/v2/signals/anomalydetection/queues/{queueId}/analysis** (2 changes)
+
+* Path was added
+* Operation GET was added
+
+**/api/v2/signals/anomalydetection/queues/monitored** (3 changes)
+
+* Path was added
+* Operation GET was added
+* Operation PATCH was added
+
+**/api/v2/signals/anomalydetection/queues/available** (2 changes)
+
+* Path was added
+* Operation GET was added
+
+**/api/v2/signals/anomalydetection/settings** (3 changes)
+
+* Path was added
+* Operation GET was added
+* Operation PUT was added
+
+**/api/v2/signals/anomalydetection/queue/anomalies/{anomalyId}** (3 changes)
+
+* Path was added
+* Operation GET was added
+* Operation PATCH was added
+
+**/api/v2/signals/anomalydetection/queue/anomalies/query** (2 changes)
+
+* Path was added
+* Operation POST was added
+
+**/api/v2/signals/anomalydetection/queue/anomalies/summary** (2 changes)
+
+* Path was added
+* Operation POST was added
+
+**/api/v2/signals/anomalydetection/queue/anomalies/exports/jobs** (2 changes)
+
+* Path was added
+* Operation POST was added
+
+**/api/v2/signals/anomalydetection/queue/anomalies/exports/jobs/{jobId}** (2 changes)
+
+* Path was added
+* Operation GET was added
+
+**/api/v2/authorization/subjects/{subjectId}/divisions/query** (2 changes)
+
+* Path was added
+* Operation POST was added
+
+**/api/v2/billing/vendorusage/organizations/{organizationId}** (2 changes)
+
+* Path was added
+* Operation POST was added
+
+**/api/v2/casemanagement/cases/{caseId}/stages/{stageId}** (1 change)
+
+* Operation patch was added. Summary: Update the attributes of a Stage.
+
+**/api/v2/conversations/emails/{conversationId}/draft** (4 changes)
+
+* Path was added
+* Operation POST was added
+* Operation DELETE was added
+* Operation PATCH was added
+
+**/api/v2/conversations/emails/{conversationId}/summaries** (2 changes)
+
+* Path was added
+* Operation POST was added
+
+**/api/v2/conversations/{conversationId}/summaries/{summaryId}** (2 changes)
+
+* Path was added
+* Operation GET was added
+
+**/api/v2/conversations/emails/summaries/preview** (2 changes)
+
+* Path was added
+* Operation POST was added
+
+**/api/v2/conversations/all/summaries/settings** (2 changes)
+
+* Path was added
+* Operation GET was added
+
+**/api/v2/conversations/emails/summaries/settings** (3 changes)
+
+* Path was added
+* Operation GET was added
+* Operation POST was added
+
+**/api/v2/conversations/emails/summaries/settings/{summarySettingId}** (4 changes)
+
+* Path was added
+* Operation GET was added
+* Operation PUT was added
+* Operation DELETE was added
+
+**/api/v2/outbound/contactlists/{contactListId}/contacts/search/counts** (2 changes)
+
+* Path was added
+* Operation POST was added
+
+**/api/v2/outbound/diagnostics/campaigns/currentstate/bulk** (2 changes)
+
+* Path was added
+* Operation POST was added
+
+**/api/v2/outbound/diagnostics/campaigns/{campaignId}/currentstate** (2 changes)
+
+* Path was added
+* Operation GET was added
+
+**/api/v2/guides/transcripts/discovery** (2 changes)
+
+* Path was added
+* Operation POST was added
+
+**/api/v2/guides/transcripts/discovery/{snapshotId}** (2 changes)
+
+* Path was added
+* Operation GET was added
+
+**/api/v2/guides/transcripts/snapshots/{snapshotId}/generate** (3 changes)
+
+* Path was added
+* Operation GET was added
+* Operation POST was added
+
+**/api/v2/journey/views/effort/scores** (2 changes)
+
+* Path was added
+* Operation GET was added
+
+**/api/v2/recording/snippets/settings** (3 changes)
+
+* Path was added
+* Operation GET was added
+* Operation PUT was added
+
+**/api/v2/architect/capabilities** (2 changes)
+
+* Path was added
+* Operation GET was added
+
+**/api/v2/workforcemanagement/timeoffrequests/evaluate/jobs/{jobId}** (2 changes)
+
+* Path was added
+* Operation GET was added
+
+**/api/v2/workforcemanagement/timeoffrequests/evaluate/jobs/{jobId}/status** (2 changes)
+
+* Path was added
+* Operation PATCH was added
+
+**/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffrequests/evaluate/jobs** (2 changes)
+
+* Path was added
+* Operation POST was added
+
+**/api/v2/users/me/trustors** (2 changes)
+
+* Path was added
+* Operation GET was added
+
+**/api/v2/flows/businessprocess/executions/{flowExecutionId}** (2 changes)
+
+* Path was added
+* Operation GET was added
+
+**/api/v2/flows/businessprocess/executions** (2 changes)
+
+* Path was added
+* Operation POST was added
+
+**/api/v2/taskmanagement/workitems/{workitemId}/accessattributes** (2 changes)
+
+* Path was added
+* Operation PUT was added
+
+**AuthzDefaultSearchResponse** (1 change)
 
 * Model was added
 
-**AuthenticationExtensionsPRFOutputs** (1 change)
+**AuthzDefaultSearchRequest** (1 change)
 
 * Model was added
 
-**ClientExtensionResults** (1 change)
+**TokenInfo** (1 change)
+
+* Optional property amr was added
+
+**Limit** (2 changes)
+
+* Enum value ai.inference was added to property namespace
+* Enum value video was added to property namespace
+
+**AgenticVirtualAgentBuiltinInputInstruction** (1 change)
 
 * Model was added
 
-**CredentialPropertiesOutput** (1 change)
+**AgenticVirtualAgentTypeDefinition** (1 change)
+
+* Enum value McpError was added to property type
+
+**AnalyticsAgentStateAgentResponse** (2 changes)
+
+* Optional property workitemCount was added
+* Optional property workitems was added
+
+**AgentStateQueryRequest** (3 changes)
+
+* Optional property workitemFilter was added
+* Optional property workitemOrderBy was added
+* Optional property workitemOrder was added
+
+**AnalyticsAgentStateCountsResponse** (2 changes)
+
+* Optional property workitemStatusCategoryCounts was added
+* Optional property workitemAssignmentStateCounts was added
+
+**AgentStateCountsRequest** (1 change)
+
+* Optional property workitemFilter was added
+
+**AgenticVirtualAgentAggregateQueryClause** (1 change)
 
 * Model was added
 
-**DeleteVerifierResponse** (1 change)
+**AgenticVirtualAgentAggregateQueryFilter** (1 change)
 
 * Model was added
 
-**PureCloud** (2 changes)
-
-* Optional property nativeLoginExceptionsEnabled was added
-* Optional property nativeLoginExceptionGroupIds was added
-
-**OrgAuthSettings** (1 change)
-
-* Optional property ssoLoginFirst was added
-
-**AgenticVirtualAgentMcpSchemas** (1 change)
+**AgenticVirtualAgentAggregateQueryPredicate** (1 change)
 
 * Model was added
 
-**AgenticVirtualAgentRepetitionCheck** (1 change)
-
-* Enum value VeryLoose was added to property similarity
-
-**AgenticVirtualAgentTool** (1 change)
-
-* Enum value MCP was added to property type
-
-**AgenticVirtualAgentToolInput** (1 change)
-
-* Optional property dependencyOnly was added
-
-**AnalyticsAgentStateAgentWorkitemResult** (1 change)
+**AgenticVirtualAgentAggregationSort** (1 change)
 
 * Model was added
 
-**AgentStateQueryRequest** (5 changes)
-
-* Enum value workitemDateDue was added to property userOrderBy
-* Enum value workitemDateExpires was added to property userOrderBy
-* Enum value workitemDateStatusChanged was added to property userOrderBy
-* Enum value workitemDateAssignmentStateChanged was added to property userOrderBy
-* Enum value workitemDateCreated was added to property userOrderBy
-
-**AgentStateWorkitemFilter** (1 change)
+**AgenticVirtualAgentAggregationView** (1 change)
 
 * Model was added
 
-**AgentStateWorkitemQueryClause** (1 change)
+**AgenticVirtualAgentAsyncAggregationQuery** (1 change)
 
 * Model was added
 
-**AgentStateWorkitemQueryPredicate** (1 change)
+**AgenticVirtualAgentAggregateDataContainer** (1 change)
 
 * Model was added
 
-**AgentStateWorkitemAssignmentStateCount** (1 change)
+**AgenticVirtualAgentAsyncAggregateQueryResponse** (1 change)
 
 * Model was added
 
-**AgentStateWorkitemStatusCategoryCount** (1 change)
+**AgenticVirtualAgentAggregateQueryResponse** (1 change)
 
 * Model was added
 
-**ReportingTurn** (5 changes)
-
-* Optional property botFlowInvocationEvents was added
-* Optional property dateInputStarted was added
-* Optional property toolCalls was added
-* Optional property guardrailEvents was added
-* Optional property executionFrameId was added
-
-**ReportingTurnToolCall** (1 change)
-
-* Enum value MCP was added to property toolType
-
-**ViewFilter** (2 changes)
-
-* Enum value linkedin was added to property messageTypes
-* Enum value LinkedIn was added to property botMessageTypes
-
-**ReportingExportJobResponse** (4 changes)
-
-* Enum value CASE_PERFORMANCE_SUMMARY_VIEW was added to property viewType
-* Enum value CASE_PERFORMANCE_DETAIL_VIEW was added to property viewType
-* Enum value AGENT_CASE_PERFORMANCE_SUMMARY_VIEW was added to property viewType
-* Enum value AGENT_CASE_PERFORMANCE_DETAIL_VIEW was added to property viewType
-
-**ReportingExportMetadataJobResponse** (4 changes)
-
-* Enum value CASE_PERFORMANCE_SUMMARY_VIEW was added to property viewType
-* Enum value CASE_PERFORMANCE_DETAIL_VIEW was added to property viewType
-* Enum value AGENT_CASE_PERFORMANCE_SUMMARY_VIEW was added to property viewType
-* Enum value AGENT_CASE_PERFORMANCE_DETAIL_VIEW was added to property viewType
-
-**ReportingExportJobRequest** (4 changes)
-
-* Enum value CASE_PERFORMANCE_SUMMARY_VIEW was added to property viewType
-* Enum value CASE_PERFORMANCE_DETAIL_VIEW was added to property viewType
-* Enum value AGENT_CASE_PERFORMANCE_SUMMARY_VIEW was added to property viewType
-* Enum value AGENT_CASE_PERFORMANCE_DETAIL_VIEW was added to property viewType
-
-**Copilot** (1 change)
-
-* Optional property emailSummaryGenerationConfig was added
-
-**CopilotCondition** (1 change)
-
-* Enum value ConsultJoin was added to property conditionType
-
-**KnowledgeBaseWithDialectReference** (6 changes)
-
-* Enum value ca-ES was added to property languageCode
-* Enum value en-NZ was added to property languageCode
-* Enum value zh-HK was added to property languageCode
-* Enum value zh-TW was added to property languageCode
-* Enum value zh-CN was added to property languageCode
-* Enum value ar-SA was added to property languageCode
-
-**OutboundBlendingSettings** (1 change)
-
-* Optional property active was added
-
-**ContactIdentifier** (1 change)
-
-* Optional property portfolioId was added
-
-**WhatsAppBusinessScopedId** (2 changes)
-
-* Optional property parent was added
-* Optional property portfolioId was added
-
-**WhatsAppId** (2 changes)
-
-* Optional property username was added
-* Optional property whatsAppBusinessScopedIds was added
-
-**Callback** (1 change)
-
-* Optional property clientIpAddress was added
-
-**Message** (1 change)
-
-* Enum value linkedin was added to property type
-
-**CampaignIdentityResolutionConfig** (1 change)
+**AgenticVirtualAgentAggregationQuery** (1 change)
 
 * Model was added
 
-**CallbackMediaParticipant** (1 change)
-
-* Optional property clientIpAddress was added
-
-**MessageMediaParticipant** (1 change)
-
-* Enum value linkedin was added to property type
-
-**ScreenMonitoringConversation** (1 change)
+**KpiAttributionAggregateDataContainer** (1 change)
 
 * Model was added
 
-**ScreenMonitoringConversationEntityListing** (1 change)
+**KpiAttributionAggregateQueryResponse** (1 change)
 
 * Model was added
 
-**ScreenMonitoringParticipant** (1 change)
+**KpiAttributionAggregateQueryClause** (1 change)
 
 * Model was added
 
-**Suggestion** (2 changes)
+**KpiAttributionAggregateQueryFilter** (1 change)
 
+* Model was added
+
+**KpiAttributionAggregateQueryPredicate** (1 change)
+
+* Model was added
+
+**KpiAttributionAggregationQuery** (1 change)
+
+* Model was added
+
+**KpiAttributionAggregationSort** (1 change)
+
+* Model was added
+
+**KpiAttributionAggregationView** (1 change)
+
+* Model was added
+
+**KpiAttributionAsyncAggregateQueryResponse** (1 change)
+
+* Model was added
+
+**KpiAttributionAsyncAggregationQuery** (1 change)
+
+* Model was added
+
+**SummaryAggregateQueryPredicate** (1 change)
+
+* Enum value wrapupCodesEnabled was added to property dimension
+
+**SummaryAggregationQuery** (1 change)
+
+* Enum value wrapupCodesEnabled was added to property groupBy
+
+**SummaryAsyncAggregationQuery** (1 change)
+
+* Enum value wrapupCodesEnabled was added to property groupBy
+
+**ReportingTurnA2AMetadata** (1 change)
+
+* Model was added
+
+**ReportingTurnRepetitionCheckEvent** (1 change)
+
+* Model was added
+
+**TextBotUserAgent** (1 change)
+
+* Enum value LinkedIn was added to property name
+
+**AnomalyDetectionQueueAnalysis** (1 change)
+
+* Model was added
+
+**AnomalyDetectionQueueAnalysisResponse** (1 change)
+
+* Model was added
+
+**AnomalyDetectionTimeIntervalData** (1 change)
+
+* Model was added
+
+**AnomalyDetectionMonitoredQueue** (1 change)
+
+* Model was added
+
+**AnomalyDetectionMonitoredQueueListing** (1 change)
+
+* Model was added
+
+**AnomalyDetectionMonitoredQueuesUpdateRequest** (1 change)
+
+* Model was added
+
+**AnomalyDetectionMonitoringQueueOperation** (1 change)
+
+* Model was added
+
+**AnomalyDetectionAvailableQueue** (1 change)
+
+* Model was added
+
+**AnomalyDetectionAvailableQueueListing** (1 change)
+
+* Model was added
+
+**AnomalyDetectionSettingsResponse** (1 change)
+
+* Model was added
+
+**AnomalyDetectionSettingsRequest** (1 change)
+
+* Model was added
+
+**AnomalyConsensusAnalysis** (1 change)
+
+* Model was added
+
+**QueueAnomalyResponse** (1 change)
+
+* Model was added
+
+**QueueAnomalyUpdateRequest** (1 change)
+
+* Model was added
+
+**QueueAnomalyQueryListing** (1 change)
+
+* Model was added
+
+**AnomalyQueryClause** (1 change)
+
+* Model was added
+
+**AnomalyQueryFilters** (1 change)
+
+* Model was added
+
+**AnomalyQueryPredicate** (1 change)
+
+* Model was added
+
+**AnomalyQueryRequest** (1 change)
+
+* Model was added
+
+**AnomalySummary** (1 change)
+
+* Model was added
+
+**AnomalySummaryResponse** (1 change)
+
+* Model was added
+
+**AnomalySummaryRequest** (1 change)
+
+* Model was added
+
+**AnomalySummarySettings** (1 change)
+
+* Model was added
+
+**QueueAnomalyExport** (1 change)
+
+* Model was added
+
+**QueueAnomalyExportJob** (1 change)
+
+* Model was added
+
+**QueueAnomalyExportJobTemplate** (1 change)
+
+* Model was added
+
+**AnomalyFilterRequest** (1 change)
+
+* Model was added
+
+**DomainUserDivisionsResult** (1 change)
+
+* Model was added
+
+**DomainUserDivisionsResultListing** (1 change)
+
+* Model was added
+
+**CallbackMediaSettings** (2 changes)
+
+* Optional property enableAgentReservation was added
+* Optional property maxCallbackDelayHours was added
+
+**OperatingScheduleGroup** (1 change)
+
+* Model was added
+
+**VideoMediaSettings** (1 change)
+
+* Model was added
+
+**MeteredAppUsageCreate** (1 change)
+
+* Model was added
+
+**CaseQueryJobCreate** (2 changes)
+
+* Enum value dateDuePlanned was added to property attributes
+* Enum value dateDuePlannedDeviationSeconds was added to property attributes
+
+**CaseQueryJobSort** (2 changes)
+
+* Enum value dateDuePlanned was added to property name
+* Enum value dateDuePlannedDeviationSeconds was added to property name
+
+**EvaluationForm** (1 change)
+
+* Optional property evaluationFormType was added
+
+**MeteredAssignmentByAgent** (3 changes)
+
+* Optional property percentage was added
+* Optional property minimum was added
+* Optional property agentConnectedTimeCriteria was added
+
+**AchievedOutcome** (1 change)
+
+* selfUri is no longer readonly
+
+**AutomatedAnswer** (2 changes)
+
+* Optional property answerId was added
+* Optional property type was added
+
+**ConversationMessageMetadataContent** (1 change)
+
+* Enum value Survey was added to property contentType
+
+**Evaluation** (1 change)
+
+* Optional property systemSubmitted was added
+
+**EvaluationQuestionScore** (1 change)
+
+* Optional property automatedAnswer was added
+
+**ActivationTrigger** (2 changes)
+
+* Enum value ConversationTransfer was added to property triggerType
 * Enum value ConsultJoin was added to property triggerType
-* Optional property suggestedKnowledgeAnswer was added
 
-**ConversationSessionSummary** (7 changes)
+**ChecklistActivationPayload** (2 changes)
 
-* Optional property latestCommunication was added
-* Optional property labels was added
-* Optional property queue was added
-* Optional property triggerSource was added
-* Optional property summarySourceType was added
-* Optional property triggerType was added
-* Optional property lastEditedBy was added
+* Enum value ConversationTransfer was added to property activationTriggerType
+* Enum value ConsultJoin was added to property activationTriggerType
 
-**ConversationSummary** (7 changes)
+**TransferRequest** (1 change)
 
-* Optional property latestCommunication was added
-* Optional property labels was added
-* Optional property queue was added
-* Optional property triggerSource was added
-* Optional property summarySourceType was added
-* Optional property triggerType was added
-* Optional property lastEditedBy was added
+* Optional property agentIndicatedAddress was added
 
-**CallbackBasic** (1 change)
+**CreateCallRequest** (1 change)
 
-* Optional property clientIpAddress was added
+* Optional property agentIndicatedAddress was added
 
-**CampaignRuleOutboundBlendingSettings** (1 change)
+**ConsultTransfer** (1 change)
 
-* Model was added
+* Optional property agentIndicatedAddress was added
 
-**EventMessage** (2 changes)
+**ConsultTransferToAddress** (1 change)
 
-* Enum value AGENT_APPROACHING_ACTIVE_CAMPAIGNS_LIMIT was added to property code
-* Enum value CAMPAIGN_STOPPED_AGENT_ACTIVE_LIMIT_EXCEEDED was added to property code
+* Optional property agentIndicatedAddress was added
 
-**GuideSessionTurnRequest** (1 change)
+**ConsultTransferToAgent** (1 change)
 
-* Optional property conversationId was added
+* Optional property agentIndicatedAddress was added
 
-**CustomerIntentUsage** (1 change)
+**ConsultTransferToExternal** (1 change)
 
-* Model was added
+* Optional property agentIndicatedAddress was added
 
-**IntentsCategory** (1 change)
+**ConsultTransferToExternalContact** (1 change)
 
-* Optional property usage was added
+* Optional property agentIndicatedAddress was added
 
-**CustomerIntentResponse** (1 change)
+**CreateCallbackResponse** (1 change)
 
-* Optional property usage was added
+* Optional property scheduleEvaluationResult was added
 
-**KnowledgeSearchResult** (2 changes)
+**PatchCallbackResponse** (1 change)
 
-* Optional property failureReason was added
-* Optional property message was added
+* Optional property scheduleEvaluationResult was added
 
-**OperationalEvent** (2 changes)
+**EmailMessage** (1 change)
 
-* Optional property referenceId was added
-* Optional property referenceType was added
+* Optional property overrideHeaders was added
 
-**QualityAuditLogMessage** (3 changes)
-
-* Enum value VideoConsentGranted was added to property action
-* Enum value VideoConsentDenied was added to property action
-* Enum value VideoConsentNotCollected was added to property action
-
-**CommonRule** (3 changes)
-
-* Optional property muted was added
-* Optional property dateStartMute was added
-* Optional property dateEndMute was added
-
-**ModifiableRuleProperties** (3 changes)
-
-* Optional property muted was added
-* Optional property dateStartMute was added
-* Optional property dateEndMute was added
-
-**SpeechTextAnalyticsConversationSummary** (2 changes)
-
-* Optional property communicationId was added
-* Optional property labels was added
-
-**TestTopicPhrasePhrase** (6 changes)
-
-* Enum value 1 was added to property strictness
-* Enum value 55 was added to property strictness
-* Enum value 65 was added to property strictness
-* Enum value 72 was added to property strictness
-* Enum value 85 was added to property strictness
-* Enum value 90 was added to property strictness
-
-**TestTopicPhraseTopic** (6 changes)
-
-* Enum value 1 was added to property strictness
-* Enum value 55 was added to property strictness
-* Enum value 65 was added to property strictness
-* Enum value 72 was added to property strictness
-* Enum value 85 was added to property strictness
-* Enum value 90 was added to property strictness
-
-**Phrase** (6 changes)
-
-* Enum value 1 was added to property strictness
-* Enum value 55 was added to property strictness
-* Enum value 65 was added to property strictness
-* Enum value 72 was added to property strictness
-* Enum value 85 was added to property strictness
-* Enum value 90 was added to property strictness
-
-**Topic** (6 changes)
-
-* Enum value 1 was added to property strictness
-* Enum value 55 was added to property strictness
-* Enum value 65 was added to property strictness
-* Enum value 72 was added to property strictness
-* Enum value 85 was added to property strictness
-* Enum value 90 was added to property strictness
-
-**TopicRequest** (6 changes)
-
-* Enum value 1 was added to property strictness
-* Enum value 55 was added to property strictness
-* Enum value 65 was added to property strictness
-* Enum value 72 was added to property strictness
-* Enum value 85 was added to property strictness
-* Enum value 90 was added to property strictness
-
-**ListedTopic** (6 changes)
-
-* Enum value 1 was added to property strictness
-* Enum value 55 was added to property strictness
-* Enum value 65 was added to property strictness
-* Enum value 72 was added to property strictness
-* Enum value 85 was added to property strictness
-* Enum value 90 was added to property strictness
-
-**TranscriptOutlineResponse** (1 change)
+**PatchDraftRequest** (1 change)
 
 * Model was added
 
-**TranscriptOutlineSegment** (1 change)
+**OnDemandEmailSummaryAcceptedResponse** (1 change)
 
 * Model was added
 
-**TrunkBaseMetrics** (1 change)
+**CreateDraftRequest** (1 change)
 
 * Model was added
 
-**TrunkBaseMetricsEntityListing** (1 change)
+**ConversationContentSurvey** (1 change)
+
+* Model was added
+
+**ConversationMessageContent** (1 change)
+
+* Enum value Survey was added to property contentType
+
+**FacebookAppCredentials** (1 change)
+
+* Optional property configurationId was added
+
+**WhatsAppIntegration** (2 changes)
+
+* Optional property phoneNumberId was added
+* Optional property businessPortfolioId was added
+
+**WhatsAppEmbeddedSignupIntegrationRequest** (4 changes)
+
+* Optional property embeddedSignupTokenCode was added
+* Optional property whatsAppBusinessAccountId was added
+* Optional property phoneNumberId was added
+* Optional property businessPortfolioId was added
+
+**TransferToAddressRequest** (1 change)
+
+* Optional property agentIndicatedAddress was added
+
+**TransferToAgentRequest** (1 change)
+
+* Optional property agentIndicatedAddress was added
+
+**TransferToExternalRequest** (1 change)
+
+* Optional property agentIndicatedAddress was added
+
+**TransferToExternalContactRequest** (1 change)
+
+* Optional property agentIndicatedAddress was added
+
+**Suggestion** (1 change)
+
+* Enum value Sentiment was added to property triggerType
+
+**EmailSummaryCustomLabel** (1 change)
+
+* Model was added
+
+**EmailSummarySetting** (1 change)
+
+* Model was added
+
+**EmailSummarySettingParticipantLabels** (1 change)
+
+* Model was added
+
+**EmailSummarySettingWithTranscript** (1 change)
+
+* Model was added
+
+**SummarySettingsList** (1 change)
+
+* Model was added
+
+**SummarySettingsListItem** (1 change)
+
+* Model was added
+
+**EmailSummarySettingEntityListing** (1 change)
+
+* Model was added
+
+**ContactSearchCountResponse** (1 change)
+
+* Model was added
+
+**ContactSearchCountRequest** (1 change)
+
+* Model was added
+
+**CampaignDiagnosticCurrentState** (1 change)
+
+* Model was added
+
+**CampaignDiagnosticCurrentStateEntityListing** (1 change)
+
+* Model was added
+
+**CampaignDiagnosticUserParam** (1 change)
+
+* Model was added
+
+**CampaignDiagnosticValidationReport** (1 change)
+
+* Model was added
+
+**CampaignDiagnosticValidationReportItem** (1 change)
+
+* Model was added
+
+**CampaignDiagnosticCurrentStateBulkRetrieveBody** (1 change)
+
+* Model was added
+
+**DiscoveryResponse** (1 change)
+
+* Model was added
+
+**DiscoveryRequest** (1 change)
+
+* Model was added
+
+**GetDiscoveryResponse** (1 change)
+
+* Model was added
+
+**RfcMetadata** (1 change)
+
+* Model was added
+
+**GenerateEntryResponse** (1 change)
+
+* Model was added
+
+**GenerateEntryRequest** (1 change)
+
+* Model was added
+
+**GetGenerationResponse** (1 change)
+
+* Model was added
+
+**TestExecutionOperationResult** (1 change)
+
+* Optional property durationMs was added
+
+**TestExecutionResult** (1 change)
+
+* Optional property durationMs was added
+
+**OutcomeRef** (2 changes)
+
+* id is no longer readonly
+* selfUri is no longer readonly
+
+**JourneyViewChartMetric** (1 change)
+
+* Optional property isSecondaryAxis was added
+
+**JourneyViewElementFilterPredicate** (1 change)
+
+* Optional property arrayOperator was added
+
+**EffortScoreBands** (1 change)
+
+* Model was added
+
+**EffortScoreChange** (1 change)
+
+* Model was added
+
+**EffortScoreContributors** (1 change)
+
+* Model was added
+
+**EffortScoreFlow** (1 change)
+
+* Model was added
+
+**EffortScoreResponse** (1 change)
+
+* Model was added
+
+**EffortScoreTopFlows** (1 change)
+
+* Model was added
+
+**EffortScoreTopFlowsMeta** (1 change)
+
+* Model was added
+
+**EffortScoreTrends** (1 change)
+
+* Model was added
+
+**ApprovalNamespace** (2 changes)
+
+* Enum value ai.inference was added to property namespace
+* Enum value video was added to property namespace
+
+**LimitChangeRequestDetails** (2 changes)
+
+* Enum value ai.inference was added to property namespace
+* Enum value video was added to property namespace
+
+**StatusChange** (2 changes)
+
+* Enum value ai.inference was added to property namespace
+* Enum value video was added to property namespace
+
+**IpAddressRange** (2 changes)
+
+* Enum value mcp-integrations was added to property service
+* Enum value a2a-integrations was added to property service
+
+**AgentScoringRuleActions** (1 change)
+
+* Model was added
+
+**AgentScoringRuleCreateEvaluationAction** (1 change)
+
+* Model was added
+
+**AgentScoringRulePublishEventAction** (1 change)
+
+* Model was added
+
+**EvaluationFormResponse** (1 change)
+
+* Optional property evaluationFormType was added
+
+**EvaluationResponse** (1 change)
+
+* Optional property systemSubmitted was added
+
+**EvaluationFormSearchResponse** (1 change)
+
+* Optional property evaluationFormType was added
+
+**EvaluationSearchItemResponse** (1 change)
+
+* Optional property systemSubmitted was added
+
+**Recording** (1 change)
+
+* Enum value Video was added to property mediaSubtype
+
+**OrphanRecording** (1 change)
+
+* Enum value Video was added to property mediaSubtype
+
+**RecordingMetadata** (1 change)
+
+* Enum value Video was added to property mediaSubtype
+
+**SnippetRecordingSettings** (1 change)
+
+* Model was added
+
+**AlertSummary** (1 change)
+
+* Optional property anomalyEvent was added
+
+**AnomalyEventSummary** (1 change)
+
+* Model was added
+
+**GenericDataIngestionRuleResponse** (7 changes)
+
+* Optional property nonOwnedAccount was added
+* Optional property hashtags was added
+* Optional property integrationId was added
+* Optional property searchTerms was added
+* Optional property messageTypes was added
+* Optional property pageId was added
+* Optional property externalSource was added
+
+**SentimentData** (5 changes)
+
+* Optional property sentiments was added
+* Optional property score was added
+* Optional property trend was added
+* Optional property trendClass was added
+* Optional property mediaType was added
+
+**SentimentItem** (1 change)
+
+* Model was added
+
+**SentimentItemDuration** (1 change)
+
+* Model was added
+
+**SentimentItemOffset** (1 change)
+
+* Model was added
+
+**TestTopicPhraseJobs** (2 changes)
+
+* Optional property processedTranscriptsCount was added
+* Optional property matchedTranscriptsCount was added
+
+**PostTextRequest** (1 change)
+
+* Enum value LinkedIn was added to property messagingPlatformType
+
+**CapabilitiesIntentDetectionSettings** (1 change)
+
+* Model was added
+
+**CapabilitiesNluSettings** (1 change)
+
+* Model was added
+
+**CapabilitiesNluSupport** (1 change)
+
+* Model was added
+
+**CapabilitiesNluSupportedLanguage** (1 change)
+
+* Model was added
+
+**Capabilities** (1 change)
+
+* Model was added
+
+**CapabilitiesAction** (1 change)
+
+* Model was added
+
+**CapabilitiesActionLimitInfo** (1 change)
+
+* Model was added
+
+**CapabilitiesAvailability** (1 change)
+
+* Model was added
+
+**CapabilitiesCategoryInfo** (1 change)
+
+* Model was added
+
+**CapabilitiesCopilot** (1 change)
+
+* Model was added
+
+**CapabilitiesDataType** (1 change)
+
+* Model was added
+
+**CapabilitiesDataTypeCharacteristicModel** (1 change)
+
+* Model was added
+
+**CapabilitiesDataTypeCharacteristicsModel** (1 change)
+
+* Model was added
+
+**CapabilitiesDataTypeDirectionByObject** (1 change)
+
+* Model was added
+
+**CapabilitiesDataTypeFacetsLimit** (1 change)
+
+* Model was added
+
+**CapabilitiesDataTypeFacetsModel** (1 change)
+
+* Model was added
+
+**CapabilitiesDataTypeInputOutputInfo** (1 change)
+
+* Model was added
+
+**CapabilitiesDataTypeProperty** (1 change)
+
+* Model was added
+
+**CapabilitiesDependencyType** (1 change)
+
+* Model was added
+
+**CapabilitiesFeatureSupport** (1 change)
+
+* Model was added
+
+**CapabilitiesFlowComponent** (1 change)
+
+* Model was added
+
+**CapabilitiesFlowType** (1 change)
+
+* Model was added
+
+**CapabilitiesFlowTypeLanguageSupport** (1 change)
+
+* Model was added
+
+**CapabilitiesFlowTypeLimitInfo** (1 change)
+
+* Model was added
+
+**CapabilitiesFlowTypeUserVariableLimits** (1 change)
+
+* Model was added
+
+**CapabilitiesFlowTypesAvailability** (1 change)
+
+* Model was added
+
+**CapabilitiesFuncOpOverloadIdModel** (1 change)
+
+* Model was added
+
+**CapabilitiesFunction** (1 change)
+
+* Model was added
+
+**CapabilitiesGrammarsSupport** (1 change)
+
+* Model was added
+
+**CapabilitiesKnowledgeBase** (1 change)
+
+* Model was added
+
+**CapabilitiesLanguage** (1 change)
+
+* Model was added
+
+**CapabilitiesLanguageContextsModel** (1 change)
+
+* Model was added
+
+**CapabilitiesLanguageFeatures** (1 change)
+
+* Model was added
+
+**CapabilitiesLanguageTTS** (1 change)
+
+* Model was added
+
+**CapabilitiesLanguageTTSEngine** (1 change)
+
+* Model was added
+
+**CapabilitiesLanguageTTSEngineVoice** (1 change)
+
+* Model was added
+
+**CapabilitiesLimitCondition** (1 change)
+
+* Model was added
+
+**CapabilitiesLimitValue** (1 change)
+
+* Model was added
+
+**CapabilitiesNavigatorSupport** (1 change)
+
+* Model was added
+
+**CapabilitiesOrganization** (1 change)
+
+* Model was added
+
+**CapabilitiesSTTConfiguration** (1 change)
+
+* Model was added
+
+**CapabilitiesSTTEngine** (1 change)
+
+* Model was added
+
+**CapabilitiesSTTLanguageOverride** (1 change)
+
+* Model was added
+
+**CapabilitiesSTTSettings** (1 change)
+
+* Model was added
+
+**CapabilitiesTTSConfiguration** (1 change)
+
+* Model was added
+
+**CapabilitiesTTSEngine** (1 change)
+
+* Model was added
+
+**CapabilitiesTTSVoice** (1 change)
+
+* Model was added
+
+**CapabilitiesUnavailableReason** (1 change)
+
+* Model was added
+
+**CapabilitiesWorkitemEvent** (1 change)
+
+* Model was added
+
+**CapabilitiesWorkitemsSupport** (1 change)
 
 * Model was added
 
 **Dependency** (1 change)
 
-* Enum value SURVEYFORMCONTEXT was added to property type
+* Enum value EXTERNALMCPTOOL was added to property type
 
 **DependencyObject** (1 change)
 
-* Enum value SURVEYFORMCONTEXT was added to property type
+* Enum value EXTERNALMCPTOOL was added to property type
 
-**MessengerSettings** (1 change)
+**LocalizedLabels** (2 changes)
 
-* Optional property richSurveyEnabled was added
+* Enum value VideoRecordingConsentDisclaimer was added to property key
+* Enum value VideoRecordingConsentAcceptance was added to property key
 
-**ActivityPlanOccurrenceListItem** (1 change)
+**NotificationsSettings** (1 change)
 
-* Model was added
+* Optional property icon was added
 
-**ActivityPlanOccurrenceListing** (1 change)
-
-* Model was added
-
-**BuScheduleSummary** (1 change)
+**VideoRecordingSettings** (1 change)
 
 * Model was added
 
-**ActivityPlanOccurrenceResponse** (1 change)
+**VideoSettings** (1 change)
+
+* Optional property recording was added
+
+**EvaluateTimeOffResponse** (1 change)
 
 * Model was added
 
-**ActivityPlanOccurrenceSessionWithAttendees** (1 change)
+**TimeOffRequestBulkEvaluateResult** (1 change)
 
 * Model was added
 
-**ActivityPlanOccurrenceViolation** (1 change)
+**TimeOffRequestBulkEvaluateTemplateItem** (1 change)
 
 * Model was added
 
-**ActivityPlanSessionViolation** (1 change)
+**EvaluateTimeOffJobReference** (1 change)
 
 * Model was added
 
-**ActivityPlanUnscheduledAttendee** (1 change)
+**EvaluateTimeOffJobResponse** (1 change)
 
 * Model was added
 
-**ActivityPlanViolationDetails** (1 change)
+**UpdateEvaluateTimeOffJobStatus** (1 change)
 
 * Model was added
 
-**CapacityPlanResponse** (1 change)
-
-* Optional property importedForecast was added
-
-**CapacityPlanRequest** (1 change)
-
-* Optional property importedForecast was added
-
-**UpdateCapacityPlanRequest** (1 change)
-
-* Optional property importedForecast was added
-
-**CopyCapacityPlanRequest** (1 change)
-
-* Optional property importedForecast was added
-
-**CapacityPlanForecastActualValues** (1 change)
+**EvaluateTimeOffAutoApproval** (1 change)
 
 * Model was added
 
-**CapacityPlanForecastDistribution** (1 change)
+**EvaluateTimeOffRequest** (1 change)
 
 * Model was added
 
-**CapacityPlanForecastDistributionValues** (1 change)
+**WorkitemParkDetail** (1 change)
 
 * Model was added
 
-**CapacityPlanForecastImportSchema** (1 change)
+**ParkedSettings** (1 change)
 
 * Model was added
 
-**CapacityPlanForecastImportUpload** (1 change)
+**WorkitemsAttributeChangeExternalContactDivisionAccess** (1 change)
 
 * Model was added
 
-**CapacityPlanForecastImportUploadResponse** (1 change)
+**WorkitemsAttributeChangeParkedSettings** (1 change)
 
 * Model was added
 
-**CapacityPlanForecastPlanningGroup** (1 change)
+**BillingCharge** (2 changes)
 
-* Model was added
+* Optional property freeAllocationQuantity was added
+* Optional property fairUseAllocationQuantity was added
 
-**CapacityPlanForecastImportUploadRequest** (1 change)
+**BillingProduct** (4 changes)
 
-* Model was added
+* Optional property category was added
+* Optional property capability was added
+* Optional property platform was added
+* Optional property family was added
 
-**BuCurrentAgentScheduleSearchResponse** (1 change)
+**BillingContract** (1 change)
 
-* Optional property visibilityRange was added
+* Optional property billingFrequency was added
 
-**BuScheduleSearchAgentScheduleResponse** (1 change)
+**BillingPlanItem** (1 change)
 
-* Model was added
-
-**AgentMuScheduleResult** (1 change)
-
-* Optional property visibilityRange was added
-
-**BuAgentScheduleSearchResponse** (1 change)
-
-* Optional property workPlansPerWeek was added
-
-**BuAgentSchedulesSearchResponseBuAgentScheduleSearchResponse** (1 change)
-
-* Model was added
-
-**BillingAiSubItem** (1 change)
-
-* Model was added
-
-**BillingCharge** (3 changes)
-
-* Optional property fairuseAllocation was added
-* Optional property fairuseAmount was added
-* Optional property aiSubItems was added
-
-**BillingContract** (2 changes)
-
-* Optional property organizations was added
-* Optional property wallets was added
+* Optional property dateFreeUntil was added
 
 **BillingContractSummary** (1 change)
 
+* Optional property billingFrequency was added
+
+**StageUpdate** (1 change)
+
 * Model was added
 
-**BillingInvoice** (1 change)
+**IncomingMessageRequest** (1 change)
 
-* Optional property agreementIds was added
+* Enum value LinkedIn was added to property messagingPlatformType
 
-**SimilarCategoryResult** (1 change)
+**BusinessProcessFlowExecution** (1 change)
 
-* Optional property usage was added
+* Model was added
+
+**BusinessProcessFlowLaunchResponse** (1 change)
+
+* Model was added
+
+**BusinessProcessFlowLaunchRequest** (1 change)
+
+* Model was added
+
+**WorkitemAccessAttributesUpdate** (1 change)
+
+* Model was added
 
 
-# Point Changes (11 changes)
+# Point Changes (5 changes)
 
-**DELETE /api/v2/users/me/verifiers/{verifierId}** (1 change)
+**GET /api/v2/journey/segments** (1 change)
 
-* Response 409 was changed from The request conflicts with the current state of the target resource. to The verifier state changed during deletion
+* Description was changed for parameter sortBy
 
-**GET /api/v2/casemanagement/cases/{caseId}/associations** (2 changes)
+**GET /api/v2/billing/contracts** (2 changes)
 
-* Description was changed for parameter after
-* Description was changed for parameter pageSize
+* Description was changed for parameter dateStart
+* Description was changed for parameter dateEnd
 
-**GET /api/v2/casemanagement/caseplans/{caseplanId}/versions/{versionId}/stageplans** (2 changes)
+**GET /api/v2/billing/contracts/invoices** (2 changes)
 
-* Description was changed for parameter after
-* Description was changed for parameter pageSize
-
-**GET /api/v2/casemanagement/cases/{caseId}/stages** (2 changes)
-
-* Description was changed for parameter after
-* Description was changed for parameter pageSize
-
-**GET /api/v2/casemanagement/caseplans/{caseplanId}/versions/{versionId}/stageplans/{stageplanId}/stepplans** (2 changes)
-
-* Description was changed for parameter after
-* Description was changed for parameter pageSize
-
-**GET /api/v2/casemanagement/cases/{caseId}/stages/{stageId}/steps** (2 changes)
-
-* Description was changed for parameter after
-* Description was changed for parameter pageSize
+* Description was changed for parameter dateStart
+* Description was changed for parameter dateEnd

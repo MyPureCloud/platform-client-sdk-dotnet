@@ -24,9 +24,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="contractId">The contract number.</param>
+        /// <param name="includeAiSubItemCharges">Whether to include contract plans representing AI sub-item charges. When false, excludes plans for AI token bundle SKUs whose product.unitOfMeasure is not Token. When true or omitted, returns all contract plans. (optional, default to true)</param>
         /// <returns>BillingContract</returns>
         
-        BillingContract GetBillingContract (string contractId);
+        BillingContract GetBillingContract (string contractId, bool? includeAiSubItemCharges = null);
 
         /// <summary>
         /// Get billing contract
@@ -37,9 +38,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="contractId">The contract number.</param>
+        /// <param name="includeAiSubItemCharges">Whether to include contract plans representing AI sub-item charges. When false, excludes plans for AI token bundle SKUs whose product.unitOfMeasure is not Token. When true or omitted, returns all contract plans. (optional, default to true)</param>
         /// <returns>ApiResponse of BillingContract</returns>
         
-        ApiResponse<BillingContract> GetBillingContractWithHttpInfo (string contractId);
+        ApiResponse<BillingContract> GetBillingContractWithHttpInfo (string contractId, bool? includeAiSubItemCharges = null);
 
         /// <summary>
         /// Get contract billing period
@@ -80,8 +82,8 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
         /// <param name="pageSize">Number of entities to return. Maximum of 10. (optional)</param>
-        /// <param name="dateStart">Start date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
-        /// <param name="dateEnd">End date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
+        /// <param name="dateStart">Start date for the query. When dateEnd is also supplied, dateStart must be on or before dateEnd. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
+        /// <param name="dateEnd">End date for the query. When dateStart is also supplied, dateEnd must be on or after dateStart. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
         /// <param name="status">Filter by the status of contracts (optional)</param>
         /// <param name="externalNumber">Filter by the unique external number. (optional)</param>
         /// <returns>BillingContractListing</returns>
@@ -99,8 +101,8 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
         /// <param name="pageSize">Number of entities to return. Maximum of 10. (optional)</param>
-        /// <param name="dateStart">Start date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
-        /// <param name="dateEnd">End date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
+        /// <param name="dateStart">Start date for the query. When dateEnd is also supplied, dateStart must be on or before dateEnd. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
+        /// <param name="dateEnd">End date for the query. When dateStart is also supplied, dateEnd must be on or after dateStart. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
         /// <param name="status">Filter by the status of contracts (optional)</param>
         /// <param name="externalNumber">Filter by the unique external number. (optional)</param>
         /// <returns>ApiResponse of BillingContractListing</returns>
@@ -176,8 +178,8 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
         /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
-        /// <param name="dateStart">Start date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
-        /// <param name="dateEnd">End date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
+        /// <param name="dateStart">Start date for the query. When dateEnd is also supplied, dateStart must be on or before dateEnd. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
+        /// <param name="dateEnd">End date for the query. When dateStart is also supplied, dateEnd must be on or after dateStart. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
         /// <param name="paymentStatus">Payment Status (optional)</param>
         /// <param name="agreementId">Filter invoices by agreement ID. (optional)</param>
         /// <returns>BillingInvoiceListing</returns>
@@ -195,8 +197,8 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
         /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
-        /// <param name="dateStart">Start date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
-        /// <param name="dateEnd">End date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
+        /// <param name="dateStart">Start date for the query. When dateEnd is also supplied, dateStart must be on or before dateEnd. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
+        /// <param name="dateEnd">End date for the query. When dateStart is also supplied, dateEnd must be on or after dateStart. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
         /// <param name="paymentStatus">Payment Status (optional)</param>
         /// <param name="agreementId">Filter invoices by agreement ID. (optional)</param>
         /// <returns>ApiResponse of BillingInvoiceListing</returns>
@@ -255,6 +257,32 @@ namespace PureCloudPlatform.Client.V2.Api
         
         ApiResponse<TrusteeBillingOverview> GetBillingTrusteebillingoverviewTrustorOrgIdWithHttpInfo (string trustorOrgId, int? billingPeriodIndex = null);
 
+        /// <summary>
+        /// Submit metered app usage data.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="organizationId">The ID of the customer organization to submit usage for.</param>
+        /// <param name="body">App usage submission detail (optional)</param>
+        /// <returns>MeteredAppUsageCreate</returns>
+        
+        MeteredAppUsageCreate PostBillingVendorusageOrganization (string organizationId, MeteredAppUsageCreate body = null);
+
+        /// <summary>
+        /// Submit metered app usage data.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="organizationId">The ID of the customer organization to submit usage for.</param>
+        /// <param name="body">App usage submission detail (optional)</param>
+        /// <returns>ApiResponse of MeteredAppUsageCreate</returns>
+        
+        ApiResponse<MeteredAppUsageCreate> PostBillingVendorusageOrganizationWithHttpInfo (string organizationId, MeteredAppUsageCreate body = null);
+
         #endregion Synchronous Operations
 
         #region Asynchronous Operations
@@ -268,9 +296,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="contractId">The contract number.</param>
+        /// <param name="includeAiSubItemCharges">Whether to include contract plans representing AI sub-item charges. When false, excludes plans for AI token bundle SKUs whose product.unitOfMeasure is not Token. When true or omitted, returns all contract plans. (optional, default to true)</param>
         /// <returns>Task of BillingContract</returns>
         
-        System.Threading.Tasks.Task<BillingContract> GetBillingContractAsync (string contractId);
+        System.Threading.Tasks.Task<BillingContract> GetBillingContractAsync (string contractId, bool? includeAiSubItemCharges = null);
 
         /// <summary>
         /// Get billing contract
@@ -281,9 +310,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="contractId">The contract number.</param>
+        /// <param name="includeAiSubItemCharges">Whether to include contract plans representing AI sub-item charges. When false, excludes plans for AI token bundle SKUs whose product.unitOfMeasure is not Token. When true or omitted, returns all contract plans. (optional, default to true)</param>
         /// <returns>Task of ApiResponse (BillingContract)</returns>
         
-        System.Threading.Tasks.Task<ApiResponse<BillingContract>> GetBillingContractAsyncWithHttpInfo (string contractId);
+        System.Threading.Tasks.Task<ApiResponse<BillingContract>> GetBillingContractAsyncWithHttpInfo (string contractId, bool? includeAiSubItemCharges = null);
 
         /// <summary>
         /// Get contract billing period
@@ -324,8 +354,8 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
         /// <param name="pageSize">Number of entities to return. Maximum of 10. (optional)</param>
-        /// <param name="dateStart">Start date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
-        /// <param name="dateEnd">End date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
+        /// <param name="dateStart">Start date for the query. When dateEnd is also supplied, dateStart must be on or before dateEnd. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
+        /// <param name="dateEnd">End date for the query. When dateStart is also supplied, dateEnd must be on or after dateStart. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
         /// <param name="status">Filter by the status of contracts (optional)</param>
         /// <param name="externalNumber">Filter by the unique external number. (optional)</param>
         /// <returns>Task of BillingContractListing</returns>
@@ -343,8 +373,8 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
         /// <param name="pageSize">Number of entities to return. Maximum of 10. (optional)</param>
-        /// <param name="dateStart">Start date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
-        /// <param name="dateEnd">End date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
+        /// <param name="dateStart">Start date for the query. When dateEnd is also supplied, dateStart must be on or before dateEnd. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
+        /// <param name="dateEnd">End date for the query. When dateStart is also supplied, dateEnd must be on or after dateStart. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
         /// <param name="status">Filter by the status of contracts (optional)</param>
         /// <param name="externalNumber">Filter by the unique external number. (optional)</param>
         /// <returns>Task of ApiResponse (BillingContractListing)</returns>
@@ -420,8 +450,8 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
         /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
-        /// <param name="dateStart">Start date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
-        /// <param name="dateEnd">End date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
+        /// <param name="dateStart">Start date for the query. When dateEnd is also supplied, dateStart must be on or before dateEnd. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
+        /// <param name="dateEnd">End date for the query. When dateStart is also supplied, dateEnd must be on or after dateStart. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
         /// <param name="paymentStatus">Payment Status (optional)</param>
         /// <param name="agreementId">Filter invoices by agreement ID. (optional)</param>
         /// <returns>Task of BillingInvoiceListing</returns>
@@ -439,8 +469,8 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
         /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
-        /// <param name="dateStart">Start date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
-        /// <param name="dateEnd">End date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
+        /// <param name="dateStart">Start date for the query. When dateEnd is also supplied, dateStart must be on or before dateEnd. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
+        /// <param name="dateEnd">End date for the query. When dateStart is also supplied, dateEnd must be on or after dateStart. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
         /// <param name="paymentStatus">Payment Status (optional)</param>
         /// <param name="agreementId">Filter invoices by agreement ID. (optional)</param>
         /// <returns>Task of ApiResponse (BillingInvoiceListing)</returns>
@@ -498,6 +528,32 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>Task of ApiResponse (TrusteeBillingOverview)</returns>
         
         System.Threading.Tasks.Task<ApiResponse<TrusteeBillingOverview>> GetBillingTrusteebillingoverviewTrustorOrgIdAsyncWithHttpInfo (string trustorOrgId, int? billingPeriodIndex = null);
+
+        /// <summary>
+        /// Submit metered app usage data.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="organizationId">The ID of the customer organization to submit usage for.</param>
+        /// <param name="body">App usage submission detail (optional)</param>
+        /// <returns>Task of MeteredAppUsageCreate</returns>
+        
+        System.Threading.Tasks.Task<MeteredAppUsageCreate> PostBillingVendorusageOrganizationAsync (string organizationId, MeteredAppUsageCreate body = null);
+
+        /// <summary>
+        /// Submit metered app usage data.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="organizationId">The ID of the customer organization to submit usage for.</param>
+        /// <param name="body">App usage submission detail (optional)</param>
+        /// <returns>Task of ApiResponse (MeteredAppUsageCreate)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<MeteredAppUsageCreate>> PostBillingVendorusageOrganizationAsyncWithHttpInfo (string organizationId, MeteredAppUsageCreate body = null);
 
         #endregion Asynchronous Operations
 
@@ -598,11 +654,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="contractId">The contract number.</param>
+        /// <param name="includeAiSubItemCharges">Whether to include contract plans representing AI sub-item charges. When false, excludes plans for AI token bundle SKUs whose product.unitOfMeasure is not Token. When true or omitted, returns all contract plans. (optional, default to true)</param>
         /// <returns>BillingContract</returns>
         
-        public BillingContract GetBillingContract (string contractId)
+        public BillingContract GetBillingContract (string contractId, bool? includeAiSubItemCharges = null)
         {
-             ApiResponse<BillingContract> localVarResponse = GetBillingContractWithHttpInfo(contractId);
+             ApiResponse<BillingContract> localVarResponse = GetBillingContractWithHttpInfo(contractId, includeAiSubItemCharges);
              return localVarResponse.Data;
         }
 
@@ -613,9 +670,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="contractId">The contract number.</param>
+        /// <param name="includeAiSubItemCharges">Whether to include contract plans representing AI sub-item charges. When false, excludes plans for AI token bundle SKUs whose product.unitOfMeasure is not Token. When true or omitted, returns all contract plans. (optional, default to true)</param>
         /// <returns>ApiResponse of BillingContract</returns>
         
-        public ApiResponse< BillingContract > GetBillingContractWithHttpInfo (string contractId)
+        public ApiResponse< BillingContract > GetBillingContractWithHttpInfo (string contractId, bool? includeAiSubItemCharges = null)
         { 
             // verify the required parameter 'contractId' is set
             if (contractId == null)
@@ -655,6 +713,7 @@ namespace PureCloudPlatform.Client.V2.Api
             if (contractId != null) localVarPathParams.Add("contractId", this.Configuration.ApiClient.ParameterToString(contractId));
 
             // Query params
+            if (includeAiSubItemCharges != null) localVarQueryParams.Add(new Tuple<string, string>("includeAiSubItemCharges", this.Configuration.ApiClient.ParameterToString(includeAiSubItemCharges)));
 
             // Header params
 
@@ -701,11 +760,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="contractId">The contract number.</param>
+        /// <param name="includeAiSubItemCharges">Whether to include contract plans representing AI sub-item charges. When false, excludes plans for AI token bundle SKUs whose product.unitOfMeasure is not Token. When true or omitted, returns all contract plans. (optional, default to true)</param>
         /// <returns>Task of BillingContract</returns>
         
-        public async System.Threading.Tasks.Task<BillingContract> GetBillingContractAsync (string contractId)
+        public async System.Threading.Tasks.Task<BillingContract> GetBillingContractAsync (string contractId, bool? includeAiSubItemCharges = null)
         {
-             ApiResponse<BillingContract> localVarResponse = await GetBillingContractAsyncWithHttpInfo(contractId);
+             ApiResponse<BillingContract> localVarResponse = await GetBillingContractAsyncWithHttpInfo(contractId, includeAiSubItemCharges);
              return localVarResponse.Data;
 
         }
@@ -717,9 +777,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="contractId">The contract number.</param>
+        /// <param name="includeAiSubItemCharges">Whether to include contract plans representing AI sub-item charges. When false, excludes plans for AI token bundle SKUs whose product.unitOfMeasure is not Token. When true or omitted, returns all contract plans. (optional, default to true)</param>
         /// <returns>Task of ApiResponse (BillingContract)</returns>
         
-        public async System.Threading.Tasks.Task<ApiResponse<BillingContract>> GetBillingContractAsyncWithHttpInfo (string contractId)
+        public async System.Threading.Tasks.Task<ApiResponse<BillingContract>> GetBillingContractAsyncWithHttpInfo (string contractId, bool? includeAiSubItemCharges = null)
         { 
             // verify the required parameter 'contractId' is set
             if (contractId == null)
@@ -760,6 +821,7 @@ namespace PureCloudPlatform.Client.V2.Api
             if (contractId != null) localVarPathParams.Add("contractId", this.Configuration.ApiClient.ParameterToString(contractId));
 
             // Query params
+            if (includeAiSubItemCharges != null) localVarQueryParams.Add(new Tuple<string, string>("includeAiSubItemCharges", this.Configuration.ApiClient.ParameterToString(includeAiSubItemCharges)));
 
             // Header params
 
@@ -1031,8 +1093,8 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
         /// <param name="pageSize">Number of entities to return. Maximum of 10. (optional)</param>
-        /// <param name="dateStart">Start date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
-        /// <param name="dateEnd">End date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
+        /// <param name="dateStart">Start date for the query. When dateEnd is also supplied, dateStart must be on or before dateEnd. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
+        /// <param name="dateEnd">End date for the query. When dateStart is also supplied, dateEnd must be on or after dateStart. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
         /// <param name="status">Filter by the status of contracts (optional)</param>
         /// <param name="externalNumber">Filter by the unique external number. (optional)</param>
         /// <returns>BillingContractListing</returns>
@@ -1052,8 +1114,8 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
         /// <param name="pageSize">Number of entities to return. Maximum of 10. (optional)</param>
-        /// <param name="dateStart">Start date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
-        /// <param name="dateEnd">End date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
+        /// <param name="dateStart">Start date for the query. When dateEnd is also supplied, dateStart must be on or before dateEnd. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
+        /// <param name="dateEnd">End date for the query. When dateStart is also supplied, dateEnd must be on or after dateStart. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
         /// <param name="status">Filter by the status of contracts (optional)</param>
         /// <param name="externalNumber">Filter by the unique external number. (optional)</param>
         /// <returns>ApiResponse of BillingContractListing</returns>
@@ -1149,8 +1211,8 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
         /// <param name="pageSize">Number of entities to return. Maximum of 10. (optional)</param>
-        /// <param name="dateStart">Start date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
-        /// <param name="dateEnd">End date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
+        /// <param name="dateStart">Start date for the query. When dateEnd is also supplied, dateStart must be on or before dateEnd. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
+        /// <param name="dateEnd">End date for the query. When dateStart is also supplied, dateEnd must be on or after dateStart. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
         /// <param name="status">Filter by the status of contracts (optional)</param>
         /// <param name="externalNumber">Filter by the unique external number. (optional)</param>
         /// <returns>Task of BillingContractListing</returns>
@@ -1171,8 +1233,8 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
         /// <param name="pageSize">Number of entities to return. Maximum of 10. (optional)</param>
-        /// <param name="dateStart">Start date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
-        /// <param name="dateEnd">End date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
+        /// <param name="dateStart">Start date for the query. When dateEnd is also supplied, dateStart must be on or before dateEnd. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
+        /// <param name="dateEnd">End date for the query. When dateStart is also supplied, dateEnd must be on or after dateStart. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
         /// <param name="status">Filter by the status of contracts (optional)</param>
         /// <param name="externalNumber">Filter by the unique external number. (optional)</param>
         /// <returns>Task of ApiResponse (BillingContractListing)</returns>
@@ -1705,8 +1767,8 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
         /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
-        /// <param name="dateStart">Start date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
-        /// <param name="dateEnd">End date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
+        /// <param name="dateStart">Start date for the query. When dateEnd is also supplied, dateStart must be on or before dateEnd. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
+        /// <param name="dateEnd">End date for the query. When dateStart is also supplied, dateEnd must be on or after dateStart. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
         /// <param name="paymentStatus">Payment Status (optional)</param>
         /// <param name="agreementId">Filter invoices by agreement ID. (optional)</param>
         /// <returns>BillingInvoiceListing</returns>
@@ -1726,8 +1788,8 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
         /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
-        /// <param name="dateStart">Start date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
-        /// <param name="dateEnd">End date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
+        /// <param name="dateStart">Start date for the query. When dateEnd is also supplied, dateStart must be on or before dateEnd. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
+        /// <param name="dateEnd">End date for the query. When dateStart is also supplied, dateEnd must be on or after dateStart. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
         /// <param name="paymentStatus">Payment Status (optional)</param>
         /// <param name="agreementId">Filter invoices by agreement ID. (optional)</param>
         /// <returns>ApiResponse of BillingInvoiceListing</returns>
@@ -1823,8 +1885,8 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
         /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
-        /// <param name="dateStart">Start date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
-        /// <param name="dateEnd">End date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
+        /// <param name="dateStart">Start date for the query. When dateEnd is also supplied, dateStart must be on or before dateEnd. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
+        /// <param name="dateEnd">End date for the query. When dateStart is also supplied, dateEnd must be on or after dateStart. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
         /// <param name="paymentStatus">Payment Status (optional)</param>
         /// <param name="agreementId">Filter invoices by agreement ID. (optional)</param>
         /// <returns>Task of BillingInvoiceListing</returns>
@@ -1845,8 +1907,8 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
         /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
-        /// <param name="dateStart">Start date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
-        /// <param name="dateEnd">End date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
+        /// <param name="dateStart">Start date for the query. When dateEnd is also supplied, dateStart must be on or before dateEnd. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
+        /// <param name="dateEnd">End date for the query. When dateStart is also supplied, dateEnd must be on or after dateStart. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional)</param>
         /// <param name="paymentStatus">Payment Status (optional)</param>
         /// <param name="agreementId">Filter invoices by agreement ID. (optional)</param>
         /// <returns>Task of ApiResponse (BillingInvoiceListing)</returns>
@@ -2357,6 +2419,227 @@ namespace PureCloudPlatform.Client.V2.Api
             return new ApiResponse<TrusteeBillingOverview>(localVarStatusCode,
                 localVarHeaders,
                 (TrusteeBillingOverview) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(TrusteeBillingOverview)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Submit metered app usage data. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="organizationId">The ID of the customer organization to submit usage for.</param>
+        /// <param name="body">App usage submission detail (optional)</param>
+        /// <returns>MeteredAppUsageCreate</returns>
+        
+        public MeteredAppUsageCreate PostBillingVendorusageOrganization (string organizationId, MeteredAppUsageCreate body = null)
+        {
+             ApiResponse<MeteredAppUsageCreate> localVarResponse = PostBillingVendorusageOrganizationWithHttpInfo(organizationId, body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Submit metered app usage data. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="organizationId">The ID of the customer organization to submit usage for.</param>
+        /// <param name="body">App usage submission detail (optional)</param>
+        /// <returns>ApiResponse of MeteredAppUsageCreate</returns>
+        
+        public ApiResponse< MeteredAppUsageCreate > PostBillingVendorusageOrganizationWithHttpInfo (string organizationId, MeteredAppUsageCreate body = null)
+        { 
+            // verify the required parameter 'organizationId' is set
+            if (organizationId == null)
+                throw new ApiException(400, "Missing required parameter 'organizationId' when calling BillingApi->PostBillingVendorusageOrganization");
+
+            var localVarPath = "/api/v2/billing/vendorusage/organizations/{organizationId}";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (organizationId != null) localVarPathParams.Add("organizationId", this.Configuration.ApiClient.ParameterToString(organizationId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostBillingVendorusageOrganization: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostBillingVendorusageOrganization: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostBillingVendorusageOrganization: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<MeteredAppUsageCreate>(localVarStatusCode,
+                localVarHeaders,
+                (MeteredAppUsageCreate) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(MeteredAppUsageCreate)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Submit metered app usage data. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="organizationId">The ID of the customer organization to submit usage for.</param>
+        /// <param name="body">App usage submission detail (optional)</param>
+        /// <returns>Task of MeteredAppUsageCreate</returns>
+        
+        public async System.Threading.Tasks.Task<MeteredAppUsageCreate> PostBillingVendorusageOrganizationAsync (string organizationId, MeteredAppUsageCreate body = null)
+        {
+             ApiResponse<MeteredAppUsageCreate> localVarResponse = await PostBillingVendorusageOrganizationAsyncWithHttpInfo(organizationId, body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Submit metered app usage data. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="organizationId">The ID of the customer organization to submit usage for.</param>
+        /// <param name="body">App usage submission detail (optional)</param>
+        /// <returns>Task of ApiResponse (MeteredAppUsageCreate)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<MeteredAppUsageCreate>> PostBillingVendorusageOrganizationAsyncWithHttpInfo (string organizationId, MeteredAppUsageCreate body = null)
+        { 
+            // verify the required parameter 'organizationId' is set
+            if (organizationId == null)
+                throw new ApiException(400, "Missing required parameter 'organizationId' when calling BillingApi->PostBillingVendorusageOrganization");
+            
+
+            var localVarPath = "/api/v2/billing/vendorusage/organizations/{organizationId}";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (organizationId != null) localVarPathParams.Add("organizationId", this.Configuration.ApiClient.ParameterToString(organizationId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostBillingVendorusageOrganization: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostBillingVendorusageOrganization: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostBillingVendorusageOrganization: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<MeteredAppUsageCreate>(localVarStatusCode,
+                localVarHeaders,
+                (MeteredAppUsageCreate) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(MeteredAppUsageCreate)),
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }

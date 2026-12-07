@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -56,10 +57,12 @@ namespace PureCloudPlatform.Client.V2.Model
         /// </summary>
         /// <param name="Enabled">The toggle to enable or disable notifications. When enabled, PushNotificationTitle and PushNotificationBody localization keys are required..</param>
         /// <param name="NotificationContentType">The notification content type settings for messenger.</param>
-        public NotificationsSettings(bool? Enabled = null, NotificationContentTypeEnum? NotificationContentType = null)
+        /// <param name="Icon">The icon for the browser notification.</param>
+        public NotificationsSettings(bool? Enabled = null, NotificationContentTypeEnum? NotificationContentType = null, Icon Icon = null)
         {
             this.Enabled = Enabled;
             this.NotificationContentType = NotificationContentType;
+            this.Icon = Icon;
             
         }
         
@@ -75,6 +78,15 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
 
+
+        /// <summary>
+        /// The icon for the browser notification
+        /// </summary>
+        /// <value>The icon for the browser notification</value>
+        [DataMember(Name="icon", EmitDefaultValue=false)]
+        public Icon Icon { get; set; }
+
+
         /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
@@ -86,6 +98,7 @@ namespace PureCloudPlatform.Client.V2.Model
 
             sb.Append("  Enabled: ").Append(Enabled).Append("\n");
             sb.Append("  NotificationContentType: ").Append(NotificationContentType).Append("\n");
+            sb.Append("  Icon: ").Append(Icon).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -135,6 +148,11 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.NotificationContentType == other.NotificationContentType ||
                     this.NotificationContentType != null &&
                     this.NotificationContentType.Equals(other.NotificationContentType)
+                ) &&
+                (
+                    this.Icon == other.Icon ||
+                    this.Icon != null &&
+                    this.Icon.Equals(other.Icon)
                 );
         }
 
@@ -154,6 +172,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.NotificationContentType != null)
                     hash = hash * 59 + this.NotificationContentType.GetHashCode();
+
+                if (this.Icon != null)
+                    hash = hash * 59 + this.Icon.GetHashCode();
 
                 return hash;
             }

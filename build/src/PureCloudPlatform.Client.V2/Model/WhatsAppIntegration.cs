@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -360,6 +361,24 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
         /// <summary>
+        /// The Meta phone number ID associated with this integration (Embedded Signup v4).
+        /// </summary>
+        /// <value>The Meta phone number ID associated with this integration (Embedded Signup v4).</value>
+        [DataMember(Name="phoneNumberId", EmitDefaultValue=false)]
+        public string PhoneNumberId { get; private set; }
+
+
+
+        /// <summary>
+        /// The Meta business portfolio ID associated with this integration (Embedded Signup v4).
+        /// </summary>
+        /// <value>The Meta business portfolio ID associated with this integration (Embedded Signup v4).</value>
+        [DataMember(Name="businessPortfolioId", EmitDefaultValue=false)]
+        public string BusinessPortfolioId { get; private set; }
+
+
+
+        /// <summary>
         /// The URI for this object
         /// </summary>
         /// <value>The URI for this object</value>
@@ -394,6 +413,8 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  CreateStatus: ").Append(CreateStatus).Append("\n");
             sb.Append("  CreateError: ").Append(CreateError).Append("\n");
             sb.Append("  WhatsAppBusinessAccountId: ").Append(WhatsAppBusinessAccountId).Append("\n");
+            sb.Append("  PhoneNumberId: ").Append(PhoneNumberId).Append("\n");
+            sb.Append("  BusinessPortfolioId: ").Append(BusinessPortfolioId).Append("\n");
             sb.Append("  SelfUri: ").Append(SelfUri).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -526,6 +547,16 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.WhatsAppBusinessAccountId.Equals(other.WhatsAppBusinessAccountId)
                 ) &&
                 (
+                    this.PhoneNumberId == other.PhoneNumberId ||
+                    this.PhoneNumberId != null &&
+                    this.PhoneNumberId.Equals(other.PhoneNumberId)
+                ) &&
+                (
+                    this.BusinessPortfolioId == other.BusinessPortfolioId ||
+                    this.BusinessPortfolioId != null &&
+                    this.BusinessPortfolioId.Equals(other.BusinessPortfolioId)
+                ) &&
+                (
                     this.SelfUri == other.SelfUri ||
                     this.SelfUri != null &&
                     this.SelfUri.Equals(other.SelfUri)
@@ -596,6 +627,12 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.WhatsAppBusinessAccountId != null)
                     hash = hash * 59 + this.WhatsAppBusinessAccountId.GetHashCode();
+
+                if (this.PhoneNumberId != null)
+                    hash = hash * 59 + this.PhoneNumberId.GetHashCode();
+
+                if (this.BusinessPortfolioId != null)
+                    hash = hash * 59 + this.BusinessPortfolioId.GetHashCode();
 
                 if (this.SelfUri != null)
                     hash = hash * 59 + this.SelfUri.GetHashCode();

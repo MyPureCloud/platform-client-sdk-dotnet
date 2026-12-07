@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -27,7 +28,7 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ChecklistTransferConfig" /> class.
         /// </summary>
-        /// <param name="Enabled">Whether checklist transfer data is visible to the receiving agent. Defaults to true when not set. (required).</param>
+        /// <param name="Enabled">Whether checklist transfer data is visible to the receiving agent. Defaults to false when not set; newly created Copilots have this enabled by default. (required).</param>
         public ChecklistTransferConfig(bool? Enabled = null)
         {
             this.Enabled = Enabled;
@@ -37,9 +38,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
         /// <summary>
-        /// Whether checklist transfer data is visible to the receiving agent. Defaults to true when not set.
+        /// Whether checklist transfer data is visible to the receiving agent. Defaults to false when not set; newly created Copilots have this enabled by default.
         /// </summary>
-        /// <value>Whether checklist transfer data is visible to the receiving agent. Defaults to true when not set.</value>
+        /// <value>Whether checklist transfer data is visible to the receiving agent. Defaults to false when not set; newly created Copilots have this enabled by default.</value>
         [DataMember(Name="enabled", EmitDefaultValue=false)]
         public bool? Enabled { get; set; }
 

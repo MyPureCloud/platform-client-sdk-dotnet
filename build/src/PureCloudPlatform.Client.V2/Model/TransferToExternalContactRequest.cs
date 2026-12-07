@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -107,12 +108,14 @@ namespace PureCloudPlatform.Client.V2.Model
         /// </summary>
         /// <param name="TransferType">The type of transfer to perform. Attended, where the initiating agent maintains ownership of the conversation until the intended recipient accepts the transfer, or Unattended, where the initiating agent immediately disconnects. Default is Unattended..</param>
         /// <param name="KeepInternalMessageAlive">If true, the digital internal message will NOT be terminated..</param>
+        /// <param name="AgentIndicatedAddress">The agent indicated address of the transfer initiator. May override the address depending on trunk address priority. Only available for call conversations..</param>
         /// <param name="ContactId">The external contact id. (required).</param>
         /// <param name="PhoneType">The external contact phone type. (required).</param>
-        public TransferToExternalContactRequest(TransferTypeEnum? TransferType = null, bool? KeepInternalMessageAlive = null, string ContactId = null, PhoneTypeEnum? PhoneType = null)
+        public TransferToExternalContactRequest(TransferTypeEnum? TransferType = null, bool? KeepInternalMessageAlive = null, string AgentIndicatedAddress = null, string ContactId = null, PhoneTypeEnum? PhoneType = null)
         {
             this.TransferType = TransferType;
             this.KeepInternalMessageAlive = KeepInternalMessageAlive;
+            this.AgentIndicatedAddress = AgentIndicatedAddress;
             this.ContactId = ContactId;
             this.PhoneType = PhoneType;
             
@@ -128,6 +131,15 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <value>If true, the digital internal message will NOT be terminated.</value>
         [DataMember(Name="keepInternalMessageAlive", EmitDefaultValue=false)]
         public bool? KeepInternalMessageAlive { get; set; }
+
+
+
+        /// <summary>
+        /// The agent indicated address of the transfer initiator. May override the address depending on trunk address priority. Only available for call conversations.
+        /// </summary>
+        /// <value>The agent indicated address of the transfer initiator. May override the address depending on trunk address priority. Only available for call conversations.</value>
+        [DataMember(Name="agentIndicatedAddress", EmitDefaultValue=false)]
+        public string AgentIndicatedAddress { get; set; }
 
 
 
@@ -152,6 +164,7 @@ namespace PureCloudPlatform.Client.V2.Model
 
             sb.Append("  TransferType: ").Append(TransferType).Append("\n");
             sb.Append("  KeepInternalMessageAlive: ").Append(KeepInternalMessageAlive).Append("\n");
+            sb.Append("  AgentIndicatedAddress: ").Append(AgentIndicatedAddress).Append("\n");
             sb.Append("  ContactId: ").Append(ContactId).Append("\n");
             sb.Append("  PhoneType: ").Append(PhoneType).Append("\n");
             sb.Append("}\n");
@@ -205,6 +218,11 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.KeepInternalMessageAlive.Equals(other.KeepInternalMessageAlive)
                 ) &&
                 (
+                    this.AgentIndicatedAddress == other.AgentIndicatedAddress ||
+                    this.AgentIndicatedAddress != null &&
+                    this.AgentIndicatedAddress.Equals(other.AgentIndicatedAddress)
+                ) &&
+                (
                     this.ContactId == other.ContactId ||
                     this.ContactId != null &&
                     this.ContactId.Equals(other.ContactId)
@@ -232,6 +250,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.KeepInternalMessageAlive != null)
                     hash = hash * 59 + this.KeepInternalMessageAlive.GetHashCode();
+
+                if (this.AgentIndicatedAddress != null)
+                    hash = hash * 59 + this.AgentIndicatedAddress.GetHashCode();
 
                 if (this.ContactId != null)
                     hash = hash * 59 + this.ContactId.GetHashCode();

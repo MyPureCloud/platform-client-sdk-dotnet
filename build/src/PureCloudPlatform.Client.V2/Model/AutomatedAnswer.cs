@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -19,6 +20,63 @@ namespace PureCloudPlatform.Client.V2.Model
     public partial class AutomatedAnswer :  IEquatable<AutomatedAnswer>
     {
         /// <summary>
+        /// Answer type automatically selected by the system
+        /// </summary>
+        /// <value>Answer type automatically selected by the system</value>
+        [JsonConverter(typeof(UpgradeSdkEnumConverter))]
+        public enum TypeEnum
+        {
+            /// <summary>
+            /// Your SDK version is out of date and an unknown enum value was encountered. 
+            /// Please upgrade the SDK using the command "Upgrade-Package PureCloudApiSdk" 
+            /// in the Package Manager Console
+            /// </summary>
+            [EnumMember(Value = "OUTDATED_SDK_VERSION")]
+            OutdatedSdkVersion,
+            
+            /// <summary>
+            /// Enum Highestscoring for "HighestScoring"
+            /// </summary>
+            [EnumMember(Value = "HighestScoring")]
+            Highestscoring,
+            
+            /// <summary>
+            /// Enum Notapplicable for "NotApplicable"
+            /// </summary>
+            [EnumMember(Value = "NotApplicable")]
+            Notapplicable,
+            
+            /// <summary>
+            /// Enum Aiscoring for "AiScoring"
+            /// </summary>
+            [EnumMember(Value = "AiScoring")]
+            Aiscoring,
+            
+            /// <summary>
+            /// Enum Evaluationassistance for "EvaluationAssistance"
+            /// </summary>
+            [EnumMember(Value = "EvaluationAssistance")]
+            Evaluationassistance,
+            
+            /// <summary>
+            /// Enum Lowestscoring for "LowestScoring"
+            /// </summary>
+            [EnumMember(Value = "LowestScoring")]
+            Lowestscoring,
+            
+            /// <summary>
+            /// Enum Userdefined for "UserDefined"
+            /// </summary>
+            [EnumMember(Value = "UserDefined")]
+            Userdefined
+        }
+        /// <summary>
+        /// Answer type automatically selected by the system
+        /// </summary>
+        /// <value>Answer type automatically selected by the system</value>
+        [DataMember(Name="type", EmitDefaultValue=false)]
+        public TypeEnum? Type { get; private set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="AutomatedAnswer" /> class.
         /// </summary>
         public AutomatedAnswer()
@@ -26,6 +84,17 @@ namespace PureCloudPlatform.Client.V2.Model
             
         }
         
+
+
+        /// <summary>
+        /// Answer ID automatically selected by the system
+        /// </summary>
+        /// <value>Answer ID automatically selected by the system</value>
+        [DataMember(Name="answerId", EmitDefaultValue=false)]
+        public string AnswerId { get; private set; }
+
+
+
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -36,6 +105,8 @@ namespace PureCloudPlatform.Client.V2.Model
             var sb = new StringBuilder();
             sb.Append("class AutomatedAnswer {\n");
 
+            sb.Append("  AnswerId: ").Append(AnswerId).Append("\n");
+            sb.Append("  Type: ").Append(Type).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -75,7 +146,17 @@ namespace PureCloudPlatform.Client.V2.Model
             if (other == null)
                 return false;
 
-            return true && false;
+            return true &&
+                (
+                    this.AnswerId == other.AnswerId ||
+                    this.AnswerId != null &&
+                    this.AnswerId.Equals(other.AnswerId)
+                ) &&
+                (
+                    this.Type == other.Type ||
+                    this.Type != null &&
+                    this.Type.Equals(other.Type)
+                );
         }
 
         /// <summary>
@@ -89,6 +170,12 @@ namespace PureCloudPlatform.Client.V2.Model
             {
                 int hash = 41;
                 // Suitable nullity checks etc, of course :)
+                if (this.AnswerId != null)
+                    hash = hash * 59 + this.AnswerId.GetHashCode();
+
+                if (this.Type != null)
+                    hash = hash * 59 + this.Type.GetHashCode();
+
                 return hash;
             }
         }

@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -611,6 +612,15 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
         /// <summary>
+        /// Indicates whether the evaluation was submitted by a system
+        /// </summary>
+        /// <value>Indicates whether the evaluation was submitted by a system</value>
+        [DataMember(Name="systemSubmitted", EmitDefaultValue=false)]
+        public bool? SystemSubmitted { get; private set; }
+
+
+
+        /// <summary>
         /// The URI for this object
         /// </summary>
         /// <value>The URI for this object</value>
@@ -669,6 +679,7 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  EvaluationContextId: ").Append(EvaluationContextId).Append("\n");
             sb.Append("  RetractedEvaluation: ").Append(RetractedEvaluation).Append("\n");
             sb.Append("  AiScoring: ").Append(AiScoring).Append("\n");
+            sb.Append("  SystemSubmitted: ").Append(SystemSubmitted).Append("\n");
             sb.Append("  SelfUri: ").Append(SelfUri).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -921,6 +932,11 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.AiScoring.Equals(other.AiScoring)
                 ) &&
                 (
+                    this.SystemSubmitted == other.SystemSubmitted ||
+                    this.SystemSubmitted != null &&
+                    this.SystemSubmitted.Equals(other.SystemSubmitted)
+                ) &&
+                (
                     this.SelfUri == other.SelfUri ||
                     this.SelfUri != null &&
                     this.SelfUri.Equals(other.SelfUri)
@@ -1063,6 +1079,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.AiScoring != null)
                     hash = hash * 59 + this.AiScoring.GetHashCode();
+
+                if (this.SystemSubmitted != null)
+                    hash = hash * 59 + this.SystemSubmitted.GetHashCode();
 
                 if (this.SelfUri != null)
                     hash = hash * 59 + this.SelfUri.GetHashCode();

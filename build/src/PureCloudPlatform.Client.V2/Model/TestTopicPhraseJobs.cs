@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -105,14 +106,18 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="CreatedBy">CreatedBy.</param>
         /// <param name="DateCreated">Date time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss[.mmm]Z.</param>
         /// <param name="DateModified">Date time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss[.mmm]Z.</param>
+        /// <param name="ProcessedTranscriptsCount">Total count of transcripts processed. 0 until the job is completed.</param>
+        /// <param name="MatchedTranscriptsCount">Count of transcripts that matched the phrase. 0 until the job is completed.</param>
         /// <param name="Action">Action.</param>
         /// <param name="EntityType">EntityType.</param>
-        public TestTopicPhraseJobs(StateEnum? State = null, AddressableEntityRef CreatedBy = null, DateTime? DateCreated = null, DateTime? DateModified = null, string Action = null, EntityTypeEnum? EntityType = null)
+        public TestTopicPhraseJobs(StateEnum? State = null, AddressableEntityRef CreatedBy = null, DateTime? DateCreated = null, DateTime? DateModified = null, int? ProcessedTranscriptsCount = null, int? MatchedTranscriptsCount = null, string Action = null, EntityTypeEnum? EntityType = null)
         {
             this.State = State;
             this.CreatedBy = CreatedBy;
             this.DateCreated = DateCreated;
             this.DateModified = DateModified;
+            this.ProcessedTranscriptsCount = ProcessedTranscriptsCount;
+            this.MatchedTranscriptsCount = MatchedTranscriptsCount;
             this.Action = Action;
             this.EntityType = EntityType;
             
@@ -158,6 +163,24 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
         /// <summary>
+        /// Total count of transcripts processed. 0 until the job is completed
+        /// </summary>
+        /// <value>Total count of transcripts processed. 0 until the job is completed</value>
+        [DataMember(Name="processedTranscriptsCount", EmitDefaultValue=false)]
+        public int? ProcessedTranscriptsCount { get; set; }
+
+
+
+        /// <summary>
+        /// Count of transcripts that matched the phrase. 0 until the job is completed
+        /// </summary>
+        /// <value>Count of transcripts that matched the phrase. 0 until the job is completed</value>
+        [DataMember(Name="matchedTranscriptsCount", EmitDefaultValue=false)]
+        public int? MatchedTranscriptsCount { get; set; }
+
+
+
+        /// <summary>
         /// Gets or Sets Action
         /// </summary>
         [DataMember(Name="action", EmitDefaultValue=false)]
@@ -189,6 +212,8 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  CreatedBy: ").Append(CreatedBy).Append("\n");
             sb.Append("  DateCreated: ").Append(DateCreated).Append("\n");
             sb.Append("  DateModified: ").Append(DateModified).Append("\n");
+            sb.Append("  ProcessedTranscriptsCount: ").Append(ProcessedTranscriptsCount).Append("\n");
+            sb.Append("  MatchedTranscriptsCount: ").Append(MatchedTranscriptsCount).Append("\n");
             sb.Append("  Action: ").Append(Action).Append("\n");
             sb.Append("  EntityType: ").Append(EntityType).Append("\n");
             sb.Append("  SelfUri: ").Append(SelfUri).Append("\n");
@@ -258,6 +283,16 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.DateModified.Equals(other.DateModified)
                 ) &&
                 (
+                    this.ProcessedTranscriptsCount == other.ProcessedTranscriptsCount ||
+                    this.ProcessedTranscriptsCount != null &&
+                    this.ProcessedTranscriptsCount.Equals(other.ProcessedTranscriptsCount)
+                ) &&
+                (
+                    this.MatchedTranscriptsCount == other.MatchedTranscriptsCount ||
+                    this.MatchedTranscriptsCount != null &&
+                    this.MatchedTranscriptsCount.Equals(other.MatchedTranscriptsCount)
+                ) &&
+                (
                     this.Action == other.Action ||
                     this.Action != null &&
                     this.Action.Equals(other.Action)
@@ -299,6 +334,12 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.DateModified != null)
                     hash = hash * 59 + this.DateModified.GetHashCode();
+
+                if (this.ProcessedTranscriptsCount != null)
+                    hash = hash * 59 + this.ProcessedTranscriptsCount.GetHashCode();
+
+                if (this.MatchedTranscriptsCount != null)
+                    hash = hash * 59 + this.MatchedTranscriptsCount.GetHashCode();
 
                 if (this.Action != null)
                     hash = hash * 59 + this.Action.GetHashCode();

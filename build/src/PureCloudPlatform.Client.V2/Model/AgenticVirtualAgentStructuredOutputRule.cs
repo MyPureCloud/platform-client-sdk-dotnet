@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -16,7 +17,7 @@ namespace PureCloudPlatform.Client.V2.Model
     /// AgenticVirtualAgentStructuredOutputRule
     /// </summary>
     [DataContract]
-    public partial class AgenticVirtualAgentStructuredOutputRule :  IEquatable<AgenticVirtualAgentStructuredOutputRule>
+    public partial class AgenticVirtualAgentStructuredOutputRule : AgenticVirtualAgentStructuredOutputCondition, IEquatable<AgenticVirtualAgentStructuredOutputRule>
     {
         /// <summary>
         /// Operator to apply to the value at the mapped path.
@@ -141,6 +142,7 @@ namespace PureCloudPlatform.Client.V2.Model
         /// </summary>
         [JsonConstructorAttribute]
         protected AgenticVirtualAgentStructuredOutputRule() { }
+
         /// <summary>
         /// Initializes a new instance of the <see cref="AgenticVirtualAgentStructuredOutputRule" /> class.
         /// </summary>
@@ -155,19 +157,12 @@ namespace PureCloudPlatform.Client.V2.Model
             
         }
         
-
-
         /// <summary>
         /// Path into the tool output type this rule applies to. Each element is a field name (string) or an array index (integer).
         /// </summary>
         /// <value>Path into the tool output type this rule applies to. Each element is a field name (string) or an array index (integer).</value>
         [DataMember(Name="mapping", EmitDefaultValue=false)]
         public List<Object> Mapping { get; set; }
-
-
-
-
-
         /// <summary>
         /// Value to compare against. May be a string, integer, number, boolean, or null. Not required for &#39;IsNull&#39;, &#39;IsNotNull&#39;, &#39;IsEmpty&#39;, or &#39;IsNotEmpty&#39; operators.
         /// </summary>
@@ -175,6 +170,16 @@ namespace PureCloudPlatform.Client.V2.Model
         [DataMember(Name="value", EmitDefaultValue=false)]
         public Object Value { get; set; }
 
+        public static bool matchesJsonData(JObject jsonObject) {
+            // Generated matching logic.
+            //
+            // Ideally use required/distinguishing properties from
+            // AgenticVirtualAgentStructuredOutputRule's OpenAPI schema.
+            if (jsonObject.Property("mapping") != null && jsonObject.Property("operator") != null) {
+                return true;
+            }
+            return false;
+        }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -256,15 +261,19 @@ namespace PureCloudPlatform.Client.V2.Model
             {
                 int hash = 41;
                 // Suitable nullity checks etc, of course :)
+                
                 if (this.Mapping != null)
                     hash = hash * 59 + this.Mapping.GetHashCode();
 
+                
                 if (this.Operator != null)
                     hash = hash * 59 + this.Operator.GetHashCode();
 
+                
                 if (this.Value != null)
                     hash = hash * 59 + this.Value.GetHashCode();
 
+                
                 return hash;
             }
         }

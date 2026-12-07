@@ -262,4 +262,4 @@ namespace Example
 [**EventQueryResponse**](EventQueryResponse)
 
 
-_PureCloudPlatform.Client.V2 277.0.0_
+_PureCloudPlatform.Client.V2 278.0.0_

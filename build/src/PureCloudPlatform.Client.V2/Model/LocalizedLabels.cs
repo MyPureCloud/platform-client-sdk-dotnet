@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -61,7 +62,19 @@ namespace PureCloudPlatform.Client.V2.Model
             /// Enum Messengerlauncherbuttontext for "MessengerLauncherButtonText"
             /// </summary>
             [EnumMember(Value = "MessengerLauncherButtonText")]
-            Messengerlauncherbuttontext
+            Messengerlauncherbuttontext,
+            
+            /// <summary>
+            /// Enum Videorecordingconsentdisclaimer for "VideoRecordingConsentDisclaimer"
+            /// </summary>
+            [EnumMember(Value = "VideoRecordingConsentDisclaimer")]
+            Videorecordingconsentdisclaimer,
+            
+            /// <summary>
+            /// Enum Videorecordingconsentacceptance for "VideoRecordingConsentAcceptance"
+            /// </summary>
+            [EnumMember(Value = "VideoRecordingConsentAcceptance")]
+            Videorecordingconsentacceptance
         }
         /// <summary>
         /// Contains localized label key used in messenger homescreen and push notification. PushNotificationTitle and PushNotificationBody keys are required when notifications are enabled.

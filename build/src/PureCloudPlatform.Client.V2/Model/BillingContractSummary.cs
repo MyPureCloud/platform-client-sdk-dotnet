@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -57,6 +58,7 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="ExternalNumber">Unique external number..</param>
         /// <param name="Status">The status of the contract..</param>
         /// <param name="CommercialModel">The type of commercial model..</param>
+        /// <param name="BillingFrequency">How the contract is billed. Values include Monthly Pre-pay, Annual Pre-pay and Monthly in Arrears..</param>
         /// <param name="PurchaseOrderNumbers">List of po numbers periods for this contract..</param>
         /// <param name="BillToCustomer">The bill to customer..</param>
         /// <param name="SoldToCustomer">The sold to customer..</param>
@@ -67,11 +69,12 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="DateRampEnd">the date when the first revenue or quantity in a ramped deal ends. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd.</param>
         /// <param name="BillingPeriods">List of billing periods for the contract..</param>
         /// <param name="Organizations">Organizations associated with the contract, deduplicated from plan associations..</param>
-        public BillingContractSummary(string ExternalNumber = null, StatusEnum? Status = null, string CommercialModel = null, List<string> PurchaseOrderNumbers = null, Customer BillToCustomer = null, Customer SoldToCustomer = null, Customer EndCustomer = null, String DateStart = null, String DateEnd = null, String DateRampStart = null, String DateRampEnd = null, List<BillingContractPeriod> BillingPeriods = null, List<NamedEntity> Organizations = null)
+        public BillingContractSummary(string ExternalNumber = null, StatusEnum? Status = null, string CommercialModel = null, string BillingFrequency = null, List<string> PurchaseOrderNumbers = null, Customer BillToCustomer = null, Customer SoldToCustomer = null, Customer EndCustomer = null, String DateStart = null, String DateEnd = null, String DateRampStart = null, String DateRampEnd = null, List<BillingContractPeriod> BillingPeriods = null, List<NamedEntity> Organizations = null)
         {
             this.ExternalNumber = ExternalNumber;
             this.Status = Status;
             this.CommercialModel = CommercialModel;
+            this.BillingFrequency = BillingFrequency;
             this.PurchaseOrderNumbers = PurchaseOrderNumbers;
             this.BillToCustomer = BillToCustomer;
             this.SoldToCustomer = SoldToCustomer;
@@ -113,6 +116,15 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <value>The type of commercial model.</value>
         [DataMember(Name="commercialModel", EmitDefaultValue=false)]
         public string CommercialModel { get; set; }
+
+
+
+        /// <summary>
+        /// How the contract is billed. Values include Monthly Pre-pay, Annual Pre-pay and Monthly in Arrears.
+        /// </summary>
+        /// <value>How the contract is billed. Values include Monthly Pre-pay, Annual Pre-pay and Monthly in Arrears.</value>
+        [DataMember(Name="billingFrequency", EmitDefaultValue=false)]
+        public string BillingFrequency { get; set; }
 
 
 
@@ -218,6 +230,7 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  ExternalNumber: ").Append(ExternalNumber).Append("\n");
             sb.Append("  Status: ").Append(Status).Append("\n");
             sb.Append("  CommercialModel: ").Append(CommercialModel).Append("\n");
+            sb.Append("  BillingFrequency: ").Append(BillingFrequency).Append("\n");
             sb.Append("  PurchaseOrderNumbers: ").Append(PurchaseOrderNumbers).Append("\n");
             sb.Append("  BillToCustomer: ").Append(BillToCustomer).Append("\n");
             sb.Append("  SoldToCustomer: ").Append(SoldToCustomer).Append("\n");
@@ -287,6 +300,11 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.CommercialModel == other.CommercialModel ||
                     this.CommercialModel != null &&
                     this.CommercialModel.Equals(other.CommercialModel)
+                ) &&
+                (
+                    this.BillingFrequency == other.BillingFrequency ||
+                    this.BillingFrequency != null &&
+                    this.BillingFrequency.Equals(other.BillingFrequency)
                 ) &&
                 (
                     this.PurchaseOrderNumbers == other.PurchaseOrderNumbers ||
@@ -362,6 +380,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.CommercialModel != null)
                     hash = hash * 59 + this.CommercialModel.GetHashCode();
+
+                if (this.BillingFrequency != null)
+                    hash = hash * 59 + this.BillingFrequency.GetHashCode();
 
                 if (this.PurchaseOrderNumbers != null)
                     hash = hash * 59 + this.PurchaseOrderNumbers.GetHashCode();

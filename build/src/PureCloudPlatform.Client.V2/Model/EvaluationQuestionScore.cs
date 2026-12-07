@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -133,6 +134,15 @@ namespace PureCloudPlatform.Client.V2.Model
         public List<EvaluationQuestionScore> MultipleSelectQuestionOptionScores { get; set; }
 
 
+
+        /// <summary>
+        /// Automated answer selected by the system
+        /// </summary>
+        /// <value>Automated answer selected by the system</value>
+        [DataMember(Name="automatedAnswer", EmitDefaultValue=false)]
+        public AutomatedAnswer AutomatedAnswer { get; private set; }
+
+
         /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
@@ -152,6 +162,7 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  Comments: ").Append(Comments).Append("\n");
             sb.Append("  AiAnswer: ").Append(AiAnswer).Append("\n");
             sb.Append("  MultipleSelectQuestionOptionScores: ").Append(MultipleSelectQuestionOptionScores).Append("\n");
+            sb.Append("  AutomatedAnswer: ").Append(AutomatedAnswer).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -241,6 +252,11 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.MultipleSelectQuestionOptionScores == other.MultipleSelectQuestionOptionScores ||
                     this.MultipleSelectQuestionOptionScores != null &&
                     this.MultipleSelectQuestionOptionScores.SequenceEqual(other.MultipleSelectQuestionOptionScores)
+                ) &&
+                (
+                    this.AutomatedAnswer == other.AutomatedAnswer ||
+                    this.AutomatedAnswer != null &&
+                    this.AutomatedAnswer.Equals(other.AutomatedAnswer)
                 );
         }
 
@@ -284,6 +300,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.MultipleSelectQuestionOptionScores != null)
                     hash = hash * 59 + this.MultipleSelectQuestionOptionScores.GetHashCode();
+
+                if (this.AutomatedAnswer != null)
+                    hash = hash * 59 + this.AutomatedAnswer.GetHashCode();
 
                 return hash;
             }

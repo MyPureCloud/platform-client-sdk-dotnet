@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -46,11 +47,44 @@ namespace PureCloudPlatform.Client.V2.Model
             Off
         }
         /// <summary>
+        /// The type of the evaluation form.
+        /// </summary>
+        /// <value>The type of the evaluation form.</value>
+        [JsonConverter(typeof(UpgradeSdkEnumConverter))]
+        public enum EvaluationFormTypeEnum
+        {
+            /// <summary>
+            /// Your SDK version is out of date and an unknown enum value was encountered. 
+            /// Please upgrade the SDK using the command "Upgrade-Package PureCloudApiSdk" 
+            /// in the Package Manager Console
+            /// </summary>
+            [EnumMember(Value = "OUTDATED_SDK_VERSION")]
+            OutdatedSdkVersion,
+            
+            /// <summary>
+            /// Enum Traditional for "Traditional"
+            /// </summary>
+            [EnumMember(Value = "Traditional")]
+            Traditional,
+            
+            /// <summary>
+            /// Enum Automated for "Automated"
+            /// </summary>
+            [EnumMember(Value = "Automated")]
+            Automated
+        }
+        /// <summary>
         /// Mode for evaluation form weight
         /// </summary>
         /// <value>Mode for evaluation form weight</value>
         [DataMember(Name="weightMode", EmitDefaultValue=false)]
         public WeightModeEnum? WeightMode { get; set; }
+        /// <summary>
+        /// The type of the evaluation form.
+        /// </summary>
+        /// <value>The type of the evaluation form.</value>
+        [DataMember(Name="evaluationFormType", EmitDefaultValue=false)]
+        public EvaluationFormTypeEnum? EvaluationFormType { get; set; }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="EvaluationFormResponse" /> class.
@@ -70,8 +104,9 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="EvaluationSettings">Settings for evaluations associated with this form.</param>
         /// <param name="PublishedVersions">A list of the published versions of this form. Not populated by default, its availability depends on the endpoint. Use the &#39;expand&#x3D;publishHistory&#39; query parameter to retrieve this data where applicable (refer to the endpoint description to see if it is applicable)..</param>
         /// <param name="LatestVersionFormName">The name of the form&#39;s most recently published version.</param>
+        /// <param name="EvaluationFormType">The type of the evaluation form..</param>
         /// <param name="Dialect">The language dialect for this evaluation form. Supported dialects: ar, cs, da, de, en-US, es, fi, fr, fr-CA, he, hi, it, ja, ko, nl, no, pl, pt-BR, pt-PT, ru, sv, th, tr, uk, zh-CN, zh-TW.</param>
-        public EvaluationFormResponse(string Name = null, WritableStarrableDivision Division = null, DateTime? ModifiedDate = null, bool? Published = null, string ContextId = null, List<EvaluationQuestionGroup> QuestionGroups = null, WeightModeEnum? WeightMode = null, EvaluationSettings EvaluationSettings = null, DomainEntityListingEvaluationForm PublishedVersions = null, string LatestVersionFormName = null, string Dialect = null)
+        public EvaluationFormResponse(string Name = null, WritableStarrableDivision Division = null, DateTime? ModifiedDate = null, bool? Published = null, string ContextId = null, List<EvaluationQuestionGroup> QuestionGroups = null, WeightModeEnum? WeightMode = null, EvaluationSettings EvaluationSettings = null, DomainEntityListingEvaluationForm PublishedVersions = null, string LatestVersionFormName = null, EvaluationFormTypeEnum? EvaluationFormType = null, string Dialect = null)
         {
             this.Name = Name;
             this.Division = Division;
@@ -83,6 +118,7 @@ namespace PureCloudPlatform.Client.V2.Model
             this.EvaluationSettings = EvaluationSettings;
             this.PublishedVersions = PublishedVersions;
             this.LatestVersionFormName = LatestVersionFormName;
+            this.EvaluationFormType = EvaluationFormType;
             this.Dialect = Dialect;
             
         }
@@ -188,6 +224,8 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
 
+
+
         /// <summary>
         /// The language dialect for this evaluation form. Supported dialects: ar, cs, da, de, en-US, es, fi, fr, fr-CA, he, hi, it, ja, ko, nl, no, pl, pt-BR, pt-PT, ru, sv, th, tr, uk, zh-CN, zh-TW
         /// </summary>
@@ -226,6 +264,7 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  PublishedVersions: ").Append(PublishedVersions).Append("\n");
             sb.Append("  LatestVersionFormName: ").Append(LatestVersionFormName).Append("\n");
             sb.Append("  AiScoring: ").Append(AiScoring).Append("\n");
+            sb.Append("  EvaluationFormType: ").Append(EvaluationFormType).Append("\n");
             sb.Append("  Dialect: ").Append(Dialect).Append("\n");
             sb.Append("  SelfUri: ").Append(SelfUri).Append("\n");
             sb.Append("}\n");
@@ -329,6 +368,11 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.AiScoring.Equals(other.AiScoring)
                 ) &&
                 (
+                    this.EvaluationFormType == other.EvaluationFormType ||
+                    this.EvaluationFormType != null &&
+                    this.EvaluationFormType.Equals(other.EvaluationFormType)
+                ) &&
+                (
                     this.Dialect == other.Dialect ||
                     this.Dialect != null &&
                     this.Dialect.Equals(other.Dialect)
@@ -386,6 +430,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.AiScoring != null)
                     hash = hash * 59 + this.AiScoring.GetHashCode();
+
+                if (this.EvaluationFormType != null)
+                    hash = hash * 59 + this.EvaluationFormType.GetHashCode();
 
                 if (this.Dialect != null)
                     hash = hash * 59 + this.Dialect.GetHashCode();

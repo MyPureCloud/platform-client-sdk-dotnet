@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -64,12 +65,14 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="Conversation">The id of the conversation that triggered the alert.  Only used for alerts based on instance-based conversation metrics..</param>
         /// <param name="MetricType">The metric type that is monitored. (required).</param>
         /// <param name="EntitiesAreTeamMembers">Flag that indicated whether or not the alert is for a rule with a condition for all members of a team. (required).</param>
-        public AlertSummary(List<AlertSummaryEntity> Entities = null, AddressableEntityRef Conversation = null, MetricTypeEnum? MetricType = null, bool? EntitiesAreTeamMembers = null)
+        /// <param name="AnomalyEvent">A summary of the Anomaly event that triggered the alert..</param>
+        public AlertSummary(List<AlertSummaryEntity> Entities = null, AddressableEntityRef Conversation = null, MetricTypeEnum? MetricType = null, bool? EntitiesAreTeamMembers = null, AnomalyEventSummary AnomalyEvent = null)
         {
             this.Entities = Entities;
             this.Conversation = Conversation;
             this.MetricType = MetricType;
             this.EntitiesAreTeamMembers = EntitiesAreTeamMembers;
+            this.AnomalyEvent = AnomalyEvent;
             
         }
         
@@ -103,6 +106,15 @@ namespace PureCloudPlatform.Client.V2.Model
         public bool? EntitiesAreTeamMembers { get; set; }
 
 
+
+        /// <summary>
+        /// A summary of the Anomaly event that triggered the alert.
+        /// </summary>
+        /// <value>A summary of the Anomaly event that triggered the alert.</value>
+        [DataMember(Name="anomalyEvent", EmitDefaultValue=false)]
+        public AnomalyEventSummary AnomalyEvent { get; set; }
+
+
         /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
@@ -116,6 +128,7 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  Conversation: ").Append(Conversation).Append("\n");
             sb.Append("  MetricType: ").Append(MetricType).Append("\n");
             sb.Append("  EntitiesAreTeamMembers: ").Append(EntitiesAreTeamMembers).Append("\n");
+            sb.Append("  AnomalyEvent: ").Append(AnomalyEvent).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -175,6 +188,11 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.EntitiesAreTeamMembers == other.EntitiesAreTeamMembers ||
                     this.EntitiesAreTeamMembers != null &&
                     this.EntitiesAreTeamMembers.Equals(other.EntitiesAreTeamMembers)
+                ) &&
+                (
+                    this.AnomalyEvent == other.AnomalyEvent ||
+                    this.AnomalyEvent != null &&
+                    this.AnomalyEvent.Equals(other.AnomalyEvent)
                 );
         }
 
@@ -200,6 +218,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.EntitiesAreTeamMembers != null)
                     hash = hash * 59 + this.EntitiesAreTeamMembers.GetHashCode();
+
+                if (this.AnomalyEvent != null)
+                    hash = hash * 59 + this.AnomalyEvent.GetHashCode();
 
                 return hash;
             }

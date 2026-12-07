@@ -8,90 +8,79 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
 {
     /// <summary>
     /// A structured tool-output condition.
+    /// AgenticVirtualAgentStructuredOutputCondition is an interface (abstract class). It is one of the following class variants, which implement this interface: AgenticVirtualAgentStructuredOutputRule, AgenticVirtualAgentStructuredOutputConditionGroup, or AgenticVirtualAgentStructuredOutputConditionOutdatedSdkVersion.
+    /// AgenticVirtualAgentStructuredOutputConditionOutdatedSdkVersion is used to prevent deserialization errors - e.g. outdated SDK version: a new class variant has been introduced in the Platform API (compared to the version of the Platform API used to build this version of the SDK).
     /// </summary>
-    [DataContract]
-    public partial class AgenticVirtualAgentStructuredOutputCondition :  IEquatable<AgenticVirtualAgentStructuredOutputCondition>
+    public interface AgenticVirtualAgentStructuredOutputCondition
     {
-        /// <summary>
-        /// Initializes a new instance of the <see cref="AgenticVirtualAgentStructuredOutputCondition" /> class.
-        /// </summary>
-        public AgenticVirtualAgentStructuredOutputCondition()
-        {
-            
-        }
-        
+    }
 
-        /// <summary>
-        /// Returns the string presentation of the object
-        /// </summary>
-        /// <returns>String presentation of the object</returns>
-        public override string ToString()
+    public class AgenticVirtualAgentStructuredOutputConditionConverter : JsonConverter
+    {
+        public override bool CanConvert(Type objectType)
         {
-            var sb = new StringBuilder();
-            sb.Append("class AgenticVirtualAgentStructuredOutputCondition {\n");
-
-            sb.Append("}\n");
-            return sb.ToString();
+            return objectType == typeof(AgenticVirtualAgentStructuredOutputCondition);
         }
-  
-        /// <summary>
-        /// Returns the JSON string presentation of the object
-        /// </summary>
-        /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+
+        public override object ReadJson(
+            JsonReader reader,
+            Type objectType,
+            object existingValue,
+            JsonSerializer serializer)
         {
-            return JsonConvert.SerializeObject(this, new JsonSerializerSettings
+            if (reader.TokenType == JsonToken.Null)
             {
-                MetadataPropertyHandling = MetadataPropertyHandling.Ignore,
-                Formatting = Formatting.Indented
-            });
-        }
-
-        /// <summary>
-        /// Returns true if objects are equal
-        /// </summary>
-        /// <param name="obj">Object to be compared</param>
-        /// <returns>Boolean</returns>
-        public override bool Equals(object obj)
-        {
-            // credit: http://stackoverflow.com/a/10454552/677735
-            return this.Equals(obj as AgenticVirtualAgentStructuredOutputCondition);
-        }
-
-        /// <summary>
-        /// Returns true if AgenticVirtualAgentStructuredOutputCondition instances are equal
-        /// </summary>
-        /// <param name="other">Instance of AgenticVirtualAgentStructuredOutputCondition to be compared</param>
-        /// <returns>Boolean</returns>
-        public bool Equals(AgenticVirtualAgentStructuredOutputCondition other)
-        {
-            // credit: http://stackoverflow.com/a/10454552/677735
-            if (other == null)
-                return false;
-
-            return true && false;
-        }
-
-        /// <summary>
-        /// Gets the hash code
-        /// </summary>
-        /// <returns>Hash code</returns>
-        public override int GetHashCode()
-        {
-            // credit: http://stackoverflow.com/a/263416/677735
-            unchecked // Overflow is fine, just wrap
-            {
-                int hash = 41;
-                // Suitable nullity checks etc, of course :)
-                return hash;
+                return null;
             }
+
+            JObject jsonObject = JObject.Load(reader);
+
+            int countMatch = 0;
+
+            bool isAgenticVirtualAgentStructuredOutputRuleMatch = AgenticVirtualAgentStructuredOutputRule.matchesJsonData(jsonObject);
+            if (isAgenticVirtualAgentStructuredOutputRuleMatch) countMatch++;
+            bool isAgenticVirtualAgentStructuredOutputConditionGroupMatch = AgenticVirtualAgentStructuredOutputConditionGroup.matchesJsonData(jsonObject);
+            if (isAgenticVirtualAgentStructuredOutputConditionGroupMatch) countMatch++;
+
+            // Defaults to default
+            // countMatch == 0 - Value does not match any oneOf alternative
+            // countMatch > 1 - Value matches more than one oneOf alternative
+
+            if (countMatch == 0) {
+                return jsonObject.ToObject<AgenticVirtualAgentStructuredOutputConditionOutdatedSdkVersion>(serializer);
+            }
+
+            if (countMatch > 1) {
+                return jsonObject.ToObject<AgenticVirtualAgentStructuredOutputConditionOutdatedSdkVersion>(serializer);
+            }
+
+            if (isAgenticVirtualAgentStructuredOutputRuleMatch) {
+                return jsonObject.ToObject<AgenticVirtualAgentStructuredOutputRule>(serializer);
+            }
+            if (isAgenticVirtualAgentStructuredOutputConditionGroupMatch) {
+                return jsonObject.ToObject<AgenticVirtualAgentStructuredOutputConditionGroup>(serializer);
+            }
+
+            return jsonObject.ToObject<AgenticVirtualAgentStructuredOutputConditionOutdatedSdkVersion>(serializer);
+        }
+
+        public override bool CanWrite => false;
+
+        public override void WriteJson(
+            JsonWriter writer,
+            object value,
+            JsonSerializer serializer)
+        {
+            throw new NotImplementedException();
         }
     }
+
 
 }

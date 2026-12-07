@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -261,11 +262,19 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="Sku">The product associated with the fund..</param>
         /// <param name="Name">The name of the product..</param>
         /// <param name="UnitOfMeasure">The unit of measure for the product..</param>
-        public BillingProduct(string Sku = null, string Name = null, UnitOfMeasureEnum? UnitOfMeasure = null)
+        /// <param name="Category">The category of the product, for example AI bundles..</param>
+        /// <param name="Capability">The capability the product provides, for example AppFoundry..</param>
+        /// <param name="Platform">The platform code of the product, for example PL003..</param>
+        /// <param name="Family">The product family, for example Genesys Cloud..</param>
+        public BillingProduct(string Sku = null, string Name = null, UnitOfMeasureEnum? UnitOfMeasure = null, string Category = null, string Capability = null, string Platform = null, string Family = null)
         {
             this.Sku = Sku;
             this.Name = Name;
             this.UnitOfMeasure = UnitOfMeasure;
+            this.Category = Category;
+            this.Capability = Capability;
+            this.Platform = Platform;
+            this.Family = Family;
             
         }
         
@@ -299,6 +308,42 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
 
+
+        /// <summary>
+        /// The category of the product, for example AI bundles.
+        /// </summary>
+        /// <value>The category of the product, for example AI bundles.</value>
+        [DataMember(Name="category", EmitDefaultValue=false)]
+        public string Category { get; set; }
+
+
+
+        /// <summary>
+        /// The capability the product provides, for example AppFoundry.
+        /// </summary>
+        /// <value>The capability the product provides, for example AppFoundry.</value>
+        [DataMember(Name="capability", EmitDefaultValue=false)]
+        public string Capability { get; set; }
+
+
+
+        /// <summary>
+        /// The platform code of the product, for example PL003.
+        /// </summary>
+        /// <value>The platform code of the product, for example PL003.</value>
+        [DataMember(Name="platform", EmitDefaultValue=false)]
+        public string Platform { get; set; }
+
+
+
+        /// <summary>
+        /// The product family, for example Genesys Cloud.
+        /// </summary>
+        /// <value>The product family, for example Genesys Cloud.</value>
+        [DataMember(Name="family", EmitDefaultValue=false)]
+        public string Family { get; set; }
+
+
         /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
@@ -312,6 +357,10 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  Sku: ").Append(Sku).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  UnitOfMeasure: ").Append(UnitOfMeasure).Append("\n");
+            sb.Append("  Category: ").Append(Category).Append("\n");
+            sb.Append("  Capability: ").Append(Capability).Append("\n");
+            sb.Append("  Platform: ").Append(Platform).Append("\n");
+            sb.Append("  Family: ").Append(Family).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -371,6 +420,26 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.UnitOfMeasure == other.UnitOfMeasure ||
                     this.UnitOfMeasure != null &&
                     this.UnitOfMeasure.Equals(other.UnitOfMeasure)
+                ) &&
+                (
+                    this.Category == other.Category ||
+                    this.Category != null &&
+                    this.Category.Equals(other.Category)
+                ) &&
+                (
+                    this.Capability == other.Capability ||
+                    this.Capability != null &&
+                    this.Capability.Equals(other.Capability)
+                ) &&
+                (
+                    this.Platform == other.Platform ||
+                    this.Platform != null &&
+                    this.Platform.Equals(other.Platform)
+                ) &&
+                (
+                    this.Family == other.Family ||
+                    this.Family != null &&
+                    this.Family.Equals(other.Family)
                 );
         }
 
@@ -396,6 +465,18 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.UnitOfMeasure != null)
                     hash = hash * 59 + this.UnitOfMeasure.GetHashCode();
+
+                if (this.Category != null)
+                    hash = hash * 59 + this.Category.GetHashCode();
+
+                if (this.Capability != null)
+                    hash = hash * 59 + this.Capability.GetHashCode();
+
+                if (this.Platform != null)
+                    hash = hash * 59 + this.Platform.GetHashCode();
+
+                if (this.Family != null)
+                    hash = hash * 59 + this.Family.GetHashCode();
 
                 return hash;
             }

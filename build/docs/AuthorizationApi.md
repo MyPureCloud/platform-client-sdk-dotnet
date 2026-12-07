@@ -6,10 +6,12 @@ All URIs are relative to *https://api.mypurecloud.com*
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
+| [**DeleteAuthorizationCustomattributesItemtype**](#DeleteAuthorizationCustomattributesItemtype) | **Delete** /api/v2/authorization/customattributes/itemtypes/{itemType} | Delete the default search criteria for an itemType. |
 | [**DeleteAuthorizationDivision**](#DeleteAuthorizationDivision) | **Delete** /api/v2/authorization/divisions/{divisionId} | Delete a division. |
 | [**DeleteAuthorizationPoliciesTargetSubjectSubjectId**](#DeleteAuthorizationPoliciesTargetSubjectSubjectId) | **Delete** /api/v2/authorization/policies/targets/{targetName}/subject/{subjectId} | Delete an access control policy |
 | [**DeleteAuthorizationRole**](#DeleteAuthorizationRole) | **Delete** /api/v2/authorization/roles/{roleId} | Delete an organization role. |
 | [**DeleteAuthorizationSubjectDivisionRole**](#DeleteAuthorizationSubjectDivisionRole) | **Delete** /api/v2/authorization/subjects/{subjectId}/divisions/{divisionId}/roles/{roleId} | Delete a grant of a role in a division |
+| [**GetAuthorizationCustomattributesItemtype**](#GetAuthorizationCustomattributesItemtype) | **Get** /api/v2/authorization/customattributes/itemtypes/{itemType} | Get the default search criteria for an itemType. |
 | [**GetAuthorizationDivision**](#GetAuthorizationDivision) | **Get** /api/v2/authorization/divisions/{divisionId} | Returns an authorization division. |
 | [**GetAuthorizationDivisionGrants**](#GetAuthorizationDivisionGrants) | **Get** /api/v2/authorization/divisions/{divisionId}/grants | Gets all grants for a given division. |
 | [**GetAuthorizationDivisions**](#GetAuthorizationDivisions) | **Get** /api/v2/authorization/divisions | Retrieve a list of all divisions defined for the organization |
@@ -42,6 +44,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**GetUserRoles**](#GetUserRoles) | **Get** /api/v2/users/{subjectId}/roles | Returns a listing of roles and permissions for a user. |
 | [**PatchAuthorizationRole**](#PatchAuthorizationRole) | **Patch** /api/v2/authorization/roles/{roleId} | Patch Organization Role for needsUpdate Field |
 | [**PatchAuthorizationSettings**](#PatchAuthorizationSettings) | **Patch** /api/v2/authorization/settings | Change authorization settings |
+| [**PostAuthorizationCustomattributesItemtype**](#PostAuthorizationCustomattributesItemtype) | **Post** /api/v2/authorization/customattributes/itemtypes/{itemType} | Add a new default search criteria for an itemType. |
 | [**PostAuthorizationDivisionObject**](#PostAuthorizationDivisionObject) | **Post** /api/v2/authorization/divisions/{divisionId}/objects/{objectType} | Assign a list of objects to a division |
 | [**PostAuthorizationDivisionRestore**](#PostAuthorizationDivisionRestore) | **Post** /api/v2/authorization/divisions/{divisionId}/restore | Recreate a previously deleted division. |
 | [**PostAuthorizationDivisions**](#PostAuthorizationDivisions) | **Post** /api/v2/authorization/divisions | Create a division. |
@@ -56,6 +59,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PostAuthorizationSubjectBulkremove**](#PostAuthorizationSubjectBulkremove) | **Post** /api/v2/authorization/subjects/{subjectId}/bulkremove | Bulk-remove grants from a subject. |
 | [**PostAuthorizationSubjectBulkreplace**](#PostAuthorizationSubjectBulkreplace) | **Post** /api/v2/authorization/subjects/{subjectId}/bulkreplace | Replace subject&#39;s roles and divisions with the exact list supplied in the request. |
 | [**PostAuthorizationSubjectDivisionRole**](#PostAuthorizationSubjectDivisionRole) | **Post** /api/v2/authorization/subjects/{subjectId}/divisions/{divisionId}/roles/{roleId} | Make a grant of a role in a division |
+| [**PostAuthorizationSubjectDivisionsQuery**](#PostAuthorizationSubjectDivisionsQuery) | **Post** /api/v2/authorization/subjects/{subjectId}/divisions/query | Gets all divisions for a particular user in an org. |
 | [**PutAuthorizationDivision**](#PutAuthorizationDivision) | **Put** /api/v2/authorization/divisions/{divisionId} | Update a division. |
 | [**PutAuthorizationPoliciesTarget**](#PutAuthorizationPoliciesTarget) | **Put** /api/v2/authorization/policies/targets/{targetName} | Add an access control policy for a specified resource target and subject, overwriting any existing policy |
 | [**PutAuthorizationPolicy**](#PutAuthorizationPolicy) | **Put** /api/v2/authorization/policies/{policyId} | Update an access control policy with a given ID |
@@ -66,6 +70,67 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PutAuthorizationRolesSettings**](#PutAuthorizationRolesSettings) | **Put** /api/v2/authorization/roles/settings | Change authorization role settings |
 | [**PutUserRoles**](#PutUserRoles) | **Put** /api/v2/users/{subjectId}/roles | Sets the user&#39;s roles |
 
+
+
+## DeleteAuthorizationCustomattributesItemtype
+
+> void DeleteAuthorizationCustomattributesItemtype (string itemType)
+
+
+Delete the default search criteria for an itemType.
+
+Requires ANY permissions: 
+
+* authorization:defaultSearchCriteria:delete
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class DeleteAuthorizationCustomattributesItemtypeExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new AuthorizationApi();
+            var itemType = itemType_example;  // string | Item Type
+
+            try
+            { 
+                // Delete the default search criteria for an itemType.
+                apiInstance.DeleteAuthorizationCustomattributesItemtype(itemType);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling AuthorizationApi.DeleteAuthorizationCustomattributesItemtype: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **itemType** | **string**| Item Type | <br />**Values**: conversation, transcript, evaluation, workitem |
+
+### Return type
+
+void (empty response body)
 
 
 ## DeleteAuthorizationDivision
@@ -318,6 +383,68 @@ namespace Example
 ### Return type
 
 void (empty response body)
+
+
+## GetAuthorizationCustomattributesItemtype
+
+> [**AuthzDefaultSearchResponse**](AuthzDefaultSearchResponse) GetAuthorizationCustomattributesItemtype (string itemType)
+
+
+Get the default search criteria for an itemType.
+
+Requires ANY permissions: 
+
+* authorization:defaultSearchCriteria:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetAuthorizationCustomattributesItemtypeExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new AuthorizationApi();
+            var itemType = itemType_example;  // string | Item Type
+
+            try
+            { 
+                // Get the default search criteria for an itemType.
+                AuthzDefaultSearchResponse result = apiInstance.GetAuthorizationCustomattributesItemtype(itemType);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling AuthorizationApi.GetAuthorizationCustomattributesItemtype: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **itemType** | **string**| Item Type | <br />**Values**: conversation, transcript, evaluation, workitem |
+
+### Return type
+
+[**AuthzDefaultSearchResponse**](AuthzDefaultSearchResponse)
 
 
 ## GetAuthorizationDivision
@@ -2411,6 +2538,70 @@ namespace Example
 [**AuthorizationSettings**](AuthorizationSettings)
 
 
+## PostAuthorizationCustomattributesItemtype
+
+> [**AuthzDefaultSearchResponse**](AuthzDefaultSearchResponse) PostAuthorizationCustomattributesItemtype (string itemType, AuthzDefaultSearchRequest body)
+
+
+Add a new default search criteria for an itemType.
+
+Requires ANY permissions: 
+
+* authorization:defaultSearchCriteria:add
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostAuthorizationCustomattributesItemtypeExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new AuthorizationApi();
+            var itemType = itemType_example;  // string | Item Type
+            var body = new AuthzDefaultSearchRequest(); // AuthzDefaultSearchRequest | The custom attribute meta data object
+
+            try
+            { 
+                // Add a new default search criteria for an itemType.
+                AuthzDefaultSearchResponse result = apiInstance.PostAuthorizationCustomattributesItemtype(itemType, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling AuthorizationApi.PostAuthorizationCustomattributesItemtype: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **itemType** | **string**| Item Type | <br />**Values**: conversation, transcript, evaluation, workitem |
+| **body** | [**AuthzDefaultSearchRequest**](AuthzDefaultSearchRequest)| The custom attribute meta data object |  |
+
+### Return type
+
+[**AuthzDefaultSearchResponse**](AuthzDefaultSearchResponse)
+
+
 ## PostAuthorizationDivisionObject
 
 > void PostAuthorizationDivisionObject (string divisionId, string objectType, List<string> body)
@@ -3320,6 +3511,70 @@ namespace Example
 void (empty response body)
 
 
+## PostAuthorizationSubjectDivisionsQuery
+
+> [**DomainUserDivisionsResultListing**](DomainUserDivisionsResultListing) PostAuthorizationSubjectDivisionsQuery (string subjectId, List<string> body)
+
+
+Gets all divisions for a particular user in an org.
+
+Requires ANY permissions: 
+
+* authorization:grant:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostAuthorizationSubjectDivisionsQueryExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new AuthorizationApi();
+            var subjectId = subjectId_example;  // string | Subject ID (user or group)
+            var body = new List<string>(); // List<string> | DivisionPermissionQuery
+
+            try
+            { 
+                // Gets all divisions for a particular user in an org.
+                DomainUserDivisionsResultListing result = apiInstance.PostAuthorizationSubjectDivisionsQuery(subjectId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling AuthorizationApi.PostAuthorizationSubjectDivisionsQuery: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **subjectId** | **string**| Subject ID (user or group) |  |
+| **body** | [**List<string>**](string)| DivisionPermissionQuery |  |
+
+### Return type
+
+[**DomainUserDivisionsResultListing**](DomainUserDivisionsResultListing)
+
+
 ## PutAuthorizationDivision
 
 > [**AuthzDivision**](AuthzDivision) PutAuthorizationDivision (string divisionId, AuthzDivision body)
@@ -3902,4 +4157,4 @@ namespace Example
 [**UserAuthorization**](UserAuthorization)
 
 
-_PureCloudPlatform.Client.V2 277.0.0_
+_PureCloudPlatform.Client.V2 278.0.0_

@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -266,13 +267,14 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="DateChargedThrough">The date through which a customer has been billed for the charge. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd.</param>
         /// <param name="CurrencyIsoCode">Contains the ISO code for any currency allowed by the organization..</param>
         /// <param name="DiscountAmount">The amount of the discount..</param>
-        /// <param name="DateEffectiveStart">The date when the Address became effective. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd.</param>
-        /// <param name="DateEffectiveEnd">The date when the Address became effective. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd.</param>
+        /// <param name="DateEffectiveStart">The date when the item becomes effective. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd..</param>
+        /// <param name="DateEffectiveEnd">The date when the item stops being effective. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd..</param>
+        /// <param name="DateFreeUntil">The last day of the item&#39;s free trial. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd.</param>
         /// <param name="OveragePrice">The price for units over the allowed amount..</param>
         /// <param name="Price">The price associated with the item expressed as a decimal..</param>
         /// <param name="Quantity">The quantity of units..</param>
         /// <param name="UnitOfMeasure">The unit of measure for the wallet..</param>
-        public BillingPlanItem(string ItemNumber = null, string Name = null, string Type = null, string Function = null, string Description = null, String DateChargedThrough = null, string CurrencyIsoCode = null, double? DiscountAmount = null, String DateEffectiveStart = null, String DateEffectiveEnd = null, double? OveragePrice = null, double? Price = null, int? Quantity = null, UnitOfMeasureEnum? UnitOfMeasure = null)
+        public BillingPlanItem(string ItemNumber = null, string Name = null, string Type = null, string Function = null, string Description = null, String DateChargedThrough = null, string CurrencyIsoCode = null, double? DiscountAmount = null, String DateEffectiveStart = null, String DateEffectiveEnd = null, String DateFreeUntil = null, double? OveragePrice = null, double? Price = null, int? Quantity = null, UnitOfMeasureEnum? UnitOfMeasure = null)
         {
             this.ItemNumber = ItemNumber;
             this.Name = Name;
@@ -284,6 +286,7 @@ namespace PureCloudPlatform.Client.V2.Model
             this.DiscountAmount = DiscountAmount;
             this.DateEffectiveStart = DateEffectiveStart;
             this.DateEffectiveEnd = DateEffectiveEnd;
+            this.DateFreeUntil = DateFreeUntil;
             this.OveragePrice = OveragePrice;
             this.Price = Price;
             this.Quantity = Quantity;
@@ -366,20 +369,29 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
         /// <summary>
-        /// The date when the Address became effective. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd
+        /// The date when the item becomes effective. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd.
         /// </summary>
-        /// <value>The date when the Address became effective. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd</value>
+        /// <value>The date when the item becomes effective. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd.</value>
         [DataMember(Name="dateEffectiveStart", EmitDefaultValue=false)]
         public String DateEffectiveStart { get; set; }
 
 
 
         /// <summary>
-        /// The date when the Address became effective. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd
+        /// The date when the item stops being effective. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd.
         /// </summary>
-        /// <value>The date when the Address became effective. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd</value>
+        /// <value>The date when the item stops being effective. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd.</value>
         [DataMember(Name="dateEffectiveEnd", EmitDefaultValue=false)]
         public String DateEffectiveEnd { get; set; }
+
+
+
+        /// <summary>
+        /// The last day of the item&#39;s free trial. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd
+        /// </summary>
+        /// <value>The last day of the item&#39;s free trial. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd</value>
+        [DataMember(Name="dateFreeUntil", EmitDefaultValue=false)]
+        public String DateFreeUntil { get; set; }
 
 
 
@@ -430,6 +442,7 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  DiscountAmount: ").Append(DiscountAmount).Append("\n");
             sb.Append("  DateEffectiveStart: ").Append(DateEffectiveStart).Append("\n");
             sb.Append("  DateEffectiveEnd: ").Append(DateEffectiveEnd).Append("\n");
+            sb.Append("  DateFreeUntil: ").Append(DateFreeUntil).Append("\n");
             sb.Append("  OveragePrice: ").Append(OveragePrice).Append("\n");
             sb.Append("  Price: ").Append(Price).Append("\n");
             sb.Append("  Quantity: ").Append(Quantity).Append("\n");
@@ -525,6 +538,11 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.DateEffectiveEnd.Equals(other.DateEffectiveEnd)
                 ) &&
                 (
+                    this.DateFreeUntil == other.DateFreeUntil ||
+                    this.DateFreeUntil != null &&
+                    this.DateFreeUntil.Equals(other.DateFreeUntil)
+                ) &&
+                (
                     this.OveragePrice == other.OveragePrice ||
                     this.OveragePrice != null &&
                     this.OveragePrice.Equals(other.OveragePrice)
@@ -586,6 +604,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.DateEffectiveEnd != null)
                     hash = hash * 59 + this.DateEffectiveEnd.GetHashCode();
+
+                if (this.DateFreeUntil != null)
+                    hash = hash * 59 + this.DateFreeUntil.GetHashCode();
 
                 if (this.OveragePrice != null)
                     hash = hash * 59 + this.OveragePrice.GetHashCode();

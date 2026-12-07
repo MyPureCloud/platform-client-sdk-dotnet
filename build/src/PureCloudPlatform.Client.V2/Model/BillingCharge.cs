@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -24,30 +25,26 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="Product">Represents the details of a product..</param>
         /// <param name="Organizations">Organizations associated with this charge..</param>
         /// <param name="PrepaidQuantity">The quantity of usage that is prepaid..</param>
-        /// <param name="FairuseAllocation">Quantity of usage allowed under fair-use policies..</param>
-        /// <param name="FairuseAmount">Monetary value of the fair-use allocation, in the same currency as overageCurrency..</param>
-        /// <param name="ActualQuantity">The actual quantity of usage..</param>
-        /// <param name="OverageQuantity">The quantity of usage that exceeds prepaid or fair use limits..</param>
+        /// <param name="FreeAllocationQuantity">The quantity of usage included at no charge for the billing period, allocated per organization regardless of license count, in the product&#39;s unit of measure..</param>
+        /// <param name="FairUseAllocationQuantity">The quantity of usage included for the billing period under the fair use policy, calculated from the licenses and add-ons consumed, in the product&#39;s unit of measure. The allocation is based on the greater of the prepaid (committed) license quantity or the actual license consumption for the period..</param>
+        /// <param name="ActualQuantity">The actual quantity of usage, in the product&#39;s unit of measure..</param>
+        /// <param name="OverageQuantity">The quantity of usage that exceeds the combined prepaid, free allocation, and fair use quantities, in the product&#39;s unit of measure..</param>
         /// <param name="OverageRate">The rate charged per unit of overage..</param>
         /// <param name="OverageCharge">The total charge for overage usage..</param>
         /// <param name="OverageCurrency">The currency in which the overage charge is billed..</param>
-        /// <param name="ConvertedTokenCount">AI Token Count after the conversion for AI Products..</param>
-        /// <param name="TokenConversionRate">AI Token Conversion Rate — Units per token conversion ratio..</param>
         /// <param name="AiSubItems">Usage that makes up this AI parent bundle, including the bundle&#39;s own token usage and each child product&#39;s usage converted to tokens; the converted total is the parent&#39;s actual quantity..</param>
-        public BillingCharge(BillingProduct Product = null, List<NamedEntity> Organizations = null, double? PrepaidQuantity = null, double? FairuseAllocation = null, double? FairuseAmount = null, double? ActualQuantity = null, double? OverageQuantity = null, double? OverageRate = null, double? OverageCharge = null, string OverageCurrency = null, double? ConvertedTokenCount = null, double? TokenConversionRate = null, List<BillingAiSubItem> AiSubItems = null)
+        public BillingCharge(BillingProduct Product = null, List<NamedEntity> Organizations = null, double? PrepaidQuantity = null, double? FreeAllocationQuantity = null, double? FairUseAllocationQuantity = null, double? ActualQuantity = null, double? OverageQuantity = null, double? OverageRate = null, double? OverageCharge = null, string OverageCurrency = null, List<BillingAiSubItem> AiSubItems = null)
         {
             this.Product = Product;
             this.Organizations = Organizations;
             this.PrepaidQuantity = PrepaidQuantity;
-            this.FairuseAllocation = FairuseAllocation;
-            this.FairuseAmount = FairuseAmount;
+            this.FreeAllocationQuantity = FreeAllocationQuantity;
+            this.FairUseAllocationQuantity = FairUseAllocationQuantity;
             this.ActualQuantity = ActualQuantity;
             this.OverageQuantity = OverageQuantity;
             this.OverageRate = OverageRate;
             this.OverageCharge = OverageCharge;
             this.OverageCurrency = OverageCurrency;
-            this.ConvertedTokenCount = ConvertedTokenCount;
-            this.TokenConversionRate = TokenConversionRate;
             this.AiSubItems = AiSubItems;
             
         }
@@ -100,36 +97,36 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
         /// <summary>
-        /// Quantity of usage allowed under fair-use policies.
+        /// The quantity of usage included at no charge for the billing period, allocated per organization regardless of license count, in the product&#39;s unit of measure.
         /// </summary>
-        /// <value>Quantity of usage allowed under fair-use policies.</value>
-        [DataMember(Name="fairuseAllocation", EmitDefaultValue=false)]
-        public double? FairuseAllocation { get; set; }
+        /// <value>The quantity of usage included at no charge for the billing period, allocated per organization regardless of license count, in the product&#39;s unit of measure.</value>
+        [DataMember(Name="freeAllocationQuantity", EmitDefaultValue=false)]
+        public double? FreeAllocationQuantity { get; set; }
 
 
 
         /// <summary>
-        /// Monetary value of the fair-use allocation, in the same currency as overageCurrency.
+        /// The quantity of usage included for the billing period under the fair use policy, calculated from the licenses and add-ons consumed, in the product&#39;s unit of measure. The allocation is based on the greater of the prepaid (committed) license quantity or the actual license consumption for the period.
         /// </summary>
-        /// <value>Monetary value of the fair-use allocation, in the same currency as overageCurrency.</value>
-        [DataMember(Name="fairuseAmount", EmitDefaultValue=false)]
-        public double? FairuseAmount { get; set; }
+        /// <value>The quantity of usage included for the billing period under the fair use policy, calculated from the licenses and add-ons consumed, in the product&#39;s unit of measure. The allocation is based on the greater of the prepaid (committed) license quantity or the actual license consumption for the period.</value>
+        [DataMember(Name="fairUseAllocationQuantity", EmitDefaultValue=false)]
+        public double? FairUseAllocationQuantity { get; set; }
 
 
 
         /// <summary>
-        /// The actual quantity of usage.
+        /// The actual quantity of usage, in the product&#39;s unit of measure.
         /// </summary>
-        /// <value>The actual quantity of usage.</value>
+        /// <value>The actual quantity of usage, in the product&#39;s unit of measure.</value>
         [DataMember(Name="actualQuantity", EmitDefaultValue=false)]
         public double? ActualQuantity { get; set; }
 
 
 
         /// <summary>
-        /// The quantity of usage that exceeds prepaid or fair use limits.
+        /// The quantity of usage that exceeds the combined prepaid, free allocation, and fair use quantities, in the product&#39;s unit of measure.
         /// </summary>
-        /// <value>The quantity of usage that exceeds prepaid or fair use limits.</value>
+        /// <value>The quantity of usage that exceeds the combined prepaid, free allocation, and fair use quantities, in the product&#39;s unit of measure.</value>
         [DataMember(Name="overageQuantity", EmitDefaultValue=false)]
         public double? OverageQuantity { get; set; }
 
@@ -163,24 +160,6 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
         /// <summary>
-        /// AI Token Count after the conversion for AI Products.
-        /// </summary>
-        /// <value>AI Token Count after the conversion for AI Products.</value>
-        [DataMember(Name="convertedTokenCount", EmitDefaultValue=false)]
-        public double? ConvertedTokenCount { get; set; }
-
-
-
-        /// <summary>
-        /// AI Token Conversion Rate — Units per token conversion ratio.
-        /// </summary>
-        /// <value>AI Token Conversion Rate — Units per token conversion ratio.</value>
-        [DataMember(Name="tokenConversionRate", EmitDefaultValue=false)]
-        public double? TokenConversionRate { get; set; }
-
-
-
-        /// <summary>
         /// Usage that makes up this AI parent bundle, including the bundle&#39;s own token usage and each child product&#39;s usage converted to tokens; the converted total is the parent&#39;s actual quantity.
         /// </summary>
         /// <value>Usage that makes up this AI parent bundle, including the bundle&#39;s own token usage and each child product&#39;s usage converted to tokens; the converted total is the parent&#39;s actual quantity.</value>
@@ -202,15 +181,13 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  Product: ").Append(Product).Append("\n");
             sb.Append("  Organizations: ").Append(Organizations).Append("\n");
             sb.Append("  PrepaidQuantity: ").Append(PrepaidQuantity).Append("\n");
-            sb.Append("  FairuseAllocation: ").Append(FairuseAllocation).Append("\n");
-            sb.Append("  FairuseAmount: ").Append(FairuseAmount).Append("\n");
+            sb.Append("  FreeAllocationQuantity: ").Append(FreeAllocationQuantity).Append("\n");
+            sb.Append("  FairUseAllocationQuantity: ").Append(FairUseAllocationQuantity).Append("\n");
             sb.Append("  ActualQuantity: ").Append(ActualQuantity).Append("\n");
             sb.Append("  OverageQuantity: ").Append(OverageQuantity).Append("\n");
             sb.Append("  OverageRate: ").Append(OverageRate).Append("\n");
             sb.Append("  OverageCharge: ").Append(OverageCharge).Append("\n");
             sb.Append("  OverageCurrency: ").Append(OverageCurrency).Append("\n");
-            sb.Append("  ConvertedTokenCount: ").Append(ConvertedTokenCount).Append("\n");
-            sb.Append("  TokenConversionRate: ").Append(TokenConversionRate).Append("\n");
             sb.Append("  AiSubItems: ").Append(AiSubItems).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -278,14 +255,14 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.PrepaidQuantity.Equals(other.PrepaidQuantity)
                 ) &&
                 (
-                    this.FairuseAllocation == other.FairuseAllocation ||
-                    this.FairuseAllocation != null &&
-                    this.FairuseAllocation.Equals(other.FairuseAllocation)
+                    this.FreeAllocationQuantity == other.FreeAllocationQuantity ||
+                    this.FreeAllocationQuantity != null &&
+                    this.FreeAllocationQuantity.Equals(other.FreeAllocationQuantity)
                 ) &&
                 (
-                    this.FairuseAmount == other.FairuseAmount ||
-                    this.FairuseAmount != null &&
-                    this.FairuseAmount.Equals(other.FairuseAmount)
+                    this.FairUseAllocationQuantity == other.FairUseAllocationQuantity ||
+                    this.FairUseAllocationQuantity != null &&
+                    this.FairUseAllocationQuantity.Equals(other.FairUseAllocationQuantity)
                 ) &&
                 (
                     this.ActualQuantity == other.ActualQuantity ||
@@ -311,16 +288,6 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.OverageCurrency == other.OverageCurrency ||
                     this.OverageCurrency != null &&
                     this.OverageCurrency.Equals(other.OverageCurrency)
-                ) &&
-                (
-                    this.ConvertedTokenCount == other.ConvertedTokenCount ||
-                    this.ConvertedTokenCount != null &&
-                    this.ConvertedTokenCount.Equals(other.ConvertedTokenCount)
-                ) &&
-                (
-                    this.TokenConversionRate == other.TokenConversionRate ||
-                    this.TokenConversionRate != null &&
-                    this.TokenConversionRate.Equals(other.TokenConversionRate)
                 ) &&
                 (
                     this.AiSubItems == other.AiSubItems ||
@@ -355,11 +322,11 @@ namespace PureCloudPlatform.Client.V2.Model
                 if (this.PrepaidQuantity != null)
                     hash = hash * 59 + this.PrepaidQuantity.GetHashCode();
 
-                if (this.FairuseAllocation != null)
-                    hash = hash * 59 + this.FairuseAllocation.GetHashCode();
+                if (this.FreeAllocationQuantity != null)
+                    hash = hash * 59 + this.FreeAllocationQuantity.GetHashCode();
 
-                if (this.FairuseAmount != null)
-                    hash = hash * 59 + this.FairuseAmount.GetHashCode();
+                if (this.FairUseAllocationQuantity != null)
+                    hash = hash * 59 + this.FairUseAllocationQuantity.GetHashCode();
 
                 if (this.ActualQuantity != null)
                     hash = hash * 59 + this.ActualQuantity.GetHashCode();
@@ -375,12 +342,6 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.OverageCurrency != null)
                     hash = hash * 59 + this.OverageCurrency.GetHashCode();
-
-                if (this.ConvertedTokenCount != null)
-                    hash = hash * 59 + this.ConvertedTokenCount.GetHashCode();
-
-                if (this.TokenConversionRate != null)
-                    hash = hash * 59 + this.TokenConversionRate.GetHashCode();
 
                 if (this.AiSubItems != null)
                     hash = hash * 59 + this.AiSubItems.GetHashCode();

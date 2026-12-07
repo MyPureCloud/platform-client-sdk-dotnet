@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -16,7 +17,7 @@ namespace PureCloudPlatform.Client.V2.Model
     /// AgenticVirtualAgentStructuredRule
     /// </summary>
     [DataContract]
-    public partial class AgenticVirtualAgentStructuredRule :  IEquatable<AgenticVirtualAgentStructuredRule>
+    public partial class AgenticVirtualAgentStructuredRule : AgenticVirtualAgentStructuredCondition, IEquatable<AgenticVirtualAgentStructuredRule>
     {
         /// <summary>
         /// Operator to apply to the input value.
@@ -141,6 +142,7 @@ namespace PureCloudPlatform.Client.V2.Model
         /// </summary>
         [JsonConstructorAttribute]
         protected AgenticVirtualAgentStructuredRule() { }
+
         /// <summary>
         /// Initializes a new instance of the <see cref="AgenticVirtualAgentStructuredRule" /> class.
         /// </summary>
@@ -155,19 +157,12 @@ namespace PureCloudPlatform.Client.V2.Model
             
         }
         
-
-
         /// <summary>
         /// Target name of the tool input this rule applies to.
         /// </summary>
         /// <value>Target name of the tool input this rule applies to.</value>
         [DataMember(Name="name", EmitDefaultValue=false)]
         public string Name { get; set; }
-
-
-
-
-
         /// <summary>
         /// Value to compare against. May be a string, integer, number, boolean, or null. Not required for &#39;IsNull&#39; or &#39;IsNotNull&#39; operators.
         /// </summary>
@@ -175,6 +170,16 @@ namespace PureCloudPlatform.Client.V2.Model
         [DataMember(Name="value", EmitDefaultValue=false)]
         public Object Value { get; set; }
 
+        public static bool matchesJsonData(JObject jsonObject) {
+            // Generated matching logic.
+            //
+            // Ideally use required/distinguishing properties from
+            // AgenticVirtualAgentStructuredRule's OpenAPI schema.
+            if (jsonObject.Property("name") != null && jsonObject.Property("operator") != null) {
+                return true;
+            }
+            return false;
+        }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -256,15 +261,19 @@ namespace PureCloudPlatform.Client.V2.Model
             {
                 int hash = 41;
                 // Suitable nullity checks etc, of course :)
+                
                 if (this.Name != null)
                     hash = hash * 59 + this.Name.GetHashCode();
 
+                
                 if (this.Operator != null)
                     hash = hash * 59 + this.Operator.GetHashCode();
 
+                
                 if (this.Value != null)
                     hash = hash * 59 + this.Value.GetHashCode();
 
+                
                 return hash;
             }
         }

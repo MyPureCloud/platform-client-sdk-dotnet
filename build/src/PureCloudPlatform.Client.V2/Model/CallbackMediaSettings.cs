@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -150,7 +151,9 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="AnsweringMachineFlow">The inbound flow to transfer to if an answering machine is detected during the outbound call of a customer first callback when answeringMachineReactionType is set to TransferToFlow..</param>
         /// <param name="EdgeGroup">The identifier of the edge group that will place the calls. Can be set to specify custom edge group instead of default one..</param>
         /// <param name="Site">The identifier of the site to be used for dialing; can be set in place of an edge group..</param>
-        public CallbackMediaSettings(bool? EnableAutoAnswer = null, int? AlertingTimeoutSeconds = null, ServiceLevel ServiceLevel = null, double? AutoAnswerAlertToneSeconds = null, double? ManualAnswerAlertToneSeconds = null, ModeEnum? Mode = null, bool? EnableAutoDialAndEnd = null, int? AutoDialDelaySeconds = null, int? AutoEndDelaySeconds = null, double? PacingModifier = null, int? MaxRetryCount = null, int? RetryDelaySeconds = null, LiveVoiceReactionTypeEnum? LiveVoiceReactionType = null, DomainEntityRef LiveVoiceFlow = null, AnsweringMachineReactionTypeEnum? AnsweringMachineReactionType = null, DomainEntityRef AnsweringMachineFlow = null, DomainEntityRef EdgeGroup = null, DomainEntityRef Site = null)
+        /// <param name="EnableAgentReservation">The property to enable pre-dial agent reservation.</param>
+        /// <param name="MaxCallbackDelayHours">The max amount of time a callback can be scheduled out into the future (in hours); Allowable range 1 - 720 hour(s) (inclusive).</param>
+        public CallbackMediaSettings(bool? EnableAutoAnswer = null, int? AlertingTimeoutSeconds = null, ServiceLevel ServiceLevel = null, double? AutoAnswerAlertToneSeconds = null, double? ManualAnswerAlertToneSeconds = null, ModeEnum? Mode = null, bool? EnableAutoDialAndEnd = null, int? AutoDialDelaySeconds = null, int? AutoEndDelaySeconds = null, double? PacingModifier = null, int? MaxRetryCount = null, int? RetryDelaySeconds = null, LiveVoiceReactionTypeEnum? LiveVoiceReactionType = null, DomainEntityRef LiveVoiceFlow = null, AnsweringMachineReactionTypeEnum? AnsweringMachineReactionType = null, DomainEntityRef AnsweringMachineFlow = null, DomainEntityRef EdgeGroup = null, DomainEntityRef Site = null, bool? EnableAgentReservation = null, int? MaxCallbackDelayHours = null)
         {
             this.EnableAutoAnswer = EnableAutoAnswer;
             this.AlertingTimeoutSeconds = AlertingTimeoutSeconds;
@@ -170,6 +173,8 @@ namespace PureCloudPlatform.Client.V2.Model
             this.AnsweringMachineFlow = AnsweringMachineFlow;
             this.EdgeGroup = EdgeGroup;
             this.Site = Site;
+            this.EnableAgentReservation = EnableAgentReservation;
+            this.MaxCallbackDelayHours = MaxCallbackDelayHours;
             
         }
         
@@ -315,6 +320,24 @@ namespace PureCloudPlatform.Client.V2.Model
         public DomainEntityRef Site { get; set; }
 
 
+
+        /// <summary>
+        /// The property to enable pre-dial agent reservation
+        /// </summary>
+        /// <value>The property to enable pre-dial agent reservation</value>
+        [DataMember(Name="enableAgentReservation", EmitDefaultValue=false)]
+        public bool? EnableAgentReservation { get; set; }
+
+
+
+        /// <summary>
+        /// The max amount of time a callback can be scheduled out into the future (in hours); Allowable range 1 - 720 hour(s) (inclusive)
+        /// </summary>
+        /// <value>The max amount of time a callback can be scheduled out into the future (in hours); Allowable range 1 - 720 hour(s) (inclusive)</value>
+        [DataMember(Name="maxCallbackDelayHours", EmitDefaultValue=false)]
+        public int? MaxCallbackDelayHours { get; set; }
+
+
         /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
@@ -342,6 +365,8 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  AnsweringMachineFlow: ").Append(AnsweringMachineFlow).Append("\n");
             sb.Append("  EdgeGroup: ").Append(EdgeGroup).Append("\n");
             sb.Append("  Site: ").Append(Site).Append("\n");
+            sb.Append("  EnableAgentReservation: ").Append(EnableAgentReservation).Append("\n");
+            sb.Append("  MaxCallbackDelayHours: ").Append(MaxCallbackDelayHours).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -471,6 +496,16 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.Site == other.Site ||
                     this.Site != null &&
                     this.Site.Equals(other.Site)
+                ) &&
+                (
+                    this.EnableAgentReservation == other.EnableAgentReservation ||
+                    this.EnableAgentReservation != null &&
+                    this.EnableAgentReservation.Equals(other.EnableAgentReservation)
+                ) &&
+                (
+                    this.MaxCallbackDelayHours == other.MaxCallbackDelayHours ||
+                    this.MaxCallbackDelayHours != null &&
+                    this.MaxCallbackDelayHours.Equals(other.MaxCallbackDelayHours)
                 );
         }
 
@@ -538,6 +573,12 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.Site != null)
                     hash = hash * 59 + this.Site.GetHashCode();
+
+                if (this.EnableAgentReservation != null)
+                    hash = hash * 59 + this.EnableAgentReservation.GetHashCode();
+
+                if (this.MaxCallbackDelayHours != null)
+                    hash = hash * 59 + this.MaxCallbackDelayHours.GetHashCode();
 
                 return hash;
             }

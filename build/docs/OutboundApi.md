@@ -73,6 +73,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**GetOutboundContactlistsDivisionviews**](#GetOutboundContactlistsDivisionviews) | **Get** /api/v2/outbound/contactlists/divisionviews | Query a list of simplified contact list objects. |
 | [**GetOutboundContactlisttemplate**](#GetOutboundContactlisttemplate) | **Get** /api/v2/outbound/contactlisttemplates/{contactListTemplateId} | Get Contact List Template |
 | [**GetOutboundContactlisttemplates**](#GetOutboundContactlisttemplates) | **Get** /api/v2/outbound/contactlisttemplates | Query a list of contact list templates |
+| [**GetOutboundDiagnosticsCampaignCurrentstate**](#GetOutboundDiagnosticsCampaignCurrentstate) | **Get** /api/v2/outbound/diagnostics/campaigns/{campaignId}/currentstate | Get current state for a campaign |
 | [**GetOutboundDiagnosticsCampaignSummary**](#GetOutboundDiagnosticsCampaignSummary) | **Get** /api/v2/outbound/diagnostics/campaigns/{campaignId}/summary | Get diagnostic summary for a single campaign |
 | [**GetOutboundDigitalruleset**](#GetOutboundDigitalruleset) | **Get** /api/v2/outbound/digitalrulesets/{digitalRuleSetId} | Get an Outbound Digital Rule Set |
 | [**GetOutboundDigitalrulesets**](#GetOutboundDigitalrulesets) | **Get** /api/v2/outbound/digitalrulesets | Query a list of Outbound Digital Rule Sets |
@@ -134,6 +135,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PostOutboundContactlistContactsBulkRemove**](#PostOutboundContactlistContactsBulkRemove) | **Post** /api/v2/outbound/contactlists/{contactListId}/contacts/bulk/remove | Start an async job to delete contacts using a filter. |
 | [**PostOutboundContactlistContactsBulkUpdate**](#PostOutboundContactlistContactsBulkUpdate) | **Post** /api/v2/outbound/contactlists/{contactListId}/contacts/bulk/update | Start an async job to bulk edit contacts. |
 | [**PostOutboundContactlistContactsSearch**](#PostOutboundContactlistContactsSearch) | **Post** /api/v2/outbound/contactlists/{contactListId}/contacts/search | Query contacts from a contact list. |
+| [**PostOutboundContactlistContactsSearchCounts**](#PostOutboundContactlistContactsSearchCounts) | **Post** /api/v2/outbound/contactlists/{contactListId}/contacts/search/counts | Count contacts from a contact list matching filter criteria. |
 | [**PostOutboundContactlistExport**](#PostOutboundContactlistExport) | **Post** /api/v2/outbound/contactlists/{contactListId}/export | Initiate the export of a contact list. |
 | [**PostOutboundContactlistfilters**](#PostOutboundContactlistfilters) | **Post** /api/v2/outbound/contactlistfilters | Create Contact List Filter |
 | [**PostOutboundContactlistfiltersBulkRetrieve**](#PostOutboundContactlistfiltersBulkRetrieve) | **Post** /api/v2/outbound/contactlistfilters/bulk/retrieve | Retrieve multiple contact list filters |
@@ -145,6 +147,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PostOutboundContactlisttemplatesBulkAdd**](#PostOutboundContactlisttemplatesBulkAdd) | **Post** /api/v2/outbound/contactlisttemplates/bulk/add | Add multiple contact list templates |
 | [**PostOutboundContactlisttemplatesBulkRetrieve**](#PostOutboundContactlisttemplatesBulkRetrieve) | **Post** /api/v2/outbound/contactlisttemplates/bulk/retrieve | Get multiple contact list templates |
 | [**PostOutboundConversationDnc**](#PostOutboundConversationDnc) | **Post** /api/v2/outbound/conversations/{conversationId}/dnc | Add phone numbers to a Dialer DNC list. |
+| [**PostOutboundDiagnosticsCampaignsCurrentstateBulk**](#PostOutboundDiagnosticsCampaignsCurrentstateBulk) | **Post** /api/v2/outbound/diagnostics/campaigns/currentstate/bulk | Get current state for multiple campaigns |
 | [**PostOutboundDigitalrulesets**](#PostOutboundDigitalrulesets) | **Post** /api/v2/outbound/digitalrulesets | Create an Outbound Digital Rule Set |
 | [**PostOutboundDnclistEmailaddresses**](#PostOutboundDnclistEmailaddresses) | **Post** /api/v2/outbound/dnclists/{dncListId}/emailaddresses | Add email addresses to a DNC list. |
 | [**PostOutboundDnclistExport**](#PostOutboundDnclistExport) | **Post** /api/v2/outbound/dnclists/{dncListId}/export | Initiate the export of a dnc list. |
@@ -4570,6 +4573,68 @@ namespace Example
 [**ContactListTemplateEntityListing**](ContactListTemplateEntityListing)
 
 
+## GetOutboundDiagnosticsCampaignCurrentstate
+
+> [**CampaignDiagnosticCurrentState**](CampaignDiagnosticCurrentState) GetOutboundDiagnosticsCampaignCurrentstate (string campaignId)
+
+
+Get current state for a campaign
+
+Requires ANY permissions: 
+
+* outbound:campaignDiagnosticCurrentState:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetOutboundDiagnosticsCampaignCurrentstateExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new OutboundApi();
+            var campaignId = campaignId_example;  // string | Campaign ID
+
+            try
+            { 
+                // Get current state for a campaign
+                CampaignDiagnosticCurrentState result = apiInstance.GetOutboundDiagnosticsCampaignCurrentstate(campaignId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling OutboundApi.GetOutboundDiagnosticsCampaignCurrentstate: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **campaignId** | **string**| Campaign ID |  |
+
+### Return type
+
+[**CampaignDiagnosticCurrentState**](CampaignDiagnosticCurrentState)
+
+
 ## GetOutboundDiagnosticsCampaignSummary
 
 > [**CampaignDiagnosticSummary**](CampaignDiagnosticSummary) GetOutboundDiagnosticsCampaignSummary (string campaignId, string start, string end)
@@ -8556,6 +8621,70 @@ namespace Example
 [**ContactListingResponse**](ContactListingResponse)
 
 
+## PostOutboundContactlistContactsSearchCounts
+
+> [**ContactSearchCountResponse**](ContactSearchCountResponse) PostOutboundContactlistContactsSearchCounts (string contactListId, ContactSearchCountRequest body)
+
+
+Count contacts from a contact list matching filter criteria.
+
+Requires ANY permissions: 
+
+* outbound:contact:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostOutboundContactlistContactsSearchCountsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new OutboundApi();
+            var contactListId = contactListId_example;  // string | Contact List ID
+            var body = new ContactSearchCountRequest(); // ContactSearchCountRequest | Contact count parameters.
+
+            try
+            { 
+                // Count contacts from a contact list matching filter criteria.
+                ContactSearchCountResponse result = apiInstance.PostOutboundContactlistContactsSearchCounts(contactListId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling OutboundApi.PostOutboundContactlistContactsSearchCounts: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **contactListId** | **string**| Contact List ID |  |
+| **body** | [**ContactSearchCountRequest**](ContactSearchCountRequest)| Contact count parameters. |  |
+
+### Return type
+
+[**ContactSearchCountResponse**](ContactSearchCountResponse)
+
+
 ## PostOutboundContactlistExport
 
 > [**DomainEntityRef**](DomainEntityRef) PostOutboundContactlistExport (string contactListId, ContactsExportRequest body = null)
@@ -9242,6 +9371,68 @@ namespace Example
 ### Return type
 
 void (empty response body)
+
+
+## PostOutboundDiagnosticsCampaignsCurrentstateBulk
+
+> [**CampaignDiagnosticCurrentStateEntityListing**](CampaignDiagnosticCurrentStateEntityListing) PostOutboundDiagnosticsCampaignsCurrentstateBulk (CampaignDiagnosticCurrentStateBulkRetrieveBody body)
+
+
+Get current state for multiple campaigns
+
+Requires ANY permissions: 
+
+* outbound:campaignDiagnosticCurrentState:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostOutboundDiagnosticsCampaignsCurrentstateBulkExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new OutboundApi();
+            var body = new CampaignDiagnosticCurrentStateBulkRetrieveBody(); // CampaignDiagnosticCurrentStateBulkRetrieveBody | Campaign IDs to retrieve diagnostic state for.
+
+            try
+            { 
+                // Get current state for multiple campaigns
+                CampaignDiagnosticCurrentStateEntityListing result = apiInstance.PostOutboundDiagnosticsCampaignsCurrentstateBulk(body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling OutboundApi.PostOutboundDiagnosticsCampaignsCurrentstateBulk: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **body** | [**CampaignDiagnosticCurrentStateBulkRetrieveBody**](CampaignDiagnosticCurrentStateBulkRetrieveBody)| Campaign IDs to retrieve diagnostic state for. |  |
+
+### Return type
+
+[**CampaignDiagnosticCurrentStateEntityListing**](CampaignDiagnosticCurrentStateEntityListing)
 
 
 ## PostOutboundDigitalrulesets
@@ -11679,4 +11870,4 @@ namespace Example
 [**WrapUpCodeMapping**](WrapUpCodeMapping)
 
 
-_PureCloudPlatform.Client.V2 277.0.0_
+_PureCloudPlatform.Client.V2 278.0.0_

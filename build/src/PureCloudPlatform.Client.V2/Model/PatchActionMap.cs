@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -32,9 +33,6 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="DisplayName">Display name of the action map. (required).</param>
         /// <param name="TriggerWithSegments">Trigger action map if any segment in the list is assigned to a given customer. (required).</param>
         /// <param name="TriggerWithEventConditions">List of event conditions that must be satisfied to trigger the action map..</param>
-        /// <param name="TriggerWithOutcomeProbabilityConditions">Deprecated. Probability conditions for outcomes that must be satisfied to trigger the action map..</param>
-        /// <param name="TriggerWithOutcomePercentileConditions">Deprecated. Percentile conditions for outcomes that must be satisfied to trigger the action map..</param>
-        /// <param name="TriggerWithOutcomeQuantileConditions">Deprecated. Quantile conditions for outcomes that must be satisfied to trigger the action map. Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/.</param>
         /// <param name="PageUrlConditions">URL conditions that a page must match for web actions to be displayable. (required).</param>
         /// <param name="Activation">Type of activation..</param>
         /// <param name="Weight">Weight of the action map with higher number denoting higher weight..</param>
@@ -45,16 +43,13 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="ModifiedDate">Timestamp indicating when the action map was last updated. Date time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss[.mmm]Z.</param>
         /// <param name="StartDate">Timestamp at which the action map is scheduled to start firing. Date time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss[.mmm]Z.</param>
         /// <param name="EndDate">Timestamp at which the action map is scheduled to stop firing. Date time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss[.mmm]Z.</param>
-        public PatchActionMap(int? Version = null, bool? IsActive = null, string DisplayName = null, List<string> TriggerWithSegments = null, List<EventCondition> TriggerWithEventConditions = null, List<OutcomeProbabilityCondition> TriggerWithOutcomeProbabilityConditions = null, List<OutcomePercentileCondition> TriggerWithOutcomePercentileConditions = null, List<OutcomeQuantileCondition> TriggerWithOutcomeQuantileConditions = null, List<UrlCondition> PageUrlConditions = null, Activation Activation = null, int? Weight = null, PatchAction Action = null, PatchActionMapScheduleGroups ActionMapScheduleGroups = null, bool? IgnoreFrequencyCap = null, DateTime? CreatedDate = null, DateTime? ModifiedDate = null, DateTime? StartDate = null, DateTime? EndDate = null)
+        public PatchActionMap(int? Version = null, bool? IsActive = null, string DisplayName = null, List<string> TriggerWithSegments = null, List<EventCondition> TriggerWithEventConditions = null, List<UrlCondition> PageUrlConditions = null, Activation Activation = null, int? Weight = null, PatchAction Action = null, PatchActionMapScheduleGroups ActionMapScheduleGroups = null, bool? IgnoreFrequencyCap = null, DateTime? CreatedDate = null, DateTime? ModifiedDate = null, DateTime? StartDate = null, DateTime? EndDate = null)
         {
             this.Version = Version;
             this.IsActive = IsActive;
             this.DisplayName = DisplayName;
             this.TriggerWithSegments = TriggerWithSegments;
             this.TriggerWithEventConditions = TriggerWithEventConditions;
-            this.TriggerWithOutcomeProbabilityConditions = TriggerWithOutcomeProbabilityConditions;
-            this.TriggerWithOutcomePercentileConditions = TriggerWithOutcomePercentileConditions;
-            this.TriggerWithOutcomeQuantileConditions = TriggerWithOutcomeQuantileConditions;
             this.PageUrlConditions = PageUrlConditions;
             this.Activation = Activation;
             this.Weight = Weight;
@@ -121,33 +116,6 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <value>List of event conditions that must be satisfied to trigger the action map.</value>
         [DataMember(Name="triggerWithEventConditions", EmitDefaultValue=false)]
         public List<EventCondition> TriggerWithEventConditions { get; set; }
-
-
-
-        /// <summary>
-        /// Deprecated. Probability conditions for outcomes that must be satisfied to trigger the action map.
-        /// </summary>
-        /// <value>Deprecated. Probability conditions for outcomes that must be satisfied to trigger the action map.</value>
-        [DataMember(Name="triggerWithOutcomeProbabilityConditions", EmitDefaultValue=false)]
-        public List<OutcomeProbabilityCondition> TriggerWithOutcomeProbabilityConditions { get; set; }
-
-
-
-        /// <summary>
-        /// Deprecated. Percentile conditions for outcomes that must be satisfied to trigger the action map.
-        /// </summary>
-        /// <value>Deprecated. Percentile conditions for outcomes that must be satisfied to trigger the action map.</value>
-        [DataMember(Name="triggerWithOutcomePercentileConditions", EmitDefaultValue=false)]
-        public List<OutcomePercentileCondition> TriggerWithOutcomePercentileConditions { get; set; }
-
-
-
-        /// <summary>
-        /// Deprecated. Quantile conditions for outcomes that must be satisfied to trigger the action map. Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
-        /// </summary>
-        /// <value>Deprecated. Quantile conditions for outcomes that must be satisfied to trigger the action map. Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/</value>
-        [DataMember(Name="triggerWithOutcomeQuantileConditions", EmitDefaultValue=false)]
-        public List<OutcomeQuantileCondition> TriggerWithOutcomeQuantileConditions { get; set; }
 
 
 
@@ -264,9 +232,6 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  DisplayName: ").Append(DisplayName).Append("\n");
             sb.Append("  TriggerWithSegments: ").Append(TriggerWithSegments).Append("\n");
             sb.Append("  TriggerWithEventConditions: ").Append(TriggerWithEventConditions).Append("\n");
-            sb.Append("  TriggerWithOutcomeProbabilityConditions: ").Append(TriggerWithOutcomeProbabilityConditions).Append("\n");
-            sb.Append("  TriggerWithOutcomePercentileConditions: ").Append(TriggerWithOutcomePercentileConditions).Append("\n");
-            sb.Append("  TriggerWithOutcomeQuantileConditions: ").Append(TriggerWithOutcomeQuantileConditions).Append("\n");
             sb.Append("  PageUrlConditions: ").Append(PageUrlConditions).Append("\n");
             sb.Append("  Activation: ").Append(Activation).Append("\n");
             sb.Append("  Weight: ").Append(Weight).Append("\n");
@@ -347,21 +312,6 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.TriggerWithEventConditions == other.TriggerWithEventConditions ||
                     this.TriggerWithEventConditions != null &&
                     this.TriggerWithEventConditions.SequenceEqual(other.TriggerWithEventConditions)
-                ) &&
-                (
-                    this.TriggerWithOutcomeProbabilityConditions == other.TriggerWithOutcomeProbabilityConditions ||
-                    this.TriggerWithOutcomeProbabilityConditions != null &&
-                    this.TriggerWithOutcomeProbabilityConditions.SequenceEqual(other.TriggerWithOutcomeProbabilityConditions)
-                ) &&
-                (
-                    this.TriggerWithOutcomePercentileConditions == other.TriggerWithOutcomePercentileConditions ||
-                    this.TriggerWithOutcomePercentileConditions != null &&
-                    this.TriggerWithOutcomePercentileConditions.SequenceEqual(other.TriggerWithOutcomePercentileConditions)
-                ) &&
-                (
-                    this.TriggerWithOutcomeQuantileConditions == other.TriggerWithOutcomeQuantileConditions ||
-                    this.TriggerWithOutcomeQuantileConditions != null &&
-                    this.TriggerWithOutcomeQuantileConditions.SequenceEqual(other.TriggerWithOutcomeQuantileConditions)
                 ) &&
                 (
                     this.PageUrlConditions == other.PageUrlConditions ||
@@ -448,15 +398,6 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.TriggerWithEventConditions != null)
                     hash = hash * 59 + this.TriggerWithEventConditions.GetHashCode();
-
-                if (this.TriggerWithOutcomeProbabilityConditions != null)
-                    hash = hash * 59 + this.TriggerWithOutcomeProbabilityConditions.GetHashCode();
-
-                if (this.TriggerWithOutcomePercentileConditions != null)
-                    hash = hash * 59 + this.TriggerWithOutcomePercentileConditions.GetHashCode();
-
-                if (this.TriggerWithOutcomeQuantileConditions != null)
-                    hash = hash * 59 + this.TriggerWithOutcomeQuantileConditions.GetHashCode();
 
                 if (this.PageUrlConditions != null)
                     hash = hash * 59 + this.PageUrlConditions.GetHashCode();

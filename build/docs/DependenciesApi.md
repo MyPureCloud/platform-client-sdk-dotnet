@@ -224,4 +224,4 @@ namespace Example
 [**DependencyEntityListing**](DependencyEntityListing)
 
 
-_PureCloudPlatform.Client.V2 277.0.0_
+_PureCloudPlatform.Client.V2 278.0.0_

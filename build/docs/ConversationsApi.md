@@ -14,6 +14,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**DeleteConversationParticipantFlaggedreason**](#DeleteConversationParticipantFlaggedreason) | **Delete** /api/v2/conversations/{conversationId}/participants/{participantId}/flaggedreason | Remove flagged reason from conversation participant. |
 | [**DeleteConversationsCallParticipantCommunicationPostflowaction**](#DeleteConversationsCallParticipantCommunicationPostflowaction) | **Delete** /api/v2/conversations/calls/{conversationId}/participants/{participantId}/communications/{communicationId}/postflowaction | Remove mandatory post call actions. |
 | [**DeleteConversationsCallParticipantConsult**](#DeleteConversationsCallParticipantConsult) | **Delete** /api/v2/conversations/calls/{conversationId}/participants/{participantId}/consult | Cancel the transfer |
+| [**DeleteConversationsEmailDraft**](#DeleteConversationsEmailDraft) | **Delete** /api/v2/conversations/emails/{conversationId}/draft | Discard an email draft and reset to initial state |
 | [**DeleteConversationsEmailMessagesDraftAttachment**](#DeleteConversationsEmailMessagesDraftAttachment) | **Delete** /api/v2/conversations/emails/{conversationId}/messages/draft/attachments/{attachmentId} | Delete attachment from draft |
 | [**DeleteConversationsMessagesCachedmediaCachedMediaItemId**](#DeleteConversationsMessagesCachedmediaCachedMediaItemId) | **Delete** /api/v2/conversations/messages/cachedmedia/{cachedMediaItemId} | Remove a cached media item asychronously |
 | [**DeleteConversationsMessagingIntegrationsAppleIntegrationId**](#DeleteConversationsMessagingIntegrationsAppleIntegrationId) | **Delete** /api/v2/conversations/messaging/integrations/apple/{integrationId} | Delete an Apple messaging integration |
@@ -51,6 +52,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**GetConversationSuggestion**](#GetConversationSuggestion) | **Get** /api/v2/conversations/{conversationId}/suggestions/{suggestionId} | Get Suggestion. |
 | [**GetConversationSuggestions**](#GetConversationSuggestions) | **Get** /api/v2/conversations/{conversationId}/suggestions | Get all suggestions for a conversation. |
 | [**GetConversationSummaries**](#GetConversationSummaries) | **Get** /api/v2/conversations/{conversationId}/summaries | Get the summaries of the conversation. |
+| [**GetConversationSummary**](#GetConversationSummary) | **Get** /api/v2/conversations/{conversationId}/summaries/{summaryId} | Get a single conversation summary by ID. |
 | [**GetConversations**](#GetConversations) | **Get** /api/v2/conversations | Get active conversations for the logged in user |
 | [**GetConversationsCall**](#GetConversationsCall) | **Get** /api/v2/conversations/calls/{conversationId} | Get call conversation |
 | [**GetConversationsCallParticipantCommunicationWrapup**](#GetConversationsCallParticipantCommunicationWrapup) | **Get** /api/v2/conversations/calls/{conversationId}/participants/{participantId}/communications/{communicationId}/wrapup | Get the wrap-up for this conversation communication.  |
@@ -172,6 +174,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PatchConversationsCobrowsesessionParticipantAttributes**](#PatchConversationsCobrowsesessionParticipantAttributes) | **Patch** /api/v2/conversations/cobrowsesessions/{conversationId}/participants/{participantId}/attributes | Update the attributes on a conversation participant. |
 | [**PatchConversationsCobrowsesessionParticipantCommunication**](#PatchConversationsCobrowsesessionParticipantCommunication) | **Patch** /api/v2/conversations/cobrowsesessions/{conversationId}/participants/{participantId}/communications/{communicationId} | Update conversation participant&#39;s communication by disconnecting it. |
 | [**PatchConversationsEmail**](#PatchConversationsEmail) | **Patch** /api/v2/conversations/emails/{conversationId} | Update a conversation by disconnecting all of the participants |
+| [**PatchConversationsEmailDraft**](#PatchConversationsEmailDraft) | **Patch** /api/v2/conversations/emails/{conversationId}/draft | Update email draft headers or include message history |
 | [**PatchConversationsEmailMessagesDraft**](#PatchConversationsEmailMessagesDraft) | **Patch** /api/v2/conversations/emails/{conversationId}/messages/draft | Reset conversation draft to its initial state and/or auto-fill draft content |
 | [**PatchConversationsEmailParticipant**](#PatchConversationsEmailParticipant) | **Patch** /api/v2/conversations/emails/{conversationId}/participants/{participantId} | Update conversation participant |
 | [**PatchConversationsEmailParticipantAttributes**](#PatchConversationsEmailParticipantAttributes) | **Patch** /api/v2/conversations/emails/{conversationId}/participants/{participantId}/attributes | Update the attributes on a conversation participant. |
@@ -248,6 +251,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PostConversationsCobrowsesessionParticipantReplace**](#PostConversationsCobrowsesessionParticipantReplace) | **Post** /api/v2/conversations/cobrowsesessions/{conversationId}/participants/{participantId}/replace | Replace this participant with the specified user and/or address |
 | [**PostConversationsCustomattributesSchemas**](#PostConversationsCustomattributesSchemas) | **Post** /api/v2/conversations/customattributes/schemas | Create a schema |
 | [**PostConversationsCustomattributesSearch**](#PostConversationsCustomattributesSearch) | **Post** /api/v2/conversations/customattributes/search | Search resources. |
+| [**PostConversationsEmailDraft**](#PostConversationsEmailDraft) | **Post** /api/v2/conversations/emails/{conversationId}/draft | Create and initialize an email draft |
 | [**PostConversationsEmailInboundmessages**](#PostConversationsEmailInboundmessages) | **Post** /api/v2/conversations/emails/{conversationId}/inboundmessages | Send an email to an external conversation. An external conversation is one where the provider is not PureCloud based. This endpoint allows the sender of the external email to reply or send a new message to the existing conversation. The new message will be treated as part of the existing conversation and chained to it. |
 | [**PostConversationsEmailMessages**](#PostConversationsEmailMessages) | **Post** /api/v2/conversations/emails/{conversationId}/messages | Send an email reply |
 | [**PostConversationsEmailMessagesDraftAttachmentsCopy**](#PostConversationsEmailMessagesDraftAttachmentsCopy) | **Post** /api/v2/conversations/emails/{conversationId}/messages/draft/attachments/copy | Copy attachments from an email message to the current draft. |
@@ -255,6 +259,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PostConversationsEmailParticipantCommunicationWrapup**](#PostConversationsEmailParticipantCommunicationWrapup) | **Post** /api/v2/conversations/emails/{conversationId}/participants/{participantId}/communications/{communicationId}/wrapup | Apply wrap-up for this conversation communication |
 | [**PostConversationsEmailParticipantReplace**](#PostConversationsEmailParticipantReplace) | **Post** /api/v2/conversations/emails/{conversationId}/participants/{participantId}/replace | Replace this participant with the specified user and/or address |
 | [**PostConversationsEmailReconnect**](#PostConversationsEmailReconnect) | **Post** /api/v2/conversations/emails/{conversationId}/reconnect | Reconnect the user to the most recently disconnected customer on a fully disconnected email conversation |
+| [**PostConversationsEmailSummaries**](#PostConversationsEmailSummaries) | **Post** /api/v2/conversations/emails/{conversationId}/summaries | Request an on-demand summary for an email conversation. |
 | [**PostConversationsEmails**](#PostConversationsEmails) | **Post** /api/v2/conversations/emails | Create an email conversation |
 | [**PostConversationsEmailsAgentless**](#PostConversationsEmailsAgentless) | **Post** /api/v2/conversations/emails/agentless | Create an email conversation, per API |
 | [**PostConversationsFaxes**](#PostConversationsFaxes) | **Post** /api/v2/conversations/faxes | Create Fax Conversation |
@@ -818,6 +823,67 @@ namespace Example
 |------------- | ------------- | ------------- | -------------|
 | **conversationId** | **string**| conversationId |  |
 | **participantId** | **string**| participantId |  |
+
+### Return type
+
+void (empty response body)
+
+
+## DeleteConversationsEmailDraft
+
+> void DeleteConversationsEmailDraft (string conversationId)
+
+
+Discard an email draft and reset to initial state
+
+Requires ANY permissions: 
+
+* conversation:emailDraft:delete
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class DeleteConversationsEmailDraftExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new ConversationsApi();
+            var conversationId = conversationId_example;  // string | conversationId
+
+            try
+            { 
+                // Discard an email draft and reset to initial state
+                apiInstance.DeleteConversationsEmailDraft(conversationId);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling ConversationsApi.DeleteConversationsEmailDraft: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **conversationId** | **string**| conversationId |  |
 
 ### Return type
 
@@ -2069,8 +2135,6 @@ namespace Example
 
 Get the access attributes on a conversation.
 
-GetConversationAccessattributes is a preview method and is subject to both breaking and non-breaking changes at any time without notice
-
 Requires ANY permissions: 
 
 * conversation:accessAttributes:view
@@ -3162,6 +3226,70 @@ namespace Example
 ### Return type
 
 [**ConversationSummariesGetResponse**](ConversationSummariesGetResponse)
+
+
+## GetConversationSummary
+
+> [**ConversationSummary**](ConversationSummary) GetConversationSummary (string conversationId, string summaryId)
+
+
+Get a single conversation summary by ID.
+
+Requires ALL permissions: 
+
+* conversation:summary:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetConversationSummaryExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new ConversationsApi();
+            var conversationId = conversationId_example;  // string | Conversation ID
+            var summaryId = summaryId_example;  // string | Summary ID
+
+            try
+            { 
+                // Get a single conversation summary by ID.
+                ConversationSummary result = apiInstance.GetConversationSummary(conversationId, summaryId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling ConversationsApi.GetConversationSummary: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **conversationId** | **string**| Conversation ID |  |
+| **summaryId** | **string**| Summary ID |  |
+
+### Return type
+
+[**ConversationSummary**](ConversationSummary)
 
 
 ## GetConversations
@@ -10900,6 +11028,72 @@ namespace Example
 [**Conversation**](Conversation)
 
 
+## PatchConversationsEmailDraft
+
+> [**EmailMessage**](EmailMessage) PatchConversationsEmailDraft (string conversationId, PatchDraftRequest body)
+
+
+Update email draft headers or include message history
+
+Update email draft recipients (To, CC, BCC), subject, or custom override headers and include message history in the draft. Supports both user context and non-user context (OAuth client credentials). With user context: all operations are supported and the user must be an active participant on the conversation. Without user context: historyIncluded cannot be used.
+
+Requires ANY permissions: 
+
+* conversation:emailDraft:edit
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PatchConversationsEmailDraftExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new ConversationsApi();
+            var conversationId = conversationId_example;  // string | conversationId
+            var body = new PatchDraftRequest(); // PatchDraftRequest | Patch Draft Request
+
+            try
+            { 
+                // Update email draft headers or include message history
+                EmailMessage result = apiInstance.PatchConversationsEmailDraft(conversationId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling ConversationsApi.PatchConversationsEmailDraft: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **conversationId** | **string**| conversationId |  |
+| **body** | [**PatchDraftRequest**](PatchDraftRequest)| Patch Draft Request |  |
+
+### Return type
+
+[**EmailMessage**](EmailMessage)
+
+
 ## PatchConversationsEmailMessagesDraft
 
 > [**EmailMessage**](EmailMessage) PatchConversationsEmailMessagesDraft (string conversationId, bool? autoFill = null, bool? discard = null, DraftManipulationRequest body = null)
@@ -15881,6 +16075,70 @@ namespace Example
 [**JsonSearchResponse**](JsonSearchResponse)
 
 
+## PostConversationsEmailDraft
+
+> [**EmailMessage**](EmailMessage) PostConversationsEmailDraft (string conversationId, CreateDraftRequest body = null)
+
+
+Create and initialize an email draft
+
+Requires ANY permissions: 
+
+* conversation:emailDraft:add
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostConversationsEmailDraftExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new ConversationsApi();
+            var conversationId = conversationId_example;  // string | conversationId
+            var body = new CreateDraftRequest(); // CreateDraftRequest | Create Draft Request (optional) 
+
+            try
+            { 
+                // Create and initialize an email draft
+                EmailMessage result = apiInstance.PostConversationsEmailDraft(conversationId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling ConversationsApi.PostConversationsEmailDraft: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **conversationId** | **string**| conversationId |  |
+| **body** | [**CreateDraftRequest**](CreateDraftRequest)| Create Draft Request | [optional]  |
+
+### Return type
+
+[**EmailMessage**](EmailMessage)
+
+
 ## PostConversationsEmailInboundmessages
 
 > [**EmailConversation**](EmailConversation) PostConversationsEmailInboundmessages (string conversationId, InboundMessageRequest body)
@@ -16330,6 +16588,70 @@ namespace Example
 ### Return type
 
 void (empty response body)
+
+
+## PostConversationsEmailSummaries
+
+> [**OnDemandEmailSummaryAcceptedResponse**](OnDemandEmailSummaryAcceptedResponse) PostConversationsEmailSummaries (string conversationId, OnDemandConversationSummaryRequest body = null)
+
+
+Request an on-demand summary for an email conversation.
+
+Requires ALL permissions: 
+
+* conversation:emailSummary:add
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostConversationsEmailSummariesExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new ConversationsApi();
+            var conversationId = conversationId_example;  // string | Conversation ID
+            var body = new OnDemandConversationSummaryRequest(); // OnDemandConversationSummaryRequest | On-demand summary request (optional) 
+
+            try
+            { 
+                // Request an on-demand summary for an email conversation.
+                OnDemandEmailSummaryAcceptedResponse result = apiInstance.PostConversationsEmailSummaries(conversationId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling ConversationsApi.PostConversationsEmailSummaries: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **conversationId** | **string**| Conversation ID |  |
+| **body** | [**OnDemandConversationSummaryRequest**](OnDemandConversationSummaryRequest)| On-demand summary request | [optional]  |
+
+### Return type
+
+[**OnDemandEmailSummaryAcceptedResponse**](OnDemandEmailSummaryAcceptedResponse)
 
 
 ## PostConversationsEmails
@@ -18878,8 +19200,6 @@ namespace Example
 
 Set the access attributes on a conversation.
 
-PutConversationAccessattributes is a preview method and is subject to both breaking and non-breaking changes at any time without notice
-
 Requires ANY permissions: 
 
 * conversation:accessAttributes:edit
@@ -20617,4 +20937,4 @@ namespace Example
 **string**
 
 
-_PureCloudPlatform.Client.V2 277.0.0_
+_PureCloudPlatform.Client.V2 278.0.0_

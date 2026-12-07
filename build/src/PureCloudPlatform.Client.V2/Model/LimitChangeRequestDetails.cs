@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -50,6 +51,12 @@ namespace PureCloudPlatform.Client.V2.Model
             /// </summary>
             [EnumMember(Value = "agentic.virtual.agents")]
             Agenticvirtualagents,
+            
+            /// <summary>
+            /// Enum Aiinference for "ai.inference"
+            /// </summary>
+            [EnumMember(Value = "ai.inference")]
+            Aiinference,
             
             /// <summary>
             /// Enum Analyticsagents for "analytics.agents"
@@ -530,6 +537,12 @@ namespace PureCloudPlatform.Client.V2.Model
             /// </summary>
             [EnumMember(Value = "users.rules")]
             Usersrules,
+            
+            /// <summary>
+            /// Enum Video for "video"
+            /// </summary>
+            [EnumMember(Value = "video")]
+            Video,
             
             /// <summary>
             /// Enum Voicetranscription for "voice.transcription"

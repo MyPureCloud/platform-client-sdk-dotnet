@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -27,7 +28,10 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="EvaluationForm">EvaluationForm.</param>
         /// <param name="TimeInterval">TimeInterval.</param>
         /// <param name="TimeZone">TimeZone.</param>
-        public MeteredAssignmentByAgent(string EvaluationContextId = null, List<User> Evaluators = null, int? MaxNumberEvaluations = null, EvaluationForm EvaluationForm = null, TimeInterval TimeInterval = null, string TimeZone = null)
+        /// <param name="Percentage">Percentage of eligible conversations to sample for evaluation, from 0.00 to 100.00. If 0.00 or not set, percentage sampling is not used and maxNumberEvaluations applies..</param>
+        /// <param name="Minimum">Minimum number of evaluations to create when percentage sampling is used..</param>
+        /// <param name="AgentConnectedTimeCriteria">Only create evaluations for conversations where the agent&#39;s connected time satisfies this duration condition. Connected time runs from when the agent connected until the conversation ended, excluding alerting, dialing and wrap-up..</param>
+        public MeteredAssignmentByAgent(string EvaluationContextId = null, List<User> Evaluators = null, int? MaxNumberEvaluations = null, EvaluationForm EvaluationForm = null, TimeInterval TimeInterval = null, string TimeZone = null, float? Percentage = null, int? Minimum = null, DurationCondition AgentConnectedTimeCriteria = null)
         {
             this.EvaluationContextId = EvaluationContextId;
             this.Evaluators = Evaluators;
@@ -35,6 +39,9 @@ namespace PureCloudPlatform.Client.V2.Model
             this.EvaluationForm = EvaluationForm;
             this.TimeInterval = TimeInterval;
             this.TimeZone = TimeZone;
+            this.Percentage = Percentage;
+            this.Minimum = Minimum;
+            this.AgentConnectedTimeCriteria = AgentConnectedTimeCriteria;
             
         }
         
@@ -87,6 +94,33 @@ namespace PureCloudPlatform.Client.V2.Model
         public string TimeZone { get; set; }
 
 
+
+        /// <summary>
+        /// Percentage of eligible conversations to sample for evaluation, from 0.00 to 100.00. If 0.00 or not set, percentage sampling is not used and maxNumberEvaluations applies.
+        /// </summary>
+        /// <value>Percentage of eligible conversations to sample for evaluation, from 0.00 to 100.00. If 0.00 or not set, percentage sampling is not used and maxNumberEvaluations applies.</value>
+        [DataMember(Name="percentage", EmitDefaultValue=false)]
+        public float? Percentage { get; set; }
+
+
+
+        /// <summary>
+        /// Minimum number of evaluations to create when percentage sampling is used.
+        /// </summary>
+        /// <value>Minimum number of evaluations to create when percentage sampling is used.</value>
+        [DataMember(Name="minimum", EmitDefaultValue=false)]
+        public int? Minimum { get; set; }
+
+
+
+        /// <summary>
+        /// Only create evaluations for conversations where the agent&#39;s connected time satisfies this duration condition. Connected time runs from when the agent connected until the conversation ended, excluding alerting, dialing and wrap-up.
+        /// </summary>
+        /// <value>Only create evaluations for conversations where the agent&#39;s connected time satisfies this duration condition. Connected time runs from when the agent connected until the conversation ended, excluding alerting, dialing and wrap-up.</value>
+        [DataMember(Name="agentConnectedTimeCriteria", EmitDefaultValue=false)]
+        public DurationCondition AgentConnectedTimeCriteria { get; set; }
+
+
         /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
@@ -102,6 +136,9 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  EvaluationForm: ").Append(EvaluationForm).Append("\n");
             sb.Append("  TimeInterval: ").Append(TimeInterval).Append("\n");
             sb.Append("  TimeZone: ").Append(TimeZone).Append("\n");
+            sb.Append("  Percentage: ").Append(Percentage).Append("\n");
+            sb.Append("  Minimum: ").Append(Minimum).Append("\n");
+            sb.Append("  AgentConnectedTimeCriteria: ").Append(AgentConnectedTimeCriteria).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -171,6 +208,21 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.TimeZone == other.TimeZone ||
                     this.TimeZone != null &&
                     this.TimeZone.Equals(other.TimeZone)
+                ) &&
+                (
+                    this.Percentage == other.Percentage ||
+                    this.Percentage != null &&
+                    this.Percentage.Equals(other.Percentage)
+                ) &&
+                (
+                    this.Minimum == other.Minimum ||
+                    this.Minimum != null &&
+                    this.Minimum.Equals(other.Minimum)
+                ) &&
+                (
+                    this.AgentConnectedTimeCriteria == other.AgentConnectedTimeCriteria ||
+                    this.AgentConnectedTimeCriteria != null &&
+                    this.AgentConnectedTimeCriteria.Equals(other.AgentConnectedTimeCriteria)
                 );
         }
 
@@ -202,6 +254,15 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.TimeZone != null)
                     hash = hash * 59 + this.TimeZone.GetHashCode();
+
+                if (this.Percentage != null)
+                    hash = hash * 59 + this.Percentage.GetHashCode();
+
+                if (this.Minimum != null)
+                    hash = hash * 59 + this.Minimum.GetHashCode();
+
+                if (this.AgentConnectedTimeCriteria != null)
+                    hash = hash * 59 + this.AgentConnectedTimeCriteria.GetHashCode();
 
                 return hash;
             }

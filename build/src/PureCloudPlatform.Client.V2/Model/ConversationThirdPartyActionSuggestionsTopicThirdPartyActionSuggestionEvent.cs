@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -128,7 +129,13 @@ namespace PureCloudPlatform.Client.V2.Model
             /// Enum Sentiment for "Sentiment"
             /// </summary>
             [EnumMember(Value = "Sentiment")]
-            Sentiment
+            Sentiment,
+            
+            /// <summary>
+            /// Enum Consultjoin for "ConsultJoin"
+            /// </summary>
+            [EnumMember(Value = "ConsultJoin")]
+            Consultjoin
         }
         /// <summary>
         /// Gets or Sets EngagementType

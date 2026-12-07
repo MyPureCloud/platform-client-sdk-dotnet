@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.V2StaTopicsDetectedRealtimeTopicRealTimeTopicTag
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -11,8 +12,7 @@
 | **Participant** | **string** |  | [optional] |
 | **TopicPhrase** | **string** |  | [optional] |
 | **MatchedTranscript** | **string** |  | [optional] |
-| **Confidence** | **long?** |  | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 277.0.0_
+_PureCloudPlatform.Client.V2 278.0.0_

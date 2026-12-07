@@ -8,12 +8,14 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
 {
     /// <summary>
     /// StaticListValues
+    /// StaticListValues is a child class of ListValues.
     /// </summary>
     [DataContract]
     public partial class StaticListValues : ListValues,  IEquatable<StaticListValues>
@@ -52,24 +54,37 @@ namespace PureCloudPlatform.Client.V2.Model
         [DataMember(Name="matchType", EmitDefaultValue=false)]
         public MatchTypeEnum? MatchType { get; set; }
 
+
         /// <summary>
         /// Initializes a new instance of the <see cref="StaticListValues" /> class.
         /// </summary>
         [JsonConstructorAttribute]
-        protected StaticListValues() { }
+        protected StaticListValues() {
+            this.Type = "Static";
+        }
+
         /// <summary>
         /// Initializes a new instance of the <see cref="StaticListValues" /> class.
         /// </summary>
         /// <param name="Items">Array of list items. Each item contains a value and optional synonyms. (required).</param>
         /// <param name="MatchType">Defines how matching should work. (required).</param>
-        public StaticListValues(List<ListItem> Items = null, MatchTypeEnum? MatchType = null)
+        public StaticListValues(
+            List<ListItem> Items = null,
+            MatchTypeEnum? MatchType = null
+        )
         {
+            this.Type = "Static";
             this.Items = Items;
             this.MatchType = MatchType;
-            
         }
         
-
+        /// <summary>
+        /// Validation type discriminator.
+        /// </summary>
+        /// <value>Validation type discriminator.</value>
+        [DataMember(Name="type", EmitDefaultValue=false)]
+        [JsonProperty("type")]
+        public override string Type { get; set; } = "Static";
 
         /// <summary>
         /// Array of list items. Each item contains a value and optional synonyms.
@@ -77,8 +92,6 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <value>Array of list items. Each item contains a value and optional synonyms.</value>
         [DataMember(Name="items", EmitDefaultValue=false)]
         public List<ListItem> Items { get; set; }
-
-
 
 
         /// <summary>
@@ -90,6 +103,7 @@ namespace PureCloudPlatform.Client.V2.Model
             var sb = new StringBuilder();
             sb.Append("class StaticListValues {\n");
 
+            sb.Append("  Type: ").Append(Type).Append("\n");
             sb.Append("  Items: ").Append(Items).Append("\n");
             sb.Append("  MatchType: ").Append(MatchType).Append("\n");
             sb.Append("}\n");
@@ -133,6 +147,11 @@ namespace PureCloudPlatform.Client.V2.Model
 
             return true &&
                 (
+                    this.Type == other.Type ||
+                    this.Type != null &&
+                    this.Type.Equals(other.Type)
+                ) &&
+                (
                     this.Items == other.Items ||
                     this.Items != null &&
                     this.Items.SequenceEqual(other.Items)
@@ -155,6 +174,9 @@ namespace PureCloudPlatform.Client.V2.Model
             {
                 int hash = 41;
                 // Suitable nullity checks etc, of course :)
+                if (this.Type != null)
+                    hash = hash * 59 + this.Type.GetHashCode();
+
                 if (this.Items != null)
                     hash = hash * 59 + this.Items.GetHashCode();
 

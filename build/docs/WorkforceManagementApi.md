@@ -196,6 +196,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**GetWorkforcemanagementTimeoffrequest**](#GetWorkforcemanagementTimeoffrequest) | **Get** /api/v2/workforcemanagement/timeoffrequests/{timeOffRequestId} | Get a time off request for the current user |
 | [**GetWorkforcemanagementTimeoffrequestWaitlistpositions**](#GetWorkforcemanagementTimeoffrequestWaitlistpositions) | **Get** /api/v2/workforcemanagement/timeoffrequests/{timeOffRequestId}/waitlistpositions | Get the daily waitlist positions of a time off request for the current user |
 | [**GetWorkforcemanagementTimeoffrequests**](#GetWorkforcemanagementTimeoffrequests) | **Get** /api/v2/workforcemanagement/timeoffrequests | Get a list of time off requests for the current user |
+| [**GetWorkforcemanagementTimeoffrequestsEvaluateJob**](#GetWorkforcemanagementTimeoffrequestsEvaluateJob) | **Get** /api/v2/workforcemanagement/timeoffrequests/evaluate/jobs/{jobId} | Query the status of time-off request evaluation job operation. Only the user who started the operation can query the status |
 | [**GetWorkforcemanagementUnavailabletimesSettings**](#GetWorkforcemanagementUnavailabletimesSettings) | **Get** /api/v2/workforcemanagement/unavailabletimes/settings | Get availability management unit&#39;s settings for agent |
 | [**GetWorkforcemanagementUnavailabletimesValidationJob**](#GetWorkforcemanagementUnavailabletimesValidationJob) | **Get** /api/v2/workforcemanagement/unavailabletimes/validation/jobs/{jobId} | Query agent unavailable times validation job |
 | [**GetWorkforcemanagementUserWorkplanbidranks**](#GetWorkforcemanagementUserWorkplanbidranks) | **Get** /api/v2/workforcemanagement/users/{userId}/workplanbidranks | Get work plan bid ranks for a user |
@@ -247,6 +248,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PatchWorkforcemanagementManagementunitWorkplanrotation**](#PatchWorkforcemanagementManagementunitWorkplanrotation) | **Patch** /api/v2/workforcemanagement/managementunits/{managementUnitId}/workplanrotations/{workPlanRotationId} | Update a work plan rotation |
 | [**PatchWorkforcemanagementSchedulingpreferences**](#PatchWorkforcemanagementSchedulingpreferences) | **Patch** /api/v2/workforcemanagement/schedulingpreferences | Update agent scheduling preferences |
 | [**PatchWorkforcemanagementTimeoffrequest**](#PatchWorkforcemanagementTimeoffrequest) | **Patch** /api/v2/workforcemanagement/timeoffrequests/{timeOffRequestId} | Update a time off request for the current user |
+| [**PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus**](#PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus) | **Patch** /api/v2/workforcemanagement/timeoffrequests/evaluate/jobs/{jobId}/status | Update status of time-off request evaluation job operation |
 | [**PatchWorkforcemanagementUnavailabletimes**](#PatchWorkforcemanagementUnavailabletimes) | **Patch** /api/v2/workforcemanagement/unavailabletimes | Update agent unavailable times |
 | [**PatchWorkforcemanagementUserWorkplanbidranks**](#PatchWorkforcemanagementUserWorkplanbidranks) | **Patch** /api/v2/workforcemanagement/users/{userId}/workplanbidranks | Update work plan bid ranks for a user |
 | [**PatchWorkforcemanagementUsersWorkplanbidranksBulk**](#PatchWorkforcemanagementUsersWorkplanbidranksBulk) | **Patch** /api/v2/workforcemanagement/users/workplanbidranks/bulk | Update bulk work plan bid ranks on users. Max 50 users can be updated at a time. |
@@ -366,6 +368,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PostWorkforcemanagementManagementunitTimeofflimitsValuesQuery**](#PostWorkforcemanagementManagementunitTimeofflimitsValuesQuery) | **Post** /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeofflimits/values/query | Retrieves time off limit related values based on a given set of filters. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values/query instead |
 | [**PostWorkforcemanagementManagementunitTimeoffplans**](#PostWorkforcemanagementManagementunitTimeoffplans) | **Post** /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffplans | Creates a new time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans instead |
 | [**PostWorkforcemanagementManagementunitTimeoffrequests**](#PostWorkforcemanagementManagementunitTimeoffrequests) | **Post** /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffrequests | Create a new time off request |
+| [**PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs**](#PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs) | **Post** /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffrequests/evaluate/jobs | Evaluate a list of time-off requests for auto-approval |
 | [**PostWorkforcemanagementManagementunitTimeoffrequestsIntegrationstatusQuery**](#PostWorkforcemanagementManagementunitTimeoffrequestsIntegrationstatusQuery) | **Post** /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffrequests/integrationstatus/query | Retrieves integration statuses for a list of time off requests |
 | [**PostWorkforcemanagementManagementunitTimeoffrequestsQuery**](#PostWorkforcemanagementManagementunitTimeoffrequestsQuery) | **Post** /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffrequests/query | Fetches time off requests matching the conditions specified in the request body |
 | [**PostWorkforcemanagementManagementunitTimeoffrequestsWaitlistpositionsQuery**](#PostWorkforcemanagementManagementunitTimeoffrequestsWaitlistpositionsQuery) | **Post** /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffrequests/waitlistpositions/query | Retrieves daily waitlist position for a list of time off requests |
@@ -12993,6 +12996,69 @@ This endpoint does require any parameters.
 [**TimeOffRequestList**](TimeOffRequestList)
 
 
+## GetWorkforcemanagementTimeoffrequestsEvaluateJob
+
+> [**EvaluateTimeOffResponse**](EvaluateTimeOffResponse) GetWorkforcemanagementTimeoffrequestsEvaluateJob (string jobId)
+
+
+Query the status of time-off request evaluation job operation. Only the user who started the operation can query the status
+
+Job details are only retained if the initial request returned a 202 ACCEPTED response
+
+Requires NO permissions: 
+
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetWorkforcemanagementTimeoffrequestsEvaluateJobExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var jobId = jobId_example;  // string | The job id.
+
+            try
+            { 
+                // Query the status of time-off request evaluation job operation. Only the user who started the operation can query the status
+                EvaluateTimeOffResponse result = apiInstance.GetWorkforcemanagementTimeoffrequestsEvaluateJob(jobId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.GetWorkforcemanagementTimeoffrequestsEvaluateJob: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **jobId** | **string**| The job id. |  |
+
+### Return type
+
+[**EvaluateTimeOffResponse**](EvaluateTimeOffResponse)
+
+
 ## GetWorkforcemanagementUnavailabletimesSettings
 
 > [**ManagementUnitAvailabilitySettingsResponse**](ManagementUnitAvailabilitySettingsResponse) GetWorkforcemanagementUnavailabletimesSettings ()
@@ -16321,6 +16387,71 @@ namespace Example
 ### Return type
 
 [**TimeOffRequestResponse**](TimeOffRequestResponse)
+
+
+## PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus
+
+> [**EvaluateTimeOffJobResponse**](EvaluateTimeOffJobResponse) PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus (string jobId, UpdateEvaluateTimeOffJobStatus body)
+
+
+Update status of time-off request evaluation job operation
+
+This endpoint acknowledges the cancellation request, but does not wait for the job to stop. A successful response only indicates that the cancellation has been requested. The job may continue running until it reaches a cancellation point and terminates
+
+Requires NO permissions: 
+
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatusExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var jobId = jobId_example;  // string | The job id.
+            var body = new UpdateEvaluateTimeOffJobStatus(); // UpdateEvaluateTimeOffJobStatus | The request body
+
+            try
+            { 
+                // Update status of time-off request evaluation job operation
+                EvaluateTimeOffJobResponse result = apiInstance.PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus(jobId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **jobId** | **string**| The job id. |  |
+| **body** | [**UpdateEvaluateTimeOffJobStatus**](UpdateEvaluateTimeOffJobStatus)| The request body |  |
+
+### Return type
+
+[**EvaluateTimeOffJobResponse**](EvaluateTimeOffJobResponse)
 
 
 ## PatchWorkforcemanagementUnavailabletimes
@@ -24149,6 +24280,70 @@ namespace Example
 [**TimeOffRequestList**](TimeOffRequestList)
 
 
+## PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs
+
+> [**EvaluateTimeOffJobResponse**](EvaluateTimeOffJobResponse) PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs (string managementUnitId, EvaluateTimeOffRequest body)
+
+
+Evaluate a list of time-off requests for auto-approval
+
+Requires ANY permissions: 
+
+* wfm:timeOffRequest:edit
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var managementUnitId = managementUnitId_example;  // string | The ID of the management unit.
+            var body = new EvaluateTimeOffRequest(); // EvaluateTimeOffRequest | body
+
+            try
+            { 
+                // Evaluate a list of time-off requests for auto-approval
+                EvaluateTimeOffJobResponse result = apiInstance.PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs(managementUnitId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **managementUnitId** | **string**| The ID of the management unit. |  |
+| **body** | [**EvaluateTimeOffRequest**](EvaluateTimeOffRequest)| body |  |
+
+### Return type
+
+[**EvaluateTimeOffJobResponse**](EvaluateTimeOffJobResponse)
+
+
 ## PostWorkforcemanagementManagementunitTimeoffrequestsIntegrationstatusQuery
 
 > [**UserTimeOffIntegrationStatusResponseListing**](UserTimeOffIntegrationStatusResponseListing) PostWorkforcemanagementManagementunitTimeoffrequestsIntegrationstatusQuery (string managementUnitId, QueryTimeOffIntegrationStatusRequest body)
@@ -26770,4 +26965,4 @@ namespace Example
 [**AgentScheduleBiddingPreferenceResponse**](AgentScheduleBiddingPreferenceResponse)
 
 
-_PureCloudPlatform.Client.V2 277.0.0_
+_PureCloudPlatform.Client.V2 278.0.0_

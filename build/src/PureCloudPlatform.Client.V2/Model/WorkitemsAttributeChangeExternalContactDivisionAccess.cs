@@ -1,0 +1,202 @@
+using System;
+using System.Linq;
+using System.IO;
+using System.Text;
+using System.Collections;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Runtime.Serialization;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
+using PureCloudPlatform.Client.V2.Client;
+
+namespace PureCloudPlatform.Client.V2.Model
+{
+    /// <summary>
+    /// WorkitemsAttributeChangeExternalContactDivisionAccess
+    /// </summary>
+    [DataContract]
+    public partial class WorkitemsAttributeChangeExternalContactDivisionAccess :  IEquatable<WorkitemsAttributeChangeExternalContactDivisionAccess>
+    {
+        /// <summary>
+        /// New property value
+        /// </summary>
+        /// <value>New property value</value>
+        [JsonConverter(typeof(UpgradeSdkEnumConverter))]
+        public enum NewValueEnum
+        {
+            /// <summary>
+            /// Your SDK version is out of date and an unknown enum value was encountered. 
+            /// Please upgrade the SDK using the command "Upgrade-Package PureCloudApiSdk" 
+            /// in the Package Manager Console
+            /// </summary>
+            [EnumMember(Value = "OUTDATED_SDK_VERSION")]
+            OutdatedSdkVersion,
+            
+            /// <summary>
+            /// Enum Samedivisiononly for "SameDivisionOnly"
+            /// </summary>
+            [EnumMember(Value = "SameDivisionOnly")]
+            Samedivisiononly,
+            
+            /// <summary>
+            /// Enum Unassignedallowed for "UnassignedAllowed"
+            /// </summary>
+            [EnumMember(Value = "UnassignedAllowed")]
+            Unassignedallowed,
+            
+            /// <summary>
+            /// Enum Anydivisionallowed for "AnyDivisionAllowed"
+            /// </summary>
+            [EnumMember(Value = "AnyDivisionAllowed")]
+            Anydivisionallowed
+        }
+        /// <summary>
+        /// Old property value
+        /// </summary>
+        /// <value>Old property value</value>
+        [JsonConverter(typeof(UpgradeSdkEnumConverter))]
+        public enum OldValueEnum
+        {
+            /// <summary>
+            /// Your SDK version is out of date and an unknown enum value was encountered. 
+            /// Please upgrade the SDK using the command "Upgrade-Package PureCloudApiSdk" 
+            /// in the Package Manager Console
+            /// </summary>
+            [EnumMember(Value = "OUTDATED_SDK_VERSION")]
+            OutdatedSdkVersion,
+            
+            /// <summary>
+            /// Enum Samedivisiononly for "SameDivisionOnly"
+            /// </summary>
+            [EnumMember(Value = "SameDivisionOnly")]
+            Samedivisiononly,
+            
+            /// <summary>
+            /// Enum Unassignedallowed for "UnassignedAllowed"
+            /// </summary>
+            [EnumMember(Value = "UnassignedAllowed")]
+            Unassignedallowed,
+            
+            /// <summary>
+            /// Enum Anydivisionallowed for "AnyDivisionAllowed"
+            /// </summary>
+            [EnumMember(Value = "AnyDivisionAllowed")]
+            Anydivisionallowed
+        }
+        /// <summary>
+        /// New property value
+        /// </summary>
+        /// <value>New property value</value>
+        [DataMember(Name="newValue", EmitDefaultValue=false)]
+        public NewValueEnum? NewValue { get; set; }
+        /// <summary>
+        /// Old property value
+        /// </summary>
+        /// <value>Old property value</value>
+        [DataMember(Name="oldValue", EmitDefaultValue=false)]
+        public OldValueEnum? OldValue { get; set; }
+        /// <summary>
+        /// Initializes a new instance of the <see cref="WorkitemsAttributeChangeExternalContactDivisionAccess" /> class.
+        /// </summary>
+        /// <param name="NewValue">New property value.</param>
+        /// <param name="OldValue">Old property value.</param>
+        public WorkitemsAttributeChangeExternalContactDivisionAccess(NewValueEnum? NewValue = null, OldValueEnum? OldValue = null)
+        {
+            this.NewValue = NewValue;
+            this.OldValue = OldValue;
+            
+        }
+        
+
+
+
+
+
+        /// <summary>
+        /// Returns the string presentation of the object
+        /// </summary>
+        /// <returns>String presentation of the object</returns>
+        public override string ToString()
+        {
+            var sb = new StringBuilder();
+            sb.Append("class WorkitemsAttributeChangeExternalContactDivisionAccess {\n");
+
+            sb.Append("  NewValue: ").Append(NewValue).Append("\n");
+            sb.Append("  OldValue: ").Append(OldValue).Append("\n");
+            sb.Append("}\n");
+            return sb.ToString();
+        }
+  
+        /// <summary>
+        /// Returns the JSON string presentation of the object
+        /// </summary>
+        /// <returns>JSON string presentation of the object</returns>
+        public string ToJson()
+        {
+            return JsonConvert.SerializeObject(this, new JsonSerializerSettings
+            {
+                MetadataPropertyHandling = MetadataPropertyHandling.Ignore,
+                Formatting = Formatting.Indented
+            });
+        }
+
+        /// <summary>
+        /// Returns true if objects are equal
+        /// </summary>
+        /// <param name="obj">Object to be compared</param>
+        /// <returns>Boolean</returns>
+        public override bool Equals(object obj)
+        {
+            // credit: http://stackoverflow.com/a/10454552/677735
+            return this.Equals(obj as WorkitemsAttributeChangeExternalContactDivisionAccess);
+        }
+
+        /// <summary>
+        /// Returns true if WorkitemsAttributeChangeExternalContactDivisionAccess instances are equal
+        /// </summary>
+        /// <param name="other">Instance of WorkitemsAttributeChangeExternalContactDivisionAccess to be compared</param>
+        /// <returns>Boolean</returns>
+        public bool Equals(WorkitemsAttributeChangeExternalContactDivisionAccess other)
+        {
+            // credit: http://stackoverflow.com/a/10454552/677735
+            if (other == null)
+                return false;
+
+            return true &&
+                (
+                    this.NewValue == other.NewValue ||
+                    this.NewValue != null &&
+                    this.NewValue.Equals(other.NewValue)
+                ) &&
+                (
+                    this.OldValue == other.OldValue ||
+                    this.OldValue != null &&
+                    this.OldValue.Equals(other.OldValue)
+                );
+        }
+
+        /// <summary>
+        /// Gets the hash code
+        /// </summary>
+        /// <returns>Hash code</returns>
+        public override int GetHashCode()
+        {
+            // credit: http://stackoverflow.com/a/263416/677735
+            unchecked // Overflow is fine, just wrap
+            {
+                int hash = 41;
+                // Suitable nullity checks etc, of course :)
+                if (this.NewValue != null)
+                    hash = hash * 59 + this.NewValue.GetHashCode();
+
+                if (this.OldValue != null)
+                    hash = hash * 59 + this.OldValue.GetHashCode();
+
+                return hash;
+            }
+        }
+    }
+
+}

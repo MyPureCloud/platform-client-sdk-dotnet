@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -51,12 +52,14 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="Channels">The channels on which video chat is available.</param>
         /// <param name="Agent">Video Settings for agent.</param>
         /// <param name="User">Video Settings for user.</param>
-        public VideoSettings(bool? Enabled = null, List<ChannelsEnum> Channels = null, AgentVideoSettings Agent = null, UserVideoSettings User = null)
+        /// <param name="Recording">Video chat recording and customer consent settings.</param>
+        public VideoSettings(bool? Enabled = null, List<ChannelsEnum> Channels = null, AgentVideoSettings Agent = null, UserVideoSettings User = null, VideoRecordingSettings Recording = null)
         {
             this.Enabled = Enabled;
             this.Channels = Channels;
             this.Agent = Agent;
             this.User = User;
+            this.Recording = Recording;
             
         }
         
@@ -97,6 +100,15 @@ namespace PureCloudPlatform.Client.V2.Model
         public UserVideoSettings User { get; set; }
 
 
+
+        /// <summary>
+        /// Video chat recording and customer consent settings
+        /// </summary>
+        /// <value>Video chat recording and customer consent settings</value>
+        [DataMember(Name="recording", EmitDefaultValue=false)]
+        public VideoRecordingSettings Recording { get; set; }
+
+
         /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
@@ -110,6 +122,7 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  Channels: ").Append(Channels).Append("\n");
             sb.Append("  Agent: ").Append(Agent).Append("\n");
             sb.Append("  User: ").Append(User).Append("\n");
+            sb.Append("  Recording: ").Append(Recording).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -169,6 +182,11 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.User == other.User ||
                     this.User != null &&
                     this.User.Equals(other.User)
+                ) &&
+                (
+                    this.Recording == other.Recording ||
+                    this.Recording != null &&
+                    this.Recording.Equals(other.Recording)
                 );
         }
 
@@ -194,6 +212,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.User != null)
                     hash = hash * 59 + this.User.GetHashCode();
+
+                if (this.Recording != null)
+                    hash = hash * 59 + this.Recording.GetHashCode();
 
                 return hash;
             }

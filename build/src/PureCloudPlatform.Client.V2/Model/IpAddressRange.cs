@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -108,7 +109,19 @@ namespace PureCloudPlatform.Client.V2.Model
             /// Enum Encryption for "encryption"
             /// </summary>
             [EnumMember(Value = "encryption")]
-            Encryption
+            Encryption,
+            
+            /// <summary>
+            /// Enum Mcpintegrations for "mcp-integrations"
+            /// </summary>
+            [EnumMember(Value = "mcp-integrations")]
+            Mcpintegrations,
+            
+            /// <summary>
+            /// Enum A2aintegrations for "a2a-integrations"
+            /// </summary>
+            [EnumMember(Value = "a2a-integrations")]
+            A2aintegrations
         }
         /// <summary>
         /// The direction of traffic for the IP range from the perspective of Genesys Cloud (e.g. inbound to Genesys; outbound from Genesys)

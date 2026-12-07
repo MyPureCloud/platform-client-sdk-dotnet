@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -21,15 +22,13 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="V2StaRealtimeCustomerSentimentTopicRealTimeCustomerSentimentMessage" /> class.
         /// </summary>
-        /// <param name="OrganizationId">OrganizationId.</param>
         /// <param name="ConversationId">ConversationId.</param>
         /// <param name="CommunicationId">CommunicationId.</param>
         /// <param name="ProgramId">ProgramId.</param>
         /// <param name="Sentiments">Sentiments.</param>
         /// <param name="Participants">Participants.</param>
-        public V2StaRealtimeCustomerSentimentTopicRealTimeCustomerSentimentMessage(string OrganizationId = null, Guid? ConversationId = null, Guid? CommunicationId = null, Guid? ProgramId = null, List<V2StaRealtimeCustomerSentimentTopicRealTimeSentimentTag> Sentiments = null, List<V2StaRealtimeCustomerSentimentTopicConversationParticipant> Participants = null)
+        public V2StaRealtimeCustomerSentimentTopicRealTimeCustomerSentimentMessage(Guid? ConversationId = null, Guid? CommunicationId = null, Guid? ProgramId = null, List<V2StaRealtimeCustomerSentimentTopicRealTimeSentimentTag> Sentiments = null, List<V2StaRealtimeCustomerSentimentTopicConversationParticipant> Participants = null)
         {
-            this.OrganizationId = OrganizationId;
             this.ConversationId = ConversationId;
             this.CommunicationId = CommunicationId;
             this.ProgramId = ProgramId;
@@ -38,14 +37,6 @@ namespace PureCloudPlatform.Client.V2.Model
             
         }
         
-
-
-        /// <summary>
-        /// Gets or Sets OrganizationId
-        /// </summary>
-        [DataMember(Name="organizationId", EmitDefaultValue=false)]
-        public string OrganizationId { get; set; }
-
 
 
         /// <summary>
@@ -96,7 +87,6 @@ namespace PureCloudPlatform.Client.V2.Model
             var sb = new StringBuilder();
             sb.Append("class V2StaRealtimeCustomerSentimentTopicRealTimeCustomerSentimentMessage {\n");
 
-            sb.Append("  OrganizationId: ").Append(OrganizationId).Append("\n");
             sb.Append("  ConversationId: ").Append(ConversationId).Append("\n");
             sb.Append("  CommunicationId: ").Append(CommunicationId).Append("\n");
             sb.Append("  ProgramId: ").Append(ProgramId).Append("\n");
@@ -143,11 +133,6 @@ namespace PureCloudPlatform.Client.V2.Model
 
             return true &&
                 (
-                    this.OrganizationId == other.OrganizationId ||
-                    this.OrganizationId != null &&
-                    this.OrganizationId.Equals(other.OrganizationId)
-                ) &&
-                (
                     this.ConversationId == other.ConversationId ||
                     this.ConversationId != null &&
                     this.ConversationId.Equals(other.ConversationId)
@@ -185,9 +170,6 @@ namespace PureCloudPlatform.Client.V2.Model
             {
                 int hash = 41;
                 // Suitable nullity checks etc, of course :)
-                if (this.OrganizationId != null)
-                    hash = hash * 59 + this.OrganizationId.GetHashCode();
-
                 if (this.ConversationId != null)
                     hash = hash * 59 + this.ConversationId.GetHashCode();
 
