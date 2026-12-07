@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.EvaluationResponse
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -47,8 +48,9 @@
 | **EvaluationContextId** | **string** | The shared id for different versions of an evaluation | [optional] |
 | **RetractedEvaluation** | [**EvaluationReference**](EvaluationReference) | The previous evaluation version | [optional] |
 | **AiScoring** | [**AiScoring**](AiScoring) | AI scoring details for the evaluation. | [optional] |
+| **SystemSubmitted** | **bool?** | Indicates whether the evaluation was submitted by a system | [optional] |
 | **SelfUri** | **string** | The URI for this object | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 277.0.0_
+_PureCloudPlatform.Client.V2 278.0.0_

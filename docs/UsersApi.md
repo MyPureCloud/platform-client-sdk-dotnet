@@ -77,6 +77,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**GetUsersDevelopmentActivity**](#GetUsersDevelopmentActivity) | **Get** /api/v2/users/development/activities/{activityId} | Get a Development Activity |
 | [**GetUsersExternalidAuthorityNameExternalKey**](#GetUsersExternalidAuthorityNameExternalKey) | **Get** /api/v2/users/externalid/{authorityName}/{externalKey} | Get the user associated with external identifier. |
 | [**GetUsersMe**](#GetUsersMe) | **Get** /api/v2/users/me | Get current user details. |
+| [**GetUsersMeTrustors**](#GetUsersMeTrustors) | **Get** /api/v2/users/me/trustors | List the organizations that have authorized/trusted the current user. |
 | [**GetUsersMeVerifiers**](#GetUsersMeVerifiers) | **Get** /api/v2/users/me/verifiers | Get a list of my verifiers |
 | [**GetUsersQuery**](#GetUsersQuery) | **Get** /api/v2/users/query | Get list of available users, paged by cursor token, No division filtering available so directory:user:view permission for all divisions is required |
 | [**GetUsersSearch**](#GetUsersSearch) | **Get** /api/v2/users/search | Search users using the q64 value returned from a previous search |
@@ -102,6 +103,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PostAuthorizationSubjectBulkremove**](#PostAuthorizationSubjectBulkremove) | **Post** /api/v2/authorization/subjects/{subjectId}/bulkremove | Bulk-remove grants from a subject. |
 | [**PostAuthorizationSubjectBulkreplace**](#PostAuthorizationSubjectBulkreplace) | **Post** /api/v2/authorization/subjects/{subjectId}/bulkreplace | Replace subject&#39;s roles and divisions with the exact list supplied in the request. |
 | [**PostAuthorizationSubjectDivisionRole**](#PostAuthorizationSubjectDivisionRole) | **Post** /api/v2/authorization/subjects/{subjectId}/divisions/{divisionId}/roles/{roleId} | Make a grant of a role in a division |
+| [**PostAuthorizationSubjectDivisionsQuery**](#PostAuthorizationSubjectDivisionsQuery) | **Post** /api/v2/authorization/subjects/{subjectId}/divisions/query | Gets all divisions for a particular user in an org. |
 | [**PostUserExternalid**](#PostUserExternalid) | **Post** /api/v2/users/{userId}/externalid | Create mapping between external identifier and user. Limit 100 per entity. |
 | [**PostUserInvite**](#PostUserInvite) | **Post** /api/v2/users/{userId}/invite | Send an activation email to the user |
 | [**PostUserPassword**](#PostUserPassword) | **Post** /api/v2/users/{userId}/password | Change a users password |
@@ -4711,6 +4713,73 @@ namespace Example
 [**UserMe**](UserMe)
 
 
+## GetUsersMeTrustors
+
+> [**TrustorEntityListing**](TrustorEntityListing) GetUsersMeTrustors (int? pageSize = null, int? pageNumber = null)
+
+
+List the organizations that have authorized/trusted the current user.
+
+This request is not valid when using the Client Credentials OAuth grant.
+
+GetUsersMeTrustors is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+
+Requires NO permissions: 
+
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetUsersMeTrustorsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new UsersApi();
+            var pageSize = 56;  // int? | Page size (optional)  (default to 25)
+            var pageNumber = 56;  // int? | Page number (optional)  (default to 1)
+
+            try
+            { 
+                // List the organizations that have authorized/trusted the current user.
+                TrustorEntityListing result = apiInstance.GetUsersMeTrustors(pageSize, pageNumber);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling UsersApi.GetUsersMeTrustors: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **pageSize** | **int?**| Page size | [optional] [default to 25] |
+| **pageNumber** | **int?**| Page number | [optional] [default to 1] |
+
+### Return type
+
+[**TrustorEntityListing**](TrustorEntityListing)
+
+
 ## GetUsersMeVerifiers
 
 > [**VerifierEntityListing**](VerifierEntityListing) GetUsersMeVerifiers ()
@@ -6323,6 +6392,70 @@ namespace Example
 ### Return type
 
 void (empty response body)
+
+
+## PostAuthorizationSubjectDivisionsQuery
+
+> [**DomainUserDivisionsResultListing**](DomainUserDivisionsResultListing) PostAuthorizationSubjectDivisionsQuery (string subjectId, List<string> body)
+
+
+Gets all divisions for a particular user in an org.
+
+Requires ANY permissions: 
+
+* authorization:grant:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostAuthorizationSubjectDivisionsQueryExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new UsersApi();
+            var subjectId = subjectId_example;  // string | Subject ID (user or group)
+            var body = new List<string>(); // List<string> | DivisionPermissionQuery
+
+            try
+            { 
+                // Gets all divisions for a particular user in an org.
+                DomainUserDivisionsResultListing result = apiInstance.PostAuthorizationSubjectDivisionsQuery(subjectId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling UsersApi.PostAuthorizationSubjectDivisionsQuery: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **subjectId** | **string**| Subject ID (user or group) |  |
+| **body** | [**List<string>**](string)| DivisionPermissionQuery |  |
+
+### Return type
+
+[**DomainUserDivisionsResultListing**](DomainUserDivisionsResultListing)
 
 
 ## PostUserExternalid
@@ -8543,4 +8676,4 @@ namespace Example
 void (empty response body)
 
 
-_PureCloudPlatform.Client.V2 277.0.0_
+_PureCloudPlatform.Client.V2 278.0.0_

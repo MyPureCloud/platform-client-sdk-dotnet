@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.TestTopicPhraseJob
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -11,10 +12,10 @@
 | **CreatedBy** | [**AddressableEntityRef**](AddressableEntityRef) |  | [optional] |
 | **DateCreated** | **DateTime?** | Date time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss[.mmm]Z | [optional] |
 | **DateModified** | **DateTime?** | Date time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss[.mmm]Z | [optional] |
-| **ProcessedTranscriptsCount** | **int?** |  | [optional] |
-| **MatchedTranscriptsCount** | **int?** |  | [optional] |
+| **ProcessedTranscriptsCount** | **int?** | Total count of transcripts processed. 0 until the job is completed | [optional] |
+| **MatchedTranscriptsCount** | **int?** | Count of transcripts that matched the phrase. 0 until the job is completed | [optional] |
 | **SelfUri** | **string** | The URI for this object | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 277.0.0_
+_PureCloudPlatform.Client.V2 278.0.0_

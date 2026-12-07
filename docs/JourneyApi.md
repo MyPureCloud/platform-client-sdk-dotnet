@@ -11,7 +11,6 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**DeleteJourneyActiontemplate**](#DeleteJourneyActiontemplate) | **Delete** /api/v2/journey/actiontemplates/{actionTemplateId} | Delete a single action template. |
 | [**DeleteJourneyExternaleventsConfiguration**](#DeleteJourneyExternaleventsConfiguration) | **Delete** /api/v2/journey/externalevents/configurations/{configId} | Delete an external events configuration. |
 | [**DeleteJourneyExternaleventsSchema**](#DeleteJourneyExternaleventsSchema) | **Delete** /api/v2/journey/externalevents/schemas/{schemaId} | Delete a schema |
-| [**DeleteJourneyOutcome**](#DeleteJourneyOutcome) | **Delete** /api/v2/journey/outcomes/{outcomeId} | Deprecated. Delete an outcome. |
 | [**DeleteJourneyOutcomesPredictor**](#DeleteJourneyOutcomesPredictor) | **Delete** /api/v2/journey/outcomes/predictors/{predictorId} | Deprecated. Delete an outcome predictor. |
 | [**DeleteJourneySegment**](#DeleteJourneySegment) | **Delete** /api/v2/journey/segments/{segmentId} | Delete a segment. |
 | [**DeleteJourneyView**](#DeleteJourneyView) | **Delete** /api/v2/journey/views/{viewId} | Delete a Journey View by ID |
@@ -38,8 +37,6 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**GetJourneyExternaleventsSchemasCoretype**](#GetJourneyExternaleventsSchemasCoretype) | **Get** /api/v2/journey/externalevents/schemas/coretypes/{coreTypeName} | Get a core type from which all schemas are built |
 | [**GetJourneyExternaleventsSchemasCoretypes**](#GetJourneyExternaleventsSchemasCoretypes) | **Get** /api/v2/journey/externalevents/schemas/coretypes | Get the list of core types enabled for a specific namespace. |
 | [**GetJourneyExternaleventsSchemasLimits**](#GetJourneyExternaleventsSchemasLimits) | **Get** /api/v2/journey/externalevents/schemas/limits | Get quantitative limits on schemas |
-| [**GetJourneyOutcome**](#GetJourneyOutcome) | **Get** /api/v2/journey/outcomes/{outcomeId} | Deprecated. Retrieve a single outcome. |
-| [**GetJourneyOutcomes**](#GetJourneyOutcomes) | **Get** /api/v2/journey/outcomes | Deprecated. Retrieve all outcomes. |
 | [**GetJourneyOutcomesAttributionsJob**](#GetJourneyOutcomesAttributionsJob) | **Get** /api/v2/journey/outcomes/attributions/jobs/{jobId} | Deprecated. Get job status. |
 | [**GetJourneyOutcomesAttributionsJobResults**](#GetJourneyOutcomesAttributionsJobResults) | **Get** /api/v2/journey/outcomes/attributions/jobs/{jobId}/results | Deprecated. Get outcome attribution entities from completed job. |
 | [**GetJourneyOutcomesPredictor**](#GetJourneyOutcomesPredictor) | **Get** /api/v2/journey/outcomes/predictors/{predictorId} | Deprecated. Retrieve a single outcome predictor. |
@@ -60,6 +57,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**GetJourneyViewVersionJobsLatest**](#GetJourneyViewVersionJobsLatest) | **Get** /api/v2/journey/views/{viewId}/versions/{journeyVersionId}/jobs/latest | Get the latest job of a journey view version. |
 | [**GetJourneyViews**](#GetJourneyViews) | **Get** /api/v2/journey/views | Get a list of Journey Views |
 | [**GetJourneyViewsDataDetails**](#GetJourneyViewsDataDetails) | **Get** /api/v2/journey/views/data/details | Get details about the data available for journey queries including oldest and newest event dates |
+| [**GetJourneyViewsEffortScores**](#GetJourneyViewsEffortScores) | **Get** /api/v2/journey/views/effort/scores | Get effort score data |
 | [**GetJourneyViewsEventdefinition**](#GetJourneyViewsEventdefinition) | **Get** /api/v2/journey/views/eventdefinitions/{eventDefinitionId} | Get an Event Definition |
 | [**GetJourneyViewsEventdefinitions**](#GetJourneyViewsEventdefinitions) | **Get** /api/v2/journey/views/eventdefinitions | Get a list of Event Definitions |
 | [**GetJourneyViewsEventdefinitionsExternal**](#GetJourneyViewsEventdefinitionsExternal) | **Get** /api/v2/journey/views/eventdefinitions/external | Get external events for journey views |
@@ -70,7 +68,6 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PatchJourneyActionmap**](#PatchJourneyActionmap) | **Patch** /api/v2/journey/actionmaps/{actionMapId} | Update single action map. |
 | [**PatchJourneyActiontemplate**](#PatchJourneyActiontemplate) | **Patch** /api/v2/journey/actiontemplates/{actionTemplateId} | Update a single action template. |
 | [**PatchJourneyExternaleventsConfiguration**](#PatchJourneyExternaleventsConfiguration) | **Patch** /api/v2/journey/externalevents/configurations/{configId} | Update an external events configuration. |
-| [**PatchJourneyOutcome**](#PatchJourneyOutcome) | **Patch** /api/v2/journey/outcomes/{outcomeId} | Deprecated. Update an outcome. |
 | [**PatchJourneySegment**](#PatchJourneySegment) | **Patch** /api/v2/journey/segments/{segmentId} | Update a segment. |
 | [**PatchJourneyViewVersionJob**](#PatchJourneyViewVersionJob) | **Patch** /api/v2/journey/views/{viewId}/versions/{journeyVersionId}/jobs/{jobId} | Update the job for a journey view version. Only the status can be changed and only to Cancelled |
 | [**PostAnalyticsJourneysAggregatesJobs**](#PostAnalyticsJourneysAggregatesJobs) | **Post** /api/v2/analytics/journeys/aggregates/jobs | Query for journey aggregates asynchronously |
@@ -86,7 +83,6 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PostJourneyExternaleventsConfigurations**](#PostJourneyExternaleventsConfigurations) | **Post** /api/v2/journey/externalevents/configurations | Create an external events configuration. |
 | [**PostJourneyExternaleventsSchemas**](#PostJourneyExternaleventsSchemas) | **Post** /api/v2/journey/externalevents/schemas | Create a schema |
 | [**PostJourneyFlowsPathsQuery**](#PostJourneyFlowsPathsQuery) | **Post** /api/v2/journey/flows/paths/query | Query for flow paths. |
-| [**PostJourneyOutcomes**](#PostJourneyOutcomes) | **Post** /api/v2/journey/outcomes | Deprecated. Create an outcome. |
 | [**PostJourneyOutcomesAttributionsJobs**](#PostJourneyOutcomesAttributionsJobs) | **Post** /api/v2/journey/outcomes/attributions/jobs | Deprecated. Create Outcome Attributions |
 | [**PostJourneyOutcomesPredictors**](#PostJourneyOutcomesPredictors) | **Post** /api/v2/journey/outcomes/predictors | Deprecated. Create an outcome predictor. |
 | [**PostJourneySegments**](#PostJourneySegments) | **Post** /api/v2/journey/segments | Create a segment. |
@@ -404,72 +400,6 @@ namespace Example
 |Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **schemaId** | **string**| Schema ID |  |
-
-### Return type
-
-void (empty response body)
-
-
-## DeleteJourneyOutcome
-
-> void DeleteJourneyOutcome (string outcomeId)
-
-:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
-This resource has been deprecated
-:::
-
-Deprecated. Delete an outcome.
-
-Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
-
-Requires ANY permissions: 
-
-* journey:outcome:delete
-
-### Example
-```{"language":"csharp"}
-using System;
-using System.Diagnostics;
-using PureCloudPlatform.Client.V2.Api;
-using PureCloudPlatform.Client.V2.Client;
-using PureCloudPlatform.Client.V2.Model;
-
-namespace Example
-{
-    public class DeleteJourneyOutcomeExample
-    {
-        public void main()
-        { 
-            // Configure OAuth2 access token for authorization: PureCloud OAuth
-            // The following example is using the Authorization Code Grant
-            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
-                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
-                "http://redirecturi.com/",
-                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
-
-            var apiInstance = new JourneyApi();
-            var outcomeId = outcomeId_example;  // string | ID of the outcome.
-
-            try
-            { 
-                // Deprecated. Delete an outcome.
-                apiInstance.DeleteJourneyOutcome(outcomeId);
-            }
-            catch (Exception e)
-            {
-                Debug.Print("Exception when calling JourneyApi.DeleteJourneyOutcome: " + e.Message );
-            }
-        }
-    }
-}
-```
-
-### Parameters
-
-
-|Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **outcomeId** | **string**| ID of the outcome. |  |
 
 ### Return type
 
@@ -2150,150 +2080,6 @@ This endpoint does require any parameters.
 [**SchemaQuantityLimits**](SchemaQuantityLimits)
 
 
-## GetJourneyOutcome
-
-> [**Outcome**](Outcome) GetJourneyOutcome (string outcomeId)
-
-:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
-This resource has been deprecated
-:::
-
-Deprecated. Retrieve a single outcome.
-
-Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
-
-Requires ANY permissions: 
-
-* journey:outcome:view
-
-### Example
-```{"language":"csharp"}
-using System;
-using System.Diagnostics;
-using PureCloudPlatform.Client.V2.Api;
-using PureCloudPlatform.Client.V2.Client;
-using PureCloudPlatform.Client.V2.Model;
-
-namespace Example
-{
-    public class GetJourneyOutcomeExample
-    {
-        public void main()
-        { 
-            // Configure OAuth2 access token for authorization: PureCloud OAuth
-            // The following example is using the Authorization Code Grant
-            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
-                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
-                "http://redirecturi.com/",
-                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
-
-            var apiInstance = new JourneyApi();
-            var outcomeId = outcomeId_example;  // string | ID of the outcome.
-
-            try
-            { 
-                // Deprecated. Retrieve a single outcome.
-                Outcome result = apiInstance.GetJourneyOutcome(outcomeId);
-                Debug.WriteLine(result);
-            }
-            catch (Exception e)
-            {
-                Debug.Print("Exception when calling JourneyApi.GetJourneyOutcome: " + e.Message );
-            }
-        }
-    }
-}
-```
-
-### Parameters
-
-
-|Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **outcomeId** | **string**| ID of the outcome. |  |
-
-### Return type
-
-[**Outcome**](Outcome)
-
-
-## GetJourneyOutcomes
-
-> [**OutcomeListing**](OutcomeListing) GetJourneyOutcomes (int? pageNumber = null, int? pageSize = null, string sortBy = null, List<string> outcomeIds = null, List<string> queryFields = null, string queryValue = null)
-
-:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
-This resource has been deprecated
-:::
-
-Deprecated. Retrieve all outcomes.
-
-Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
-
-Requires ANY permissions: 
-
-* journey:outcome:view
-
-### Example
-```{"language":"csharp"}
-using System;
-using System.Diagnostics;
-using PureCloudPlatform.Client.V2.Api;
-using PureCloudPlatform.Client.V2.Client;
-using PureCloudPlatform.Client.V2.Model;
-
-namespace Example
-{
-    public class GetJourneyOutcomesExample
-    {
-        public void main()
-        { 
-            // Configure OAuth2 access token for authorization: PureCloud OAuth
-            // The following example is using the Authorization Code Grant
-            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
-                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
-                "http://redirecturi.com/",
-                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
-
-            var apiInstance = new JourneyApi();
-            var pageNumber = 56;  // int? | Page number (optional)  (default to 1)
-            var pageSize = 56;  // int? | Page size (optional)  (default to 25)
-            var sortBy = sortBy_example;  // string | Field(s) to sort by. The response can be sorted by any first level property on the Outcome response. Prefix with '-' for descending (e.g. sortBy=displayName,-createdDate). (optional) 
-            var outcomeIds = new List<string>(); // List<string> | IDs of outcomes to return. Use of this parameter is not compatible with pagination, sorting or querying. A maximum of 20 outcomes are allowed per request. (optional) 
-            var queryFields = new List<string>(); // List<string> | Outcome field(s) to query on. Requires 'queryValue' to also be set. (optional) 
-            var queryValue = queryValue_example;  // string | Value to query on using fuzzy matching. Requires 'queryFields' to also be set. (optional) 
-
-            try
-            { 
-                // Deprecated. Retrieve all outcomes.
-                OutcomeListing result = apiInstance.GetJourneyOutcomes(pageNumber, pageSize, sortBy, outcomeIds, queryFields, queryValue);
-                Debug.WriteLine(result);
-            }
-            catch (Exception e)
-            {
-                Debug.Print("Exception when calling JourneyApi.GetJourneyOutcomes: " + e.Message );
-            }
-        }
-    }
-}
-```
-
-### Parameters
-
-
-|Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **pageNumber** | **int?**| Page number | [optional] [default to 1] |
-| **pageSize** | **int?**| Page size | [optional] [default to 25] |
-| **sortBy** | **string**| Field(s) to sort by. The response can be sorted by any first level property on the Outcome response. Prefix with &#39;-&#39; for descending (e.g. sortBy&#x3D;displayName,-createdDate). | [optional]  |
-| **outcomeIds** | [**List<string>**](string)| IDs of outcomes to return. Use of this parameter is not compatible with pagination, sorting or querying. A maximum of 20 outcomes are allowed per request. | [optional]  |
-| **queryFields** | [**List<string>**](string)| Outcome field(s) to query on. Requires &#39;queryValue&#39; to also be set. | [optional]  |
-| **queryValue** | **string**| Value to query on using fuzzy matching. Requires &#39;queryFields&#39; to also be set. | [optional]  |
-
-### Return type
-
-[**OutcomeListing**](OutcomeListing)
-
-
 ## GetJourneyOutcomesAttributionsJob
 
 > [**OutcomeAttributionJobStateResponse**](OutcomeAttributionJobStateResponse) GetJourneyOutcomesAttributionsJob (string jobId)
@@ -2656,7 +2442,7 @@ namespace Example
                 "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
 
             var apiInstance = new JourneyApi();
-            var sortBy = sortBy_example;  // string | Field(s) to sort by. The response can be sorted by any first level property on the Outcome response. Prefix with '-' for descending (e.g. sortBy=displayName,-createdDate). (optional) 
+            var sortBy = sortBy_example;  // string | Field(s) to sort by. The response can be sorted by any first level property on the Segment response. Prefix with '-' for descending (e.g. sortBy=displayName,-createdDate). (optional) 
             var pageSize = 56;  // int? | Page size (optional)  (default to 25)
             var pageNumber = 56;  // int? | Page number (optional)  (default to 1)
             var isActive = true;  // bool? | Determines whether or not to show only active segments. (optional) 
@@ -2685,7 +2471,7 @@ namespace Example
 
 |Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **sortBy** | **string**| Field(s) to sort by. The response can be sorted by any first level property on the Outcome response. Prefix with &#39;-&#39; for descending (e.g. sortBy&#x3D;displayName,-createdDate). | [optional]  |
+| **sortBy** | **string**| Field(s) to sort by. The response can be sorted by any first level property on the Segment response. Prefix with &#39;-&#39; for descending (e.g. sortBy&#x3D;displayName,-createdDate). | [optional]  |
 | **pageSize** | **int?**| Page size | [optional] [default to 25] |
 | **pageNumber** | **int?**| Page number | [optional] [default to 1] |
 | **isActive** | **bool?**| Determines whether or not to show only active segments. | [optional]  |
@@ -3614,6 +3400,70 @@ This endpoint does require any parameters.
 [**DataRange**](DataRange)
 
 
+## GetJourneyViewsEffortScores
+
+> [**EffortScoreResponse**](EffortScoreResponse) GetJourneyViewsEffortScores (int? days = null, string band = null)
+
+
+Get effort score data
+
+Requires ALL permissions: 
+
+* journey:viewsEffort:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetJourneyViewsEffortScoresExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new JourneyApi();
+            var days = 56;  // int? | Trailing window length, in days (window always includes today) (optional)  (default to 30)
+            var band = band_example;  // string | Effort score band to filter by (optional)  (default to All)
+
+            try
+            { 
+                // Get effort score data
+                EffortScoreResponse result = apiInstance.GetJourneyViewsEffortScores(days, band);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling JourneyApi.GetJourneyViewsEffortScores: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **days** | **int?**| Trailing window length, in days (window always includes today) | [optional] [default to 30]<br />**Values**: 7, 14, 30, 45 |
+| **band** | **string**| Effort score band to filter by | [optional] [default to All]<br />**Values**: VeryLow, Low, High, VeryHigh, All |
+
+### Return type
+
+[**EffortScoreResponse**](EffortScoreResponse)
+
+
 ## GetJourneyViewsEventdefinition
 
 > [**JourneyEventDefinition**](JourneyEventDefinition) GetJourneyViewsEventdefinition (string eventDefinitionId)
@@ -4237,75 +4087,6 @@ namespace Example
 ### Return type
 
 [**ExternalEventsConfiguration**](ExternalEventsConfiguration)
-
-
-## PatchJourneyOutcome
-
-> [**Outcome**](Outcome) PatchJourneyOutcome (string outcomeId, PatchOutcome body = null)
-
-:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
-This resource has been deprecated
-:::
-
-Deprecated. Update an outcome.
-
-Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
-
-Requires ANY permissions: 
-
-* journey:outcome:edit
-
-### Example
-```{"language":"csharp"}
-using System;
-using System.Diagnostics;
-using PureCloudPlatform.Client.V2.Api;
-using PureCloudPlatform.Client.V2.Client;
-using PureCloudPlatform.Client.V2.Model;
-
-namespace Example
-{
-    public class PatchJourneyOutcomeExample
-    {
-        public void main()
-        { 
-            // Configure OAuth2 access token for authorization: PureCloud OAuth
-            // The following example is using the Authorization Code Grant
-            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
-                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
-                "http://redirecturi.com/",
-                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
-
-            var apiInstance = new JourneyApi();
-            var outcomeId = outcomeId_example;  // string | ID of the outcome.
-            var body = new PatchOutcome(); // PatchOutcome |  (optional) 
-
-            try
-            { 
-                // Deprecated. Update an outcome.
-                Outcome result = apiInstance.PatchJourneyOutcome(outcomeId, body);
-                Debug.WriteLine(result);
-            }
-            catch (Exception e)
-            {
-                Debug.Print("Exception when calling JourneyApi.PatchJourneyOutcome: " + e.Message );
-            }
-        }
-    }
-}
-```
-
-### Parameters
-
-
-|Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **outcomeId** | **string**| ID of the outcome. |  |
-| **body** | [**PatchOutcome**](PatchOutcome)|  | [optional]  |
-
-### Return type
-
-[**Outcome**](Outcome)
 
 
 ## PatchJourneySegment
@@ -5240,73 +5021,6 @@ namespace Example
 [**FlowPaths**](FlowPaths)
 
 
-## PostJourneyOutcomes
-
-> [**Outcome**](Outcome) PostJourneyOutcomes (OutcomeRequest body = null)
-
-:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
-This resource has been deprecated
-:::
-
-Deprecated. Create an outcome.
-
-Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
-
-Requires ANY permissions: 
-
-* journey:outcome:add
-
-### Example
-```{"language":"csharp"}
-using System;
-using System.Diagnostics;
-using PureCloudPlatform.Client.V2.Api;
-using PureCloudPlatform.Client.V2.Client;
-using PureCloudPlatform.Client.V2.Model;
-
-namespace Example
-{
-    public class PostJourneyOutcomesExample
-    {
-        public void main()
-        { 
-            // Configure OAuth2 access token for authorization: PureCloud OAuth
-            // The following example is using the Authorization Code Grant
-            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
-                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
-                "http://redirecturi.com/",
-                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
-
-            var apiInstance = new JourneyApi();
-            var body = new OutcomeRequest(); // OutcomeRequest |  (optional) 
-
-            try
-            { 
-                // Deprecated. Create an outcome.
-                Outcome result = apiInstance.PostJourneyOutcomes(body);
-                Debug.WriteLine(result);
-            }
-            catch (Exception e)
-            {
-                Debug.Print("Exception when calling JourneyApi.PostJourneyOutcomes: " + e.Message );
-            }
-        }
-    }
-}
-```
-
-### Parameters
-
-
-|Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **body** | [**OutcomeRequest**](OutcomeRequest)|  | [optional]  |
-
-### Return type
-
-[**Outcome**](Outcome)
-
-
 ## PostJourneyOutcomesAttributionsJobs
 
 > [**OutcomeAttributionAsyncResponse**](OutcomeAttributionAsyncResponse) PostJourneyOutcomesAttributionsJobs (OutcomeAttributionListing body = null)
@@ -6149,4 +5863,4 @@ namespace Example
 [**ActivateExternalEventResponse**](ActivateExternalEventResponse)
 
 
-_PureCloudPlatform.Client.V2 277.0.0_
+_PureCloudPlatform.Client.V2 278.0.0_

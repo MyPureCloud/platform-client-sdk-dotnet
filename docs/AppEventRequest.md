@@ -2,11 +2,12 @@
 
 ## ININ.PureCloudApi.Model.AppEventRequest
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
 |------------ | ------------- | ------------- | -------------|
-| **EventName** | **string** | Represents the action the customer performed. Event types are created for each unique event name and can be faceted on in segment and outcome conditions. A valid event name must only contain alphanumeric characters and underscores. A good event name is typically an object followed by the action performed in past tense, e.g. screen_viewed, search_performed, user_registered. | |
+| **EventName** | **string** | Represents the action the customer performed. Event types are created for each unique event name and can be faceted on in segment conditions. A valid event name must only contain alphanumeric characters and underscores. A good event name is typically an object followed by the action performed in past tense, e.g. screen_viewed, search_performed, user_registered. | |
 | **ScreenName** | **string** | The name of the screen, view, or fragment in the app where the event took place. | |
 | **App** | [**JourneyApp**](JourneyApp) | Application that the customer is interacting with. | |
 | **Device** | [**RequestDevice**](RequestDevice) | Customer&#39;s device. | |
@@ -22,4 +23,4 @@
 
 
 
-_PureCloudPlatform.Client.V2 277.0.0_
+_PureCloudPlatform.Client.V2 278.0.0_

@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.CallbackMediaSettings
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -24,7 +25,9 @@
 | **AnsweringMachineFlow** | [**DomainEntityRef**](DomainEntityRef) | The inbound flow to transfer to if an answering machine is detected during the outbound call of a customer first callback when answeringMachineReactionType is set to TransferToFlow. | [optional] |
 | **EdgeGroup** | [**DomainEntityRef**](DomainEntityRef) | The identifier of the edge group that will place the calls. Can be set to specify custom edge group instead of default one. | [optional] |
 | **Site** | [**DomainEntityRef**](DomainEntityRef) | The identifier of the site to be used for dialing; can be set in place of an edge group. | [optional] |
+| **EnableAgentReservation** | **bool?** | The property to enable pre-dial agent reservation | [optional] |
+| **MaxCallbackDelayHours** | **int?** | The max amount of time a callback can be scheduled out into the future (in hours); Allowable range 1 - 720 hour(s) (inclusive) | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 277.0.0_
+_PureCloudPlatform.Client.V2 278.0.0_

@@ -14,12 +14,13 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**GetBillingContractsInvoices**](#GetBillingContractsInvoices) | **Get** /api/v2/billing/contracts/invoices | Get invoices |
 | [**GetBillingReportsBillableusage**](#GetBillingReportsBillableusage) | **Get** /api/v2/billing/reports/billableusage | Get a report of the billable license usages |
 | [**GetBillingTrusteebillingoverviewTrustorOrgId**](#GetBillingTrusteebillingoverviewTrustorOrgId) | **Get** /api/v2/billing/trusteebillingoverview/{trustorOrgId} | Get the billing overview for an organization that is managed by a partner. |
+| [**PostBillingVendorusageOrganization**](#PostBillingVendorusageOrganization) | **Post** /api/v2/billing/vendorusage/organizations/{organizationId} | Submit metered app usage data. |
 
 
 
 ## GetBillingContract
 
-> [**BillingContract**](BillingContract) GetBillingContract (string contractId)
+> [**BillingContract**](BillingContract) GetBillingContract (string contractId, bool? includeAiSubItemCharges = null)
 
 
 Get billing contract
@@ -55,11 +56,12 @@ namespace Example
 
             var apiInstance = new BillingApi();
             var contractId = contractId_example;  // string | The contract number.
+            var includeAiSubItemCharges = true;  // bool? | Whether to include contract plans representing AI sub-item charges. When false, excludes plans for AI token bundle SKUs whose product.unitOfMeasure is not Token. When true or omitted, returns all contract plans. (optional)  (default to true)
 
             try
             { 
                 // Get billing contract
-                BillingContract result = apiInstance.GetBillingContract(contractId);
+                BillingContract result = apiInstance.GetBillingContract(contractId, includeAiSubItemCharges);
                 Debug.WriteLine(result);
             }
             catch (Exception e)
@@ -77,6 +79,7 @@ namespace Example
 |Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **contractId** | **string**| The contract number. |  |
+| **includeAiSubItemCharges** | **bool?**| Whether to include contract plans representing AI sub-item charges. When false, excludes plans for AI token bundle SKUs whose product.unitOfMeasure is not Token. When true or omitted, returns all contract plans. | [optional] [default to true] |
 
 ### Return type
 
@@ -191,8 +194,8 @@ namespace Example
             var before = before_example;  // string | The cursor that points to the start of the set of entities that has been returned. (optional) 
             var after = after_example;  // string | The cursor that points to the end of the set of entities that has been returned. (optional) 
             var pageSize = pageSize_example;  // string | Number of entities to return. Maximum of 10. (optional) 
-            var dateStart = 2013-10-20;  // String | Start date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional) 
-            var dateEnd = 2013-10-20;  // String | End date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional) 
+            var dateStart = 2013-10-20;  // String | Start date for the query. When dateEnd is also supplied, dateStart must be on or before dateEnd. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional) 
+            var dateEnd = 2013-10-20;  // String | End date for the query. When dateStart is also supplied, dateEnd must be on or after dateStart. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional) 
             var status = status_example;  // string | Filter by the status of contracts (optional) 
             var externalNumber = externalNumber_example;  // string | Filter by the unique external number. (optional) 
 
@@ -219,8 +222,8 @@ namespace Example
 | **before** | **string**| The cursor that points to the start of the set of entities that has been returned. | [optional]  |
 | **after** | **string**| The cursor that points to the end of the set of entities that has been returned. | [optional]  |
 | **pageSize** | **string**| Number of entities to return. Maximum of 10. | [optional]  |
-| **dateStart** | **String**| Start date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd | [optional]  |
-| **dateEnd** | **String**| End date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd | [optional]  |
+| **dateStart** | **String**| Start date for the query. When dateEnd is also supplied, dateStart must be on or before dateEnd. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd | [optional]  |
+| **dateEnd** | **String**| End date for the query. When dateStart is also supplied, dateEnd must be on or after dateStart. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd | [optional]  |
 | **status** | **string**| Filter by the status of contracts | [optional] <br />**Values**: Active, Inactive |
 | **externalNumber** | **string**| Filter by the unique external number. | [optional]  |
 
@@ -407,8 +410,8 @@ namespace Example
             var before = before_example;  // string | The cursor that points to the start of the set of entities that has been returned. (optional) 
             var after = after_example;  // string | The cursor that points to the end of the set of entities that has been returned. (optional) 
             var pageSize = pageSize_example;  // string | Number of entities to return. Maximum of 200. (optional) 
-            var dateStart = 2013-10-20;  // String | Start date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional) 
-            var dateEnd = 2013-10-20;  // String | End date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional) 
+            var dateStart = 2013-10-20;  // String | Start date for the query. When dateEnd is also supplied, dateStart must be on or before dateEnd. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional) 
+            var dateEnd = 2013-10-20;  // String | End date for the query. When dateStart is also supplied, dateEnd must be on or after dateStart. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd (optional) 
             var paymentStatus = paymentStatus_example;  // string | Payment Status (optional) 
             var agreementId = agreementId_example;  // string | Filter invoices by agreement ID. (optional) 
 
@@ -435,8 +438,8 @@ namespace Example
 | **before** | **string**| The cursor that points to the start of the set of entities that has been returned. | [optional]  |
 | **after** | **string**| The cursor that points to the end of the set of entities that has been returned. | [optional]  |
 | **pageSize** | **string**| Number of entities to return. Maximum of 200. | [optional]  |
-| **dateStart** | **String**| Start date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd | [optional]  |
-| **dateEnd** | **String**| End date for the query. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd | [optional]  |
+| **dateStart** | **String**| Start date for the query. When dateEnd is also supplied, dateStart must be on or before dateEnd. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd | [optional]  |
+| **dateEnd** | **String**| End date for the query. When dateStart is also supplied, dateEnd must be on or after dateStart. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd | [optional]  |
 | **paymentStatus** | **string**| Payment Status | [optional] <br />**Values**: Paid, UnPaid |
 | **agreementId** | **string**| Filter invoices by agreement ID. | [optional]  |
 
@@ -578,4 +581,68 @@ namespace Example
 [**TrusteeBillingOverview**](TrusteeBillingOverview)
 
 
-_PureCloudPlatform.Client.V2 277.0.0_
+## PostBillingVendorusageOrganization
+
+> [**MeteredAppUsageCreate**](MeteredAppUsageCreate) PostBillingVendorusageOrganization (string organizationId, MeteredAppUsageCreate body = null)
+
+
+Submit metered app usage data.
+
+Requires ANY permissions: 
+
+* billing:meteredAppUsage:add
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostBillingVendorusageOrganizationExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new BillingApi();
+            var organizationId = organizationId_example;  // string | The ID of the customer organization to submit usage for.
+            var body = new MeteredAppUsageCreate(); // MeteredAppUsageCreate | App usage submission detail (optional) 
+
+            try
+            { 
+                // Submit metered app usage data.
+                MeteredAppUsageCreate result = apiInstance.PostBillingVendorusageOrganization(organizationId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling BillingApi.PostBillingVendorusageOrganization: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **organizationId** | **string**| The ID of the customer organization to submit usage for. |  |
+| **body** | [**MeteredAppUsageCreate**](MeteredAppUsageCreate)| App usage submission detail | [optional]  |
+
+### Return type
+
+[**MeteredAppUsageCreate**](MeteredAppUsageCreate)
+
+
+_PureCloudPlatform.Client.V2 278.0.0_

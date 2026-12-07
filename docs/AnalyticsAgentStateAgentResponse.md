@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.AnalyticsAgentStateAgentResponse
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -26,7 +27,9 @@
 | **ScheduledActivityCodeId** | **string** | The id of the user&#39;s scheduled activity code | [optional] |
 | **ScheduledActivityCategory** | **string** | The user&#39;s scheduled activity category | [optional] |
 | **ActualActivityCategory** | **string** | The user&#39;s actual activity category | [optional] |
+| **WorkitemCount** | **int?** | The count of workitems assigned to the user | [optional] |
+| **Workitems** | [**List&lt;AnalyticsAgentStateAgentWorkitemResult&gt;**](AnalyticsAgentStateAgentWorkitemResult) | List of workitems assigned to the user | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 277.0.0_
+_PureCloudPlatform.Client.V2 278.0.0_

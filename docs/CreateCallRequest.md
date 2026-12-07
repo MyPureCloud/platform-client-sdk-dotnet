@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.CreateCallRequest
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -9,6 +10,7 @@
 | **PhoneNumber** | **string** | The phone number to dial. | [optional] |
 | **CallerId** | **string** | The caller id phone number for this outbound call. | [optional] |
 | **CallerIdName** | **string** | The caller id name for this outbound call. | [optional] |
+| **AgentIndicatedAddress** | **string** | The caller id for this outbound call when the agent indicated override is configured. | [optional] |
 | **CallFromQueueId** | **string** | The queue ID to call on behalf of. | [optional] |
 | **CallQueueId** | **string** | The queue ID to call. | [optional] |
 | **CallUserId** | **string** | The user ID to call. | [optional] |
@@ -25,4 +27,4 @@
 
 
 
-_PureCloudPlatform.Client.V2 277.0.0_
+_PureCloudPlatform.Client.V2 278.0.0_

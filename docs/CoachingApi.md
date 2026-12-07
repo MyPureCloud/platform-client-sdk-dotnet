@@ -1192,6 +1192,7 @@ Create a new appointment
 Requires ANY permissions: 
 
 * coaching:appointment:add
+* coaching:appointmentOnSchedule:add
 
 ### Example
 ```{"language":"csharp"}
@@ -1430,4 +1431,4 @@ namespace Example
 [**CoachingSlotsResponse**](CoachingSlotsResponse)
 
 
-_PureCloudPlatform.Client.V2 277.0.0_
+_PureCloudPlatform.Client.V2 278.0.0_

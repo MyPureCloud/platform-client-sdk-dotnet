@@ -7,11 +7,17 @@ All URIs are relative to *https://api.mypurecloud.com*
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
 | [**DeleteAgenticVirtualagentJobs**](#DeleteAgenticVirtualagentJobs) | **Delete** /api/v2/agentic/virtualagents/{virtualAgentId}/jobs | Start the deletion of a virtualAgent. |
+| [**DeleteConversationsEmailsSummariesSetting**](#DeleteConversationsEmailsSummariesSetting) | **Delete** /api/v2/conversations/emails/summaries/settings/{summarySettingId} | Delete an email summary setting. |
 | [**DeleteConversationsSummariesSetting**](#DeleteConversationsSummariesSetting) | **Delete** /api/v2/conversations/summaries/settings/{summarySettingId} | Delete a summary setting. |
 | [**DeleteGuideJobs**](#DeleteGuideJobs) | **Delete** /api/v2/guides/{guideId}/jobs | Start the deletion of a guide. |
 | [**GetAgenticVirtualagent**](#GetAgenticVirtualagent) | **Get** /api/v2/agentic/virtualagents/{virtualAgentId} | Get virtual agent. |
 | [**GetAgenticVirtualagentJob**](#GetAgenticVirtualagentJob) | **Get** /api/v2/agentic/virtualagents/{virtualAgentId}/jobs/{jobId} | Get a virtualAgent job. |
+| [**GetAgenticVirtualagentVersion**](#GetAgenticVirtualagentVersion) | **Get** /api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId} | Get a virtual agent version. |
+| [**GetAgenticVirtualagentVersionJob**](#GetAgenticVirtualagentVersionJob) | **Get** /api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId}/jobs/{jobId} | Get the status of the publishing job for this virtual agent version. |
 | [**GetAgenticVirtualagents**](#GetAgenticVirtualagents) | **Get** /api/v2/agentic/virtualagents | Get all virtual agents. |
+| [**GetConversationsAllSummariesSettings**](#GetConversationsAllSummariesSettings) | **Get** /api/v2/conversations/all/summaries/settings | Get all email and live summary settings. |
+| [**GetConversationsEmailsSummariesSetting**](#GetConversationsEmailsSummariesSetting) | **Get** /api/v2/conversations/emails/summaries/settings/{summarySettingId} | Retrieve an email summary setting. |
+| [**GetConversationsEmailsSummariesSettings**](#GetConversationsEmailsSummariesSettings) | **Get** /api/v2/conversations/emails/summaries/settings | Get all email summary settings. |
 | [**GetConversationsSummariesSetting**](#GetConversationsSummariesSetting) | **Get** /api/v2/conversations/summaries/settings/{summarySettingId} | Receive a summary setting. |
 | [**GetConversationsSummariesSettings**](#GetConversationsSummariesSettings) | **Get** /api/v2/conversations/summaries/settings | Get all summary settings. |
 | [**GetGuide**](#GetGuide) | **Get** /api/v2/guides/{guideId} | Get guide. |
@@ -20,11 +26,17 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**GetGuideVersionJob**](#GetGuideVersionJob) | **Get** /api/v2/guides/{guideId}/versions/{versionId}/jobs/{jobId} | Get the status of the publishing job for this guide version. |
 | [**GetGuides**](#GetGuides) | **Get** /api/v2/guides | Get all guides. |
 | [**GetGuidesJob**](#GetGuidesJob) | **Get** /api/v2/guides/jobs/{jobId} | Get the status of the guide content generation job. |
+| [**GetGuidesTranscriptsDiscoverySnapshotId**](#GetGuidesTranscriptsDiscoverySnapshotId) | **Get** /api/v2/guides/transcripts/discovery/{snapshotId} | Get the status of a discovery snapshot. |
+| [**GetGuidesTranscriptsSnapshotGenerate**](#GetGuidesTranscriptsSnapshotGenerate) | **Get** /api/v2/guides/transcripts/snapshots/{snapshotId}/generate | Get the status of a guide generation job. |
 | [**PatchAgenticVirtualagent**](#PatchAgenticVirtualagent) | **Patch** /api/v2/agentic/virtualagents/{virtualAgentId} | Update a virtual agent. |
+| [**PatchAgenticVirtualagentVersion**](#PatchAgenticVirtualagentVersion) | **Patch** /api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId} | Update a virtual agent version. |
 | [**PatchGuide**](#PatchGuide) | **Patch** /api/v2/guides/{guideId} | Update a guide. |
 | [**PatchGuideVersion**](#PatchGuideVersion) | **Patch** /api/v2/guides/{guideId}/versions/{versionId} | Update a guide version. |
 | [**PostAgenticVirtualagentVersionJobs**](#PostAgenticVirtualagentVersionJobs) | **Post** /api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId}/jobs | Start the publishing of a virtual agent version. |
+| [**PostAgenticVirtualagentVersions**](#PostAgenticVirtualagentVersions) | **Post** /api/v2/agentic/virtualagents/{virtualAgentId}/versions | Create a virtual agent version. |
 | [**PostAgenticVirtualagents**](#PostAgenticVirtualagents) | **Post** /api/v2/agentic/virtualagents | Create a virtual agent. |
+| [**PostConversationsEmailsSummariesPreview**](#PostConversationsEmailsSummariesPreview) | **Post** /api/v2/conversations/emails/summaries/preview | Trigger summary preview event generation. |
+| [**PostConversationsEmailsSummariesSettings**](#PostConversationsEmailsSummariesSettings) | **Post** /api/v2/conversations/emails/summaries/settings | Create an email summary setting. |
 | [**PostConversationsSummariesPreview**](#PostConversationsSummariesPreview) | **Post** /api/v2/conversations/summaries/preview | Trigger summary preview event generation. |
 | [**PostConversationsSummariesSettings**](#PostConversationsSummariesSettings) | **Post** /api/v2/conversations/summaries/settings | Create a summary setting. |
 | [**PostGuideSessionTurns**](#PostGuideSessionTurns) | **Post** /api/v2/guides/{guideId}/sessions/{guideSessionId}/turns | Add a turn to a guide session. |
@@ -32,7 +44,10 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PostGuideVersions**](#PostGuideVersions) | **Post** /api/v2/guides/{guideId}/versions | Create a guide version. |
 | [**PostGuides**](#PostGuides) | **Post** /api/v2/guides | Create a guide. |
 | [**PostGuidesJobs**](#PostGuidesJobs) | **Post** /api/v2/guides/jobs | Start a guide content generation job. |
+| [**PostGuidesTranscriptsDiscovery**](#PostGuidesTranscriptsDiscovery) | **Post** /api/v2/guides/transcripts/discovery | Create a discovery job. |
+| [**PostGuidesTranscriptsSnapshotGenerate**](#PostGuidesTranscriptsSnapshotGenerate) | **Post** /api/v2/guides/transcripts/snapshots/{snapshotId}/generate | Create a guide generation job. |
 | [**PostGuidesUploads**](#PostGuidesUploads) | **Post** /api/v2/guides/uploads | Generate presigned URL for uploading a file content to generate guide |
+| [**PutConversationsEmailsSummariesSetting**](#PutConversationsEmailsSummariesSetting) | **Put** /api/v2/conversations/emails/summaries/settings/{summarySettingId} | Update an email summary setting. |
 | [**PutConversationsSummariesSetting**](#PutConversationsSummariesSetting) | **Put** /api/v2/conversations/summaries/settings/{summarySettingId} | Update a summary setting. |
 
 
@@ -97,6 +112,67 @@ namespace Example
 ### Return type
 
 [**AgenticVirtualAgentJob**](AgenticVirtualAgentJob)
+
+
+## DeleteConversationsEmailsSummariesSetting
+
+> void DeleteConversationsEmailsSummariesSetting (string summarySettingId)
+
+
+Delete an email summary setting.
+
+Requires ALL permissions: 
+
+* aiStudio:summaryConfig:delete
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class DeleteConversationsEmailsSummariesSettingExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new AIStudioApi();
+            var summarySettingId = summarySettingId_example;  // string | Summary setting id
+
+            try
+            { 
+                // Delete an email summary setting.
+                apiInstance.DeleteConversationsEmailsSummariesSetting(summarySettingId);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling AIStudioApi.DeleteConversationsEmailsSummariesSetting: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **summarySettingId** | **string**| Summary setting id |  |
+
+### Return type
+
+void (empty response body)
 
 
 ## DeleteConversationsSummariesSetting
@@ -348,6 +424,136 @@ namespace Example
 [**AgenticVirtualAgentJob**](AgenticVirtualAgentJob)
 
 
+## GetAgenticVirtualagentVersion
+
+> [**AgenticVirtualAgentVersion**](AgenticVirtualAgentVersion) GetAgenticVirtualagentVersion (string virtualAgentId, string versionId)
+
+
+Get a virtual agent version.
+
+Requires ALL permissions: 
+
+* agentic:virtualAgentVersion:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetAgenticVirtualagentVersionExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new AIStudioApi();
+            var virtualAgentId = virtualAgentId_example;  // string | Virtual Agent ID
+            var versionId = versionId_example;  // string | Version ID
+
+            try
+            { 
+                // Get a virtual agent version.
+                AgenticVirtualAgentVersion result = apiInstance.GetAgenticVirtualagentVersion(virtualAgentId, versionId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling AIStudioApi.GetAgenticVirtualagentVersion: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **virtualAgentId** | **string**| Virtual Agent ID |  |
+| **versionId** | **string**| Version ID |  |
+
+### Return type
+
+[**AgenticVirtualAgentVersion**](AgenticVirtualAgentVersion)
+
+
+## GetAgenticVirtualagentVersionJob
+
+> [**AgenticVirtualAgentVersionJob**](AgenticVirtualAgentVersionJob) GetAgenticVirtualagentVersionJob (string virtualAgentId, string versionId, string jobId)
+
+
+Get the status of the publishing job for this virtual agent version.
+
+Requires ALL permissions: 
+
+* agentic:virtualAgentVersionJob:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetAgenticVirtualagentVersionJobExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new AIStudioApi();
+            var virtualAgentId = virtualAgentId_example;  // string | Virtual Agent ID
+            var versionId = versionId_example;  // string | Version ID
+            var jobId = jobId_example;  // string | jobId
+
+            try
+            { 
+                // Get the status of the publishing job for this virtual agent version.
+                AgenticVirtualAgentVersionJob result = apiInstance.GetAgenticVirtualagentVersionJob(virtualAgentId, versionId, jobId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling AIStudioApi.GetAgenticVirtualagentVersionJob: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **virtualAgentId** | **string**| Virtual Agent ID |  |
+| **versionId** | **string**| Version ID |  |
+| **jobId** | **string**| jobId |  |
+
+### Return type
+
+[**AgenticVirtualAgentVersionJob**](AgenticVirtualAgentVersionJob)
+
+
 ## GetAgenticVirtualagents
 
 > [**AgenticVirtualAgentEntityListing**](AgenticVirtualAgentEntityListing) GetAgenticVirtualagents (string name = null, string nameContains = null, string status = null, string sortBy = null, string sortOrder = null, int? pageNumber = null, int? pageSize = null)
@@ -420,6 +626,210 @@ namespace Example
 ### Return type
 
 [**AgenticVirtualAgentEntityListing**](AgenticVirtualAgentEntityListing)
+
+
+## GetConversationsAllSummariesSettings
+
+> [**SummarySettingsList**](SummarySettingsList) GetConversationsAllSummariesSettings (int? pageNumber = null, int? pageSize = null, string name = null, string sortOrder = null, string sortBy = null)
+
+
+Get all email and live summary settings.
+
+Requires ALL permissions: 
+
+* aiStudio:summaryConfig:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetConversationsAllSummariesSettingsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new AIStudioApi();
+            var pageNumber = 56;  // int? | Page number. (optional)  (default to 1)
+            var pageSize = 56;  // int? | Page size. The maximum page size is 100. (optional)  (default to 25)
+            var name = name_example;  // string | Filter by partially matching name - case insensitive. (optional) 
+            var sortOrder = sortOrder_example;  // string | Sort Order. Default value desc. (optional)  (default to desc)
+            var sortBy = sortBy_example;  // string | Sort by. Default value dateModified. (optional)  (default to dateModified)
+
+            try
+            { 
+                // Get all email and live summary settings.
+                SummarySettingsList result = apiInstance.GetConversationsAllSummariesSettings(pageNumber, pageSize, name, sortOrder, sortBy);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling AIStudioApi.GetConversationsAllSummariesSettings: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **pageNumber** | **int?**| Page number. | [optional] [default to 1] |
+| **pageSize** | **int?**| Page size. The maximum page size is 100. | [optional] [default to 25] |
+| **name** | **string**| Filter by partially matching name - case insensitive. | [optional]  |
+| **sortOrder** | **string**| Sort Order. Default value desc. | [optional] [default to desc]<br />**Values**: asc, desc |
+| **sortBy** | **string**| Sort by. Default value dateModified. | [optional] [default to dateModified]<br />**Values**: dateModified, name, interactionType |
+
+### Return type
+
+[**SummarySettingsList**](SummarySettingsList)
+
+
+## GetConversationsEmailsSummariesSetting
+
+> [**EmailSummarySetting**](EmailSummarySetting) GetConversationsEmailsSummariesSetting (string summarySettingId)
+
+
+Retrieve an email summary setting.
+
+Requires ALL permissions: 
+
+* aiStudio:summaryConfig:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetConversationsEmailsSummariesSettingExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new AIStudioApi();
+            var summarySettingId = summarySettingId_example;  // string | Summary setting id
+
+            try
+            { 
+                // Retrieve an email summary setting.
+                EmailSummarySetting result = apiInstance.GetConversationsEmailsSummariesSetting(summarySettingId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling AIStudioApi.GetConversationsEmailsSummariesSetting: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **summarySettingId** | **string**| Summary setting id |  |
+
+### Return type
+
+[**EmailSummarySetting**](EmailSummarySetting)
+
+
+## GetConversationsEmailsSummariesSettings
+
+> [**EmailSummarySettingEntityListing**](EmailSummarySettingEntityListing) GetConversationsEmailsSummariesSettings (int? pageNumber = null, int? pageSize = null, string name = null, string sortOrder = null, string language = null, string sortBy = null)
+
+
+Get all email summary settings.
+
+Requires ALL permissions: 
+
+* aiStudio:summaryConfig:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetConversationsEmailsSummariesSettingsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new AIStudioApi();
+            var pageNumber = 56;  // int? | Page number. (optional)  (default to 1)
+            var pageSize = 56;  // int? | Page size. The maximum page size is 100. (optional)  (default to 25)
+            var name = name_example;  // string | Filter by partially matching name - case insensitive. (optional) 
+            var sortOrder = sortOrder_example;  // string | Sort Order. Default value desc. (optional)  (default to desc)
+            var language = language_example;  // string | Filter by matching language - case insensitive. (optional) 
+            var sortBy = sortBy_example;  // string | Sort by. Default value dateModified. (optional)  (default to dateModified)
+
+            try
+            { 
+                // Get all email summary settings.
+                EmailSummarySettingEntityListing result = apiInstance.GetConversationsEmailsSummariesSettings(pageNumber, pageSize, name, sortOrder, language, sortBy);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling AIStudioApi.GetConversationsEmailsSummariesSettings: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **pageNumber** | **int?**| Page number. | [optional] [default to 1] |
+| **pageSize** | **int?**| Page size. The maximum page size is 100. | [optional] [default to 25] |
+| **name** | **string**| Filter by partially matching name - case insensitive. | [optional]  |
+| **sortOrder** | **string**| Sort Order. Default value desc. | [optional] [default to desc]<br />**Values**: asc, desc |
+| **language** | **string**| Filter by matching language - case insensitive. | [optional]  |
+| **sortBy** | **string**| Sort by. Default value dateModified. | [optional] [default to dateModified]<br />**Values**: dateModified, name |
+
+### Return type
+
+[**EmailSummarySettingEntityListing**](EmailSummarySettingEntityListing)
 
 
 ## GetConversationsSummariesSetting
@@ -948,6 +1358,132 @@ namespace Example
 [**GuideContentGenerationJob**](GuideContentGenerationJob)
 
 
+## GetGuidesTranscriptsDiscoverySnapshotId
+
+> [**GetDiscoveryResponse**](GetDiscoveryResponse) GetGuidesTranscriptsDiscoverySnapshotId (string snapshotId)
+
+
+Get the status of a discovery snapshot.
+
+Requires ALL permissions: 
+
+* aiStudio:guideJob:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetGuidesTranscriptsDiscoverySnapshotIdExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new AIStudioApi();
+            var snapshotId = snapshotId_example;  // string | Snapshot ID
+
+            try
+            { 
+                // Get the status of a discovery snapshot.
+                GetDiscoveryResponse result = apiInstance.GetGuidesTranscriptsDiscoverySnapshotId(snapshotId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling AIStudioApi.GetGuidesTranscriptsDiscoverySnapshotId: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **snapshotId** | **string**| Snapshot ID |  |
+
+### Return type
+
+[**GetDiscoveryResponse**](GetDiscoveryResponse)
+
+
+## GetGuidesTranscriptsSnapshotGenerate
+
+> [**GetGenerationResponse**](GetGenerationResponse) GetGuidesTranscriptsSnapshotGenerate (string snapshotId, string rfcName)
+
+
+Get the status of a guide generation job.
+
+Requires ALL permissions: 
+
+* aiStudio:guideJob:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetGuidesTranscriptsSnapshotGenerateExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new AIStudioApi();
+            var snapshotId = snapshotId_example;  // string | Snapshot ID
+            var rfcName = rfcName_example;  // string | RFC name
+
+            try
+            { 
+                // Get the status of a guide generation job.
+                GetGenerationResponse result = apiInstance.GetGuidesTranscriptsSnapshotGenerate(snapshotId, rfcName);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling AIStudioApi.GetGuidesTranscriptsSnapshotGenerate: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **snapshotId** | **string**| Snapshot ID |  |
+| **rfcName** | **string**| RFC name |  |
+
+### Return type
+
+[**GetGenerationResponse**](GetGenerationResponse)
+
+
 ## PatchAgenticVirtualagent
 
 > [**AgenticVirtualAgent**](AgenticVirtualAgent) PatchAgenticVirtualagent (string virtualAgentId, UpdateAgenticVirtualAgent body)
@@ -1010,6 +1546,76 @@ namespace Example
 ### Return type
 
 [**AgenticVirtualAgent**](AgenticVirtualAgent)
+
+
+## PatchAgenticVirtualagentVersion
+
+> [**AgenticVirtualAgentVersion**](AgenticVirtualAgentVersion) PatchAgenticVirtualagentVersion (string virtualAgentId, string versionId, UpdateAgenticVirtualAgentVersion body, bool? validateOnly = null)
+
+
+Update a virtual agent version.
+
+When validateOnly is true, the update is validated without saving the version.
+
+Requires ALL permissions: 
+
+* agentic:virtualAgentVersion:edit
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PatchAgenticVirtualagentVersionExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new AIStudioApi();
+            var virtualAgentId = virtualAgentId_example;  // string | Virtual Agent ID
+            var versionId = versionId_example;  // string | Version ID
+            var body = new UpdateAgenticVirtualAgentVersion(); // UpdateAgenticVirtualAgentVersion | 
+            var validateOnly = true;  // bool? | Validate the update without saving the version. (optional)  (default to false)
+
+            try
+            { 
+                // Update a virtual agent version.
+                AgenticVirtualAgentVersion result = apiInstance.PatchAgenticVirtualagentVersion(virtualAgentId, versionId, body, validateOnly);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling AIStudioApi.PatchAgenticVirtualagentVersion: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **virtualAgentId** | **string**| Virtual Agent ID |  |
+| **versionId** | **string**| Version ID |  |
+| **body** | [**UpdateAgenticVirtualAgentVersion**](UpdateAgenticVirtualAgentVersion)|  |  |
+| **validateOnly** | **bool?**| Validate the update without saving the version. | [optional] [default to false] |
+
+### Return type
+
+[**AgenticVirtualAgentVersion**](AgenticVirtualAgentVersion)
 
 
 ## PatchGuide
@@ -1208,6 +1814,74 @@ namespace Example
 [**AgenticVirtualAgentVersionPublishJob**](AgenticVirtualAgentVersionPublishJob)
 
 
+## PostAgenticVirtualagentVersions
+
+> [**AgenticVirtualAgentVersion**](AgenticVirtualAgentVersion) PostAgenticVirtualagentVersions (string virtualAgentId, CreateAgenticVirtualAgentVersion body, bool? validateOnly = null)
+
+
+Create a virtual agent version.
+
+When validateOnly is true, the request is validated without creating a version.
+
+Requires ALL permissions: 
+
+* agentic:virtualAgentVersion:add
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostAgenticVirtualagentVersionsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new AIStudioApi();
+            var virtualAgentId = virtualAgentId_example;  // string | Virtual Agent ID
+            var body = new CreateAgenticVirtualAgentVersion(); // CreateAgenticVirtualAgentVersion | 
+            var validateOnly = true;  // bool? | Validate the request without creating the version. (optional)  (default to false)
+
+            try
+            { 
+                // Create a virtual agent version.
+                AgenticVirtualAgentVersion result = apiInstance.PostAgenticVirtualagentVersions(virtualAgentId, body, validateOnly);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling AIStudioApi.PostAgenticVirtualagentVersions: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **virtualAgentId** | **string**| Virtual Agent ID |  |
+| **body** | [**CreateAgenticVirtualAgentVersion**](CreateAgenticVirtualAgentVersion)|  |  |
+| **validateOnly** | **bool?**| Validate the request without creating the version. | [optional] [default to false] |
+
+### Return type
+
+[**AgenticVirtualAgentVersion**](AgenticVirtualAgentVersion)
+
+
 ## PostAgenticVirtualagents
 
 > [**AgenticVirtualAgent**](AgenticVirtualAgent) PostAgenticVirtualagents (CreateAgenticVirtualAgent body)
@@ -1268,6 +1942,129 @@ namespace Example
 ### Return type
 
 [**AgenticVirtualAgent**](AgenticVirtualAgent)
+
+
+## PostConversationsEmailsSummariesPreview
+
+> void PostConversationsEmailsSummariesPreview (EmailSummarySettingWithTranscript body)
+
+
+Trigger summary preview event generation.
+
+Requires ALL permissions: 
+
+* aiStudio:summaryPreview:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostConversationsEmailsSummariesPreviewExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new AIStudioApi();
+            var body = new EmailSummarySettingWithTranscript(); // EmailSummarySettingWithTranscript | 
+
+            try
+            { 
+                // Trigger summary preview event generation.
+                apiInstance.PostConversationsEmailsSummariesPreview(body);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling AIStudioApi.PostConversationsEmailsSummariesPreview: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **body** | [**EmailSummarySettingWithTranscript**](EmailSummarySettingWithTranscript)|  |  |
+
+### Return type
+
+void (empty response body)
+
+
+## PostConversationsEmailsSummariesSettings
+
+> [**EmailSummarySetting**](EmailSummarySetting) PostConversationsEmailsSummariesSettings (EmailSummarySetting body)
+
+
+Create an email summary setting.
+
+Requires ALL permissions: 
+
+* aiStudio:summaryConfig:add
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostConversationsEmailsSummariesSettingsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new AIStudioApi();
+            var body = new EmailSummarySetting(); // EmailSummarySetting | 
+
+            try
+            { 
+                // Create an email summary setting.
+                EmailSummarySetting result = apiInstance.PostConversationsEmailsSummariesSettings(body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling AIStudioApi.PostConversationsEmailsSummariesSettings: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **body** | [**EmailSummarySetting**](EmailSummarySetting)|  |  |
+
+### Return type
+
+[**EmailSummarySetting**](EmailSummarySetting)
 
 
 ## PostConversationsSummariesPreview
@@ -1715,6 +2512,132 @@ namespace Example
 [**GuideContentGenerationJob**](GuideContentGenerationJob)
 
 
+## PostGuidesTranscriptsDiscovery
+
+> [**DiscoveryResponse**](DiscoveryResponse) PostGuidesTranscriptsDiscovery (DiscoveryRequest body)
+
+
+Create a discovery job.
+
+Requires ALL permissions: 
+
+* aiStudio:guideJob:add
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostGuidesTranscriptsDiscoveryExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new AIStudioApi();
+            var body = new DiscoveryRequest(); // DiscoveryRequest | 
+
+            try
+            { 
+                // Create a discovery job.
+                DiscoveryResponse result = apiInstance.PostGuidesTranscriptsDiscovery(body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling AIStudioApi.PostGuidesTranscriptsDiscovery: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **body** | [**DiscoveryRequest**](DiscoveryRequest)|  |  |
+
+### Return type
+
+[**DiscoveryResponse**](DiscoveryResponse)
+
+
+## PostGuidesTranscriptsSnapshotGenerate
+
+> [**GenerateEntryResponse**](GenerateEntryResponse) PostGuidesTranscriptsSnapshotGenerate (string snapshotId, GenerateEntryRequest body)
+
+
+Create a guide generation job.
+
+Requires ALL permissions: 
+
+* aiStudio:guideJob:add
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostGuidesTranscriptsSnapshotGenerateExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new AIStudioApi();
+            var snapshotId = snapshotId_example;  // string | Snapshot ID
+            var body = new GenerateEntryRequest(); // GenerateEntryRequest | 
+
+            try
+            { 
+                // Create a guide generation job.
+                GenerateEntryResponse result = apiInstance.PostGuidesTranscriptsSnapshotGenerate(snapshotId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling AIStudioApi.PostGuidesTranscriptsSnapshotGenerate: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **snapshotId** | **string**| Snapshot ID |  |
+| **body** | [**GenerateEntryRequest**](GenerateEntryRequest)|  |  |
+
+### Return type
+
+[**GenerateEntryResponse**](GenerateEntryResponse)
+
+
 ## PostGuidesUploads
 
 > [**UploadUrlResponse**](UploadUrlResponse) PostGuidesUploads (UploadUrlRequest body)
@@ -1775,6 +2698,70 @@ namespace Example
 ### Return type
 
 [**UploadUrlResponse**](UploadUrlResponse)
+
+
+## PutConversationsEmailsSummariesSetting
+
+> [**EmailSummarySetting**](EmailSummarySetting) PutConversationsEmailsSummariesSetting (string summarySettingId, EmailSummarySetting body)
+
+
+Update an email summary setting.
+
+Requires ALL permissions: 
+
+* aiStudio:summaryConfig:edit
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PutConversationsEmailsSummariesSettingExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new AIStudioApi();
+            var summarySettingId = summarySettingId_example;  // string | Summary setting id
+            var body = new EmailSummarySetting(); // EmailSummarySetting | 
+
+            try
+            { 
+                // Update an email summary setting.
+                EmailSummarySetting result = apiInstance.PutConversationsEmailsSummariesSetting(summarySettingId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling AIStudioApi.PutConversationsEmailsSummariesSetting: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **summarySettingId** | **string**| Summary setting id |  |
+| **body** | [**EmailSummarySetting**](EmailSummarySetting)|  |  |
+
+### Return type
+
+[**EmailSummarySetting**](EmailSummarySetting)
 
 
 ## PutConversationsSummariesSetting
@@ -1841,4 +2828,4 @@ namespace Example
 [**SummarySetting**](SummarySetting)
 
 
-_PureCloudPlatform.Client.V2 277.0.0_
+_PureCloudPlatform.Client.V2 278.0.0_

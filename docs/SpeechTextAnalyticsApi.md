@@ -272,8 +272,6 @@ namespace Example
 
 Delete a Speech & Text Analytics Reprocessing job by Id
 
-DeleteSpeechandtextanalyticsReprocessingJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
-
 Requires ALL permissions: 
 
 * speechAndTextAnalytics:reprocessInteractions:delete
@@ -2117,8 +2115,6 @@ namespace Example
 
 Get a Speech & Text Analytics reprocess job by id
 
-GetSpeechandtextanalyticsReprocessingJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
-
 Requires ALL permissions: 
 
 * speechAndTextAnalytics:reprocessInteractions:view
@@ -2181,8 +2177,6 @@ namespace Example
 
 Get a Speech & Text Analytics Reprocessing interactions statuses by job id
 
-GetSpeechandtextanalyticsReprocessingJobInteractions is a preview method and is subject to both breaking and non-breaking changes at any time without notice
-
 Requires ALL permissions: 
 
 * speechAndTextAnalytics:reprocessInteractions:view
@@ -2244,8 +2238,6 @@ namespace Example
 
 
 Get the list of Speech & Text Analytics reprocess jobs
-
-GetSpeechandtextanalyticsReprocessingJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 
 Requires ALL permissions: 
 
@@ -3561,8 +3553,6 @@ namespace Example
 
 Create a Speech & Text Analytics reprocess job.
 
-PostSpeechandtextanalyticsReprocessingJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
-
 Requires ALL permissions: 
 
 * speechAndTextAnalytics:reprocessInteractions:add
@@ -4505,4 +4495,4 @@ namespace Example
 [**Topic**](Topic)
 
 
-_PureCloudPlatform.Client.V2 277.0.0_
+_PureCloudPlatform.Client.V2 278.0.0_

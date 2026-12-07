@@ -1662,7 +1662,7 @@ namespace Example
 
 ## GetQualityForms
 
-> [**EvaluationFormResponseEntityListing**](EvaluationFormResponseEntityListing) GetQualityForms (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null)
+> [**EvaluationFormResponseEntityListing**](EvaluationFormResponseEntityListing) GetQualityForms (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null, string evaluationFormType = null)
 
 :::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
 This resource has been deprecated
@@ -1704,11 +1704,12 @@ namespace Example
             var expand = expand_example;  // string | If 'expand=publishHistory', then each unpublished evaluation form includes a listing of its published versions (optional) 
             var name = name_example;  // string | Name (optional) 
             var sortOrder = sortOrder_example;  // string | Order to sort results, either asc or desc (optional) 
+            var evaluationFormType = evaluationFormType_example;  // string | Return only forms of this type. (optional) 
 
             try
             { 
                 // Get the list of evaluation forms. If you set \"expand=publishHistory\", then you will be able to get published versions for each corresponding evaluation form.
-                EvaluationFormResponseEntityListing result = apiInstance.GetQualityForms(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder);
+                EvaluationFormResponseEntityListing result = apiInstance.GetQualityForms(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder, evaluationFormType);
                 Debug.WriteLine(result);
             }
             catch (Exception e)
@@ -1733,6 +1734,7 @@ namespace Example
 | **expand** | **string**| If &#39;expand&#x3D;publishHistory&#39;, then each unpublished evaluation form includes a listing of its published versions | [optional] <br />**Values**: publishHistory |
 | **name** | **string**| Name | [optional]  |
 | **sortOrder** | **string**| Order to sort results, either asc or desc | [optional]  |
+| **evaluationFormType** | **string**| Return only forms of this type. | [optional] <br />**Values**: Traditional, Automated |
 
 ### Return type
 
@@ -1871,7 +1873,7 @@ namespace Example
 
 ## GetQualityFormsEvaluations
 
-> [**EvaluationFormResponseEntityListing**](EvaluationFormResponseEntityListing) GetQualityFormsEvaluations (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null)
+> [**EvaluationFormResponseEntityListing**](EvaluationFormResponseEntityListing) GetQualityFormsEvaluations (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null, string evaluationFormType = null)
 
 
 Get the list of evaluation forms
@@ -1912,11 +1914,12 @@ namespace Example
             var expand = expand_example;  // string | If 'expand=publishHistory', then each unpublished evaluation form includes a listing of its published versions (optional) 
             var name = name_example;  // string | Name (optional) 
             var sortOrder = sortOrder_example;  // string | Order to sort results, either asc or desc (optional) 
+            var evaluationFormType = evaluationFormType_example;  // string | Return only forms of this type. (optional) 
 
             try
             { 
                 // Get the list of evaluation forms
-                EvaluationFormResponseEntityListing result = apiInstance.GetQualityFormsEvaluations(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder);
+                EvaluationFormResponseEntityListing result = apiInstance.GetQualityFormsEvaluations(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder, evaluationFormType);
                 Debug.WriteLine(result);
             }
             catch (Exception e)
@@ -1941,6 +1944,7 @@ namespace Example
 | **expand** | **string**| If &#39;expand&#x3D;publishHistory&#39;, then each unpublished evaluation form includes a listing of its published versions | [optional] <br />**Values**: publishHistory |
 | **name** | **string**| Name | [optional]  |
 | **sortOrder** | **string**| Order to sort results, either asc or desc | [optional]  |
+| **evaluationFormType** | **string**| Return only forms of this type. | [optional] <br />**Values**: Traditional, Automated |
 
 ### Return type
 
@@ -2596,7 +2600,7 @@ namespace Example
 
 ## GetQualityPublishedforms
 
-> [**EvaluationFormResponseEntityListing**](EvaluationFormResponseEntityListing) GetQualityPublishedforms (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null)
+> [**EvaluationFormResponseEntityListing**](EvaluationFormResponseEntityListing) GetQualityPublishedforms (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null, string evaluationFormType = null)
 
 :::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
 This resource has been deprecated
@@ -2634,11 +2638,12 @@ namespace Example
             var pageNumber = 56;  // int? | Page number (optional)  (default to 1)
             var name = name_example;  // string | Name (optional) 
             var onlyLatestPerContext = true;  // bool? | onlyLatestPerContext (optional)  (default to false)
+            var evaluationFormType = evaluationFormType_example;  // string | Return only forms of this type. (optional) 
 
             try
             { 
                 // Get the published evaluation forms.
-                EvaluationFormResponseEntityListing result = apiInstance.GetQualityPublishedforms(pageSize, pageNumber, name, onlyLatestPerContext);
+                EvaluationFormResponseEntityListing result = apiInstance.GetQualityPublishedforms(pageSize, pageNumber, name, onlyLatestPerContext, evaluationFormType);
                 Debug.WriteLine(result);
             }
             catch (Exception e)
@@ -2659,6 +2664,7 @@ namespace Example
 | **pageNumber** | **int?**| Page number | [optional] [default to 1] |
 | **name** | **string**| Name | [optional]  |
 | **onlyLatestPerContext** | **bool?**| onlyLatestPerContext | [optional] [default to false] |
+| **evaluationFormType** | **string**| Return only forms of this type. | [optional] <br />**Values**: Traditional, Automated |
 
 ### Return type
 
@@ -2729,7 +2735,7 @@ namespace Example
 
 ## GetQualityPublishedformsEvaluations
 
-> [**EvaluationFormResponseEntityListing**](EvaluationFormResponseEntityListing) GetQualityPublishedformsEvaluations (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null)
+> [**EvaluationFormResponseEntityListing**](EvaluationFormResponseEntityListing) GetQualityPublishedformsEvaluations (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null, string evaluationFormType = null)
 
 
 Get the published evaluation forms.
@@ -2764,11 +2770,12 @@ namespace Example
             var pageNumber = 56;  // int? | Page number (optional)  (default to 1)
             var name = name_example;  // string | Name (optional) 
             var onlyLatestPerContext = true;  // bool? | onlyLatestPerContext (optional)  (default to false)
+            var evaluationFormType = evaluationFormType_example;  // string | Return only forms of this type. (optional) 
 
             try
             { 
                 // Get the published evaluation forms.
-                EvaluationFormResponseEntityListing result = apiInstance.GetQualityPublishedformsEvaluations(pageSize, pageNumber, name, onlyLatestPerContext);
+                EvaluationFormResponseEntityListing result = apiInstance.GetQualityPublishedformsEvaluations(pageSize, pageNumber, name, onlyLatestPerContext, evaluationFormType);
                 Debug.WriteLine(result);
             }
             catch (Exception e)
@@ -2789,6 +2796,7 @@ namespace Example
 | **pageNumber** | **int?**| Page number | [optional] [default to 1] |
 | **name** | **string**| Name | [optional]  |
 | **onlyLatestPerContext** | **bool?**| onlyLatestPerContext | [optional] [default to false] |
+| **evaluationFormType** | **string**| Return only forms of this type. | [optional] <br />**Values**: Traditional, Automated |
 
 ### Return type
 
@@ -2859,7 +2867,7 @@ namespace Example
 
 ## GetQualityPublishedformsEvaluationsDivisionviews
 
-> [**EvaluationFormDivisionViewListing**](EvaluationFormDivisionViewListing) GetQualityPublishedformsEvaluationsDivisionviews (List<string> id, int? pageSize = null, int? pageNumber = null, string name = null, string divisionId = null)
+> [**EvaluationFormDivisionViewListing**](EvaluationFormDivisionViewListing) GetQualityPublishedformsEvaluationsDivisionviews (List<string> id, int? pageSize = null, int? pageNumber = null, string name = null, string evaluationFormType = null, string divisionId = null)
 
 
 Get the published evaluation forms across any division.
@@ -2894,12 +2902,13 @@ namespace Example
             var pageSize = 56;  // int? | Page size (optional)  (default to 25)
             var pageNumber = 56;  // int? | Page number (optional)  (default to 1)
             var name = name_example;  // string | Name (optional) 
+            var evaluationFormType = evaluationFormType_example;  // string | Return only forms of this type. (optional) 
             var divisionId = divisionId_example;  // string | divisionId (optional) 
 
             try
             { 
                 // Get the published evaluation forms across any division.
-                EvaluationFormDivisionViewListing result = apiInstance.GetQualityPublishedformsEvaluationsDivisionviews(id, pageSize, pageNumber, name, divisionId);
+                EvaluationFormDivisionViewListing result = apiInstance.GetQualityPublishedformsEvaluationsDivisionviews(id, pageSize, pageNumber, name, evaluationFormType, divisionId);
                 Debug.WriteLine(result);
             }
             catch (Exception e)
@@ -2920,6 +2929,7 @@ namespace Example
 | **pageSize** | **int?**| Page size | [optional] [default to 25] |
 | **pageNumber** | **int?**| Page number | [optional] [default to 1] |
 | **name** | **string**| Name | [optional]  |
+| **evaluationFormType** | **string**| Return only forms of this type. | [optional] <br />**Values**: Traditional, Automated |
 | **divisionId** | **string**| divisionId | [optional]  |
 
 ### Return type
@@ -5083,4 +5093,4 @@ namespace Example
 [**ScorableSurvey**](ScorableSurvey)
 
 
-_PureCloudPlatform.Client.V2 277.0.0_
+_PureCloudPlatform.Client.V2 278.0.0_
