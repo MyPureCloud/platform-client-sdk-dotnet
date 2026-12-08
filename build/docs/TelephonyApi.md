@@ -6,9 +6,13 @@ All URIs are relative to *https://api.mypurecloud.com*
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
+| [**DeleteTelephonyCalleridgroup**](#DeleteTelephonyCalleridgroup) | **Delete** /api/v2/telephony/calleridgroups/{callerIdGroupId} | Deletes a caller id group. |
 | [**DeleteTelephonyOrganizationLinkTargetOrganizationId**](#DeleteTelephonyOrganizationLinkTargetOrganizationId) | **Delete** /api/v2/telephony/organization/link/{targetOrganizationId} | Delete a link |
 | [**GetTelephonyAgentGreetings**](#GetTelephonyAgentGreetings) | **Get** /api/v2/telephony/agents/{agentId}/greetings | Get an agent&#39;s greetings. |
 | [**GetTelephonyAgentsGreetingsMe**](#GetTelephonyAgentsGreetingsMe) | **Get** /api/v2/telephony/agents/greetings/me | Get the agent&#39;s own greetings. |
+| [**GetTelephonyCalleridgroup**](#GetTelephonyCalleridgroup) | **Get** /api/v2/telephony/calleridgroups/{callerIdGroupId} | Gets a caller id group. |
+| [**GetTelephonyCalleridgroups**](#GetTelephonyCalleridgroups) | **Get** /api/v2/telephony/calleridgroups | Lists caller id groups. |
+| [**GetTelephonyCalleridgroupsEffectiveMe**](#GetTelephonyCalleridgroupsEffectiveMe) | **Get** /api/v2/telephony/calleridgroups/effective/me | Gets current user&#39;s effective list of caller ids. |
 | [**GetTelephonyCallsMetrics**](#GetTelephonyCallsMetrics) | **Get** /api/v2/telephony/calls/metrics | Get the concurrent call metrics for a given organization. |
 | [**GetTelephonyMediaregions**](#GetTelephonyMediaregions) | **Get** /api/v2/telephony/mediaregions | Retrieve the list of AWS regions media can stream through. |
 | [**GetTelephonyNumbersRouting**](#GetTelephonyNumbersRouting) | **Get** /api/v2/telephony/numbers/routing | Get Number Routings by organizationId |
@@ -22,6 +26,8 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**GetTelephonySiptraces**](#GetTelephonySiptraces) | **Get** /api/v2/telephony/siptraces | Fetch SIP metadata |
 | [**GetTelephonySiptracesDownloadDownloadId**](#GetTelephonySiptracesDownloadDownloadId) | **Get** /api/v2/telephony/siptraces/download/{downloadId} | Get signed S3 URL for a pcap download |
 | [**PatchTelephonyOrganizationLinkApproveRequestingOrganizationId**](#PatchTelephonyOrganizationLinkApproveRequestingOrganizationId) | **Patch** /api/v2/telephony/organization/link/approve/{requestingOrganizationId} | Approving a requested link |
+| [**PostTelephonyCalleridgroups**](#PostTelephonyCalleridgroups) | **Post** /api/v2/telephony/calleridgroups | Creates a caller id group. |
+| [**PostTelephonyCalleridgroupsSearch**](#PostTelephonyCalleridgroupsSearch) | **Post** /api/v2/telephony/calleridgroups/search | Searches caller id groups. |
 | [**PostTelephonyNumbersRouting**](#PostTelephonyNumbersRouting) | **Post** /api/v2/telephony/numbers/routing | Update the routing of numbers for one or multiple organizations |
 | [**PostTelephonyNumbersRoutingAll**](#PostTelephonyNumbersRoutingAll) | **Post** /api/v2/telephony/numbers/routing/all | Re-route all numbers on an organization |
 | [**PostTelephonyNumbersRoutingReset**](#PostTelephonyNumbersRoutingReset) | **Post** /api/v2/telephony/numbers/routing/reset | Reset routing for organization |
@@ -30,8 +36,70 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PostTelephonySiptracesDownload**](#PostTelephonySiptracesDownload) | **Post** /api/v2/telephony/siptraces/download | Request a download of a pcap file to S3 |
 | [**PutTelephonyAgentGreetings**](#PutTelephonyAgentGreetings) | **Put** /api/v2/telephony/agents/{agentId}/greetings | Updates an agent&#39;s greetings. |
 | [**PutTelephonyAgentsGreetingsMe**](#PutTelephonyAgentsGreetingsMe) | **Put** /api/v2/telephony/agents/greetings/me | Updates the agent&#39;s own greetings. |
+| [**PutTelephonyCalleridgroup**](#PutTelephonyCalleridgroup) | **Put** /api/v2/telephony/calleridgroups/{callerIdGroupId} | Updates a caller id group. |
 | [**PutTelephonySettings**](#PutTelephonySettings) | **Put** /api/v2/telephony/settings | Update the global telephony configuration. |
 
+
+
+## DeleteTelephonyCalleridgroup
+
+> void DeleteTelephonyCalleridgroup (string callerIdGroupId)
+
+
+Deletes a caller id group.
+
+Requires ANY permissions: 
+
+* telephony:callerIdGroup:delete
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class DeleteTelephonyCalleridgroupExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new TelephonyApi();
+            var callerIdGroupId = callerIdGroupId_example;  // string | caller id group id
+
+            try
+            { 
+                // Deletes a caller id group.
+                apiInstance.DeleteTelephonyCalleridgroup(callerIdGroupId);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling TelephonyApi.DeleteTelephonyCalleridgroup: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **callerIdGroupId** | **string**| caller id group id |  |
+
+### Return type
+
+void (empty response body)
 
 
 ## DeleteTelephonyOrganizationLinkTargetOrganizationId
@@ -212,6 +280,200 @@ This endpoint does require any parameters.
 ### Return type
 
 [**SelfAgentGreeting**](SelfAgentGreeting)
+
+
+## GetTelephonyCalleridgroup
+
+> [**CallerIdGroup**](CallerIdGroup) GetTelephonyCalleridgroup (string callerIdGroupId)
+
+
+Gets a caller id group.
+
+Requires ANY permissions: 
+
+* telephony:callerIdGroup:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetTelephonyCalleridgroupExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new TelephonyApi();
+            var callerIdGroupId = callerIdGroupId_example;  // string | caller id group id
+
+            try
+            { 
+                // Gets a caller id group.
+                CallerIdGroup result = apiInstance.GetTelephonyCalleridgroup(callerIdGroupId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling TelephonyApi.GetTelephonyCalleridgroup: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **callerIdGroupId** | **string**| caller id group id |  |
+
+### Return type
+
+[**CallerIdGroup**](CallerIdGroup)
+
+
+## GetTelephonyCalleridgroups
+
+> [**CallerIdGroupEntityListing**](CallerIdGroupEntityListing) GetTelephonyCalleridgroups (int? pageSize = null, int? pageNumber = null, List<string> divisionId = null)
+
+
+Lists caller id groups.
+
+Requires ANY permissions: 
+
+* telephony:callerIdGroup:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetTelephonyCalleridgroupsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new TelephonyApi();
+            var pageSize = 56;  // int? | Page size (optional)  (default to 100)
+            var pageNumber = 56;  // int? | Page number (optional)  (default to 1)
+            var divisionId = new List<string>(); // List<string> | List of divisionIds on which to filter. (optional) 
+
+            try
+            { 
+                // Lists caller id groups.
+                CallerIdGroupEntityListing result = apiInstance.GetTelephonyCalleridgroups(pageSize, pageNumber, divisionId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling TelephonyApi.GetTelephonyCalleridgroups: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **pageSize** | **int?**| Page size | [optional] [default to 100] |
+| **pageNumber** | **int?**| Page number | [optional] [default to 1] |
+| **divisionId** | [**List<string>**](string)| List of divisionIds on which to filter. | [optional]  |
+
+### Return type
+
+[**CallerIdGroupEntityListing**](CallerIdGroupEntityListing)
+
+
+## GetTelephonyCalleridgroupsEffectiveMe
+
+> [**OwnedCallerIdPagedEntityListing**](OwnedCallerIdPagedEntityListing) GetTelephonyCalleridgroupsEffectiveMe (int? pageSize = null, int? pageNumber = null)
+
+
+Gets current user's effective list of caller ids.
+
+Caller IDs are aggregated from all assigned caller ID groups, DIDs, and extensions, as well as all directory groups the user is a member of that have the 'includeGroupNumberInUserCallerIdLists' property set to true
+
+Requires ANY permissions: 
+
+* telephony:selfCallerIdGroup:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetTelephonyCalleridgroupsEffectiveMeExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new TelephonyApi();
+            var pageSize = 56;  // int? | Page size (optional)  (default to 100)
+            var pageNumber = 56;  // int? | Page number (optional)  (default to 1)
+
+            try
+            { 
+                // Gets current user's effective list of caller ids.
+                OwnedCallerIdPagedEntityListing result = apiInstance.GetTelephonyCalleridgroupsEffectiveMe(pageSize, pageNumber);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling TelephonyApi.GetTelephonyCalleridgroupsEffectiveMe: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **pageSize** | **int?**| Page size | [optional] [default to 100] |
+| **pageNumber** | **int?**| Page number | [optional] [default to 1] |
+
+### Return type
+
+[**OwnedCallerIdPagedEntityListing**](OwnedCallerIdPagedEntityListing)
 
 
 ## GetTelephonyCallsMetrics
@@ -1039,6 +1301,132 @@ namespace Example
 void (empty response body)
 
 
+## PostTelephonyCalleridgroups
+
+> [**CallerIdGroup**](CallerIdGroup) PostTelephonyCalleridgroups (CallerIdGroup body)
+
+
+Creates a caller id group.
+
+Requires ANY permissions: 
+
+* telephony:callerIdGroup:add
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostTelephonyCalleridgroupsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new TelephonyApi();
+            var body = new CallerIdGroup(); // CallerIdGroup | Caller ID Group
+
+            try
+            { 
+                // Creates a caller id group.
+                CallerIdGroup result = apiInstance.PostTelephonyCalleridgroups(body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling TelephonyApi.PostTelephonyCalleridgroups: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **body** | [**CallerIdGroup**](CallerIdGroup)| Caller ID Group |  |
+
+### Return type
+
+[**CallerIdGroup**](CallerIdGroup)
+
+
+## PostTelephonyCalleridgroupsSearch
+
+> [**CallerIdGroupsSearchResponse**](CallerIdGroupsSearchResponse) PostTelephonyCalleridgroupsSearch (CallerIdGroupSearchRequest body, List<string> divisionId = null)
+
+
+Searches caller id groups.
+
+Requires ANY permissions: 
+
+* telephony:callerIdGroup:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostTelephonyCalleridgroupsSearchExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new TelephonyApi();
+            var body = new CallerIdGroupSearchRequest(); // CallerIdGroupSearchRequest | Search request options
+            var divisionId = new List<string>(); // List<string> | List of divisionIds on which to filter. (optional) 
+
+            try
+            { 
+                // Searches caller id groups.
+                CallerIdGroupsSearchResponse result = apiInstance.PostTelephonyCalleridgroupsSearch(body, divisionId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling TelephonyApi.PostTelephonyCalleridgroupsSearch: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **body** | [**CallerIdGroupSearchRequest**](CallerIdGroupSearchRequest)| Search request options |  |
+| **divisionId** | [**List<string>**](string)| List of divisionIds on which to filter. | [optional]  |
+
+### Return type
+
+[**CallerIdGroupsSearchResponse**](CallerIdGroupsSearchResponse)
+
+
 ## PostTelephonyNumbersRouting
 
 > void PostTelephonyNumbersRouting (List<NumberRoutingRequest> body)
@@ -1534,6 +1922,70 @@ namespace Example
 [**SelfAgentGreeting**](SelfAgentGreeting)
 
 
+## PutTelephonyCalleridgroup
+
+> [**CallerIdGroup**](CallerIdGroup) PutTelephonyCalleridgroup (string callerIdGroupId, CallerIdGroup body)
+
+
+Updates a caller id group.
+
+Requires ALL permissions: 
+
+* telephony:callerIdGroup:edit
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PutTelephonyCalleridgroupExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new TelephonyApi();
+            var callerIdGroupId = callerIdGroupId_example;  // string | caller id group id
+            var body = new CallerIdGroup(); // CallerIdGroup | Caller ID Group
+
+            try
+            { 
+                // Updates a caller id group.
+                CallerIdGroup result = apiInstance.PutTelephonyCalleridgroup(callerIdGroupId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling TelephonyApi.PutTelephonyCalleridgroup: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **callerIdGroupId** | **string**| caller id group id |  |
+| **body** | [**CallerIdGroup**](CallerIdGroup)| Caller ID Group |  |
+
+### Return type
+
+[**CallerIdGroup**](CallerIdGroup)
+
+
 ## PutTelephonySettings
 
 > [**TelephonySettings**](TelephonySettings) PutTelephonySettings (TelephonySettings body)
@@ -1596,4 +2048,4 @@ namespace Example
 [**TelephonySettings**](TelephonySettings)
 
 
-_PureCloudPlatform.Client.V2 278.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

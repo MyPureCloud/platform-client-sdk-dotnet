@@ -20399,7 +20399,7 @@
       }
     ],
     "return": "ContactsExportListing",
-    "example": "using System;\nusing System.Diagnostics;\nusing PureCloudPlatform.Client.V2.Api;\nusing PureCloudPlatform.Client.V2.Client;\nusing PureCloudPlatform.Client.V2.Model;\nusing PureCloudPlatform.Client.V2.Extensions;\n\nnamespace Example\n{\n    public class GetExternalcontactsContactsExportsExample\n    {\n        static void Main(string[] args)\n        {   \n            PureCloudRegionHosts region = PureCloudRegionHosts.us_east_1; // Genesys Cloud region\n            Configuration.Default.ApiClient.setBasePath(region);\n            \n            // Configure OAuth2 access token for authorization: PureCloud OAuth\n            // The following example is using the Client Credentials Grant\n            var accessTokenInfo = Configuration.Default.ApiClient.PostToken(\"your_client_credential_grant_id\", \"your_client_credential_grant_secret\");\n\n            var apiInstance = new ExternalContactsApi();\n            var divisionIds = new List<string>(); // List<string> | Division IDs of entities (optional) \n            var after = \"after_example\";  // string | The cursor that points to the end of the set of entities (optional) \n            var pageSize = 56;  // int? | Number of entities to return (optional) \n\n            try\n            { \n                // List contact exports for organization\n                ContactsExportListing result = apiInstance.GetExternalcontactsContactsExports(divisionIds, after, pageSize);\n                Debug.WriteLine(result);\n            }\n            catch (Exception e)\n            {\n                Debug.Print(\"Exception when calling ExternalContacts.GetExternalcontactsContactsExports: \" + e.Message );\n            }\n        }\n    }\n}"
+    "example": "using System;\nusing System.Diagnostics;\nusing PureCloudPlatform.Client.V2.Api;\nusing PureCloudPlatform.Client.V2.Client;\nusing PureCloudPlatform.Client.V2.Model;\nusing PureCloudPlatform.Client.V2.Extensions;\n\nnamespace Example\n{\n    public class GetExternalcontactsContactsExportsExample\n    {\n        static void Main(string[] args)\n        {   \n            PureCloudRegionHosts region = PureCloudRegionHosts.us_east_1; // Genesys Cloud region\n            Configuration.Default.ApiClient.setBasePath(region);\n            \n            // Configure OAuth2 access token for authorization: PureCloud OAuth\n            // The following example is using the Client Credentials Grant\n            var accessTokenInfo = Configuration.Default.ApiClient.PostToken(\"your_client_credential_grant_id\", \"your_client_credential_grant_secret\");\n\n            var apiInstance = new ExternalContactsApi();\n            var divisionIds = new List<string>(); // List<string> | Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division (optional) \n            var after = \"after_example\";  // string | The cursor that points to the end of the set of entities (optional) \n            var pageSize = 56;  // int? | Number of entities to return (optional) \n\n            try\n            { \n                // List contact exports for organization\n                ContactsExportListing result = apiInstance.GetExternalcontactsContactsExports(divisionIds, after, pageSize);\n                Debug.WriteLine(result);\n            }\n            catch (Exception e)\n            {\n                Debug.Print(\"Exception when calling ExternalContacts.GetExternalcontactsContactsExports: \" + e.Message );\n            }\n        }\n    }\n}"
   },
   "getexternalcontactscontactsschema": {
     "operationId": "getexternalcontactscontactsschema",
@@ -20862,7 +20862,7 @@
       }
     ],
     "return": "NotesExportListing",
-    "example": "using System;\nusing System.Diagnostics;\nusing PureCloudPlatform.Client.V2.Api;\nusing PureCloudPlatform.Client.V2.Client;\nusing PureCloudPlatform.Client.V2.Model;\nusing PureCloudPlatform.Client.V2.Extensions;\n\nnamespace Example\n{\n    public class GetExternalcontactsNotesExportsExample\n    {\n        static void Main(string[] args)\n        {   \n            PureCloudRegionHosts region = PureCloudRegionHosts.us_east_1; // Genesys Cloud region\n            Configuration.Default.ApiClient.setBasePath(region);\n            \n            // Configure OAuth2 access token for authorization: PureCloud OAuth\n            // The following example is using the Client Credentials Grant\n            var accessTokenInfo = Configuration.Default.ApiClient.PostToken(\"your_client_credential_grant_id\", \"your_client_credential_grant_secret\");\n\n            var apiInstance = new ExternalContactsApi();\n            var divisionIds = new List<string>(); // List<string> | Division IDs of entities (optional) \n            var after = \"after_example\";  // string | The cursor that points to the end of the set of entities (optional) \n            var pageSize = 56;  // int? | Number of entities to return (optional) \n\n            try\n            { \n                // List note exports for organization\n                NotesExportListing result = apiInstance.GetExternalcontactsNotesExports(divisionIds, after, pageSize);\n                Debug.WriteLine(result);\n            }\n            catch (Exception e)\n            {\n                Debug.Print(\"Exception when calling ExternalContacts.GetExternalcontactsNotesExports: \" + e.Message );\n            }\n        }\n    }\n}"
+    "example": "using System;\nusing System.Diagnostics;\nusing PureCloudPlatform.Client.V2.Api;\nusing PureCloudPlatform.Client.V2.Client;\nusing PureCloudPlatform.Client.V2.Model;\nusing PureCloudPlatform.Client.V2.Extensions;\n\nnamespace Example\n{\n    public class GetExternalcontactsNotesExportsExample\n    {\n        static void Main(string[] args)\n        {   \n            PureCloudRegionHosts region = PureCloudRegionHosts.us_east_1; // Genesys Cloud region\n            Configuration.Default.ApiClient.setBasePath(region);\n            \n            // Configure OAuth2 access token for authorization: PureCloud OAuth\n            // The following example is using the Client Credentials Grant\n            var accessTokenInfo = Configuration.Default.ApiClient.PostToken(\"your_client_credential_grant_id\", \"your_client_credential_grant_secret\");\n\n            var apiInstance = new ExternalContactsApi();\n            var divisionIds = new List<string>(); // List<string> | Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division (optional) \n            var after = \"after_example\";  // string | The cursor that points to the end of the set of entities (optional) \n            var pageSize = 56;  // int? | Number of entities to return (optional) \n\n            try\n            { \n                // List note exports for organization\n                NotesExportListing result = apiInstance.GetExternalcontactsNotesExports(divisionIds, after, pageSize);\n                Debug.WriteLine(result);\n            }\n            catch (Exception e)\n            {\n                Debug.Print(\"Exception when calling ExternalContacts.GetExternalcontactsNotesExports: \" + e.Message );\n            }\n        }\n    }\n}"
   },
   "getexternalcontactsorganization": {
     "operationId": "getexternalcontactsorganization",
@@ -21118,7 +21118,7 @@
       }
     ],
     "return": "OrganizationsExportListing",
-    "example": "using System;\nusing System.Diagnostics;\nusing PureCloudPlatform.Client.V2.Api;\nusing PureCloudPlatform.Client.V2.Client;\nusing PureCloudPlatform.Client.V2.Model;\nusing PureCloudPlatform.Client.V2.Extensions;\n\nnamespace Example\n{\n    public class GetExternalcontactsOrganizationsExportsExample\n    {\n        static void Main(string[] args)\n        {   \n            PureCloudRegionHosts region = PureCloudRegionHosts.us_east_1; // Genesys Cloud region\n            Configuration.Default.ApiClient.setBasePath(region);\n            \n            // Configure OAuth2 access token for authorization: PureCloud OAuth\n            // The following example is using the Client Credentials Grant\n            var accessTokenInfo = Configuration.Default.ApiClient.PostToken(\"your_client_credential_grant_id\", \"your_client_credential_grant_secret\");\n\n            var apiInstance = new ExternalContactsApi();\n            var divisionIds = new List<string>(); // List<string> | Division IDs of entities (optional) \n            var after = \"after_example\";  // string | The cursor that points to the end of the set of entities (optional) \n            var pageSize = 56;  // int? | Number of entities to return (optional) \n\n            try\n            { \n                // List organization exports for organization\n                OrganizationsExportListing result = apiInstance.GetExternalcontactsOrganizationsExports(divisionIds, after, pageSize);\n                Debug.WriteLine(result);\n            }\n            catch (Exception e)\n            {\n                Debug.Print(\"Exception when calling ExternalContacts.GetExternalcontactsOrganizationsExports: \" + e.Message );\n            }\n        }\n    }\n}"
+    "example": "using System;\nusing System.Diagnostics;\nusing PureCloudPlatform.Client.V2.Api;\nusing PureCloudPlatform.Client.V2.Client;\nusing PureCloudPlatform.Client.V2.Model;\nusing PureCloudPlatform.Client.V2.Extensions;\n\nnamespace Example\n{\n    public class GetExternalcontactsOrganizationsExportsExample\n    {\n        static void Main(string[] args)\n        {   \n            PureCloudRegionHosts region = PureCloudRegionHosts.us_east_1; // Genesys Cloud region\n            Configuration.Default.ApiClient.setBasePath(region);\n            \n            // Configure OAuth2 access token for authorization: PureCloud OAuth\n            // The following example is using the Client Credentials Grant\n            var accessTokenInfo = Configuration.Default.ApiClient.PostToken(\"your_client_credential_grant_id\", \"your_client_credential_grant_secret\");\n\n            var apiInstance = new ExternalContactsApi();\n            var divisionIds = new List<string>(); // List<string> | Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division (optional) \n            var after = \"after_example\";  // string | The cursor that points to the end of the set of entities (optional) \n            var pageSize = 56;  // int? | Number of entities to return (optional) \n\n            try\n            { \n                // List organization exports for organization\n                OrganizationsExportListing result = apiInstance.GetExternalcontactsOrganizationsExports(divisionIds, after, pageSize);\n                Debug.WriteLine(result);\n            }\n            catch (Exception e)\n            {\n                Debug.Print(\"Exception when calling ExternalContacts.GetExternalcontactsOrganizationsExports: \" + e.Message );\n            }\n        }\n    }\n}"
   },
   "getexternalcontactsorganizationsschema": {
     "operationId": "getexternalcontactsorganizationsschema",
@@ -21257,7 +21257,7 @@
       }
     ],
     "return": "RelationshipsExportListing",
-    "example": "using System;\nusing System.Diagnostics;\nusing PureCloudPlatform.Client.V2.Api;\nusing PureCloudPlatform.Client.V2.Client;\nusing PureCloudPlatform.Client.V2.Model;\nusing PureCloudPlatform.Client.V2.Extensions;\n\nnamespace Example\n{\n    public class GetExternalcontactsRelationshipsExportsExample\n    {\n        static void Main(string[] args)\n        {   \n            PureCloudRegionHosts region = PureCloudRegionHosts.us_east_1; // Genesys Cloud region\n            Configuration.Default.ApiClient.setBasePath(region);\n            \n            // Configure OAuth2 access token for authorization: PureCloud OAuth\n            // The following example is using the Client Credentials Grant\n            var accessTokenInfo = Configuration.Default.ApiClient.PostToken(\"your_client_credential_grant_id\", \"your_client_credential_grant_secret\");\n\n            var apiInstance = new ExternalContactsApi();\n            var divisionIds = new List<string>(); // List<string> | Division IDs of entities (optional) \n            var after = \"after_example\";  // string | The cursor that points to the end of the set of entities (optional) \n            var pageSize = 56;  // int? | Number of entities to return (optional) \n\n            try\n            { \n                // List relationship exports for organization\n                RelationshipsExportListing result = apiInstance.GetExternalcontactsRelationshipsExports(divisionIds, after, pageSize);\n                Debug.WriteLine(result);\n            }\n            catch (Exception e)\n            {\n                Debug.Print(\"Exception when calling ExternalContacts.GetExternalcontactsRelationshipsExports: \" + e.Message );\n            }\n        }\n    }\n}"
+    "example": "using System;\nusing System.Diagnostics;\nusing PureCloudPlatform.Client.V2.Api;\nusing PureCloudPlatform.Client.V2.Client;\nusing PureCloudPlatform.Client.V2.Model;\nusing PureCloudPlatform.Client.V2.Extensions;\n\nnamespace Example\n{\n    public class GetExternalcontactsRelationshipsExportsExample\n    {\n        static void Main(string[] args)\n        {   \n            PureCloudRegionHosts region = PureCloudRegionHosts.us_east_1; // Genesys Cloud region\n            Configuration.Default.ApiClient.setBasePath(region);\n            \n            // Configure OAuth2 access token for authorization: PureCloud OAuth\n            // The following example is using the Client Credentials Grant\n            var accessTokenInfo = Configuration.Default.ApiClient.PostToken(\"your_client_credential_grant_id\", \"your_client_credential_grant_secret\");\n\n            var apiInstance = new ExternalContactsApi();\n            var divisionIds = new List<string>(); // List<string> | Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division (optional) \n            var after = \"after_example\";  // string | The cursor that points to the end of the set of entities (optional) \n            var pageSize = 56;  // int? | Number of entities to return (optional) \n\n            try\n            { \n                // List relationship exports for organization\n                RelationshipsExportListing result = apiInstance.GetExternalcontactsRelationshipsExports(divisionIds, after, pageSize);\n                Debug.WriteLine(result);\n            }\n            catch (Exception e)\n            {\n                Debug.Print(\"Exception when calling ExternalContacts.GetExternalcontactsRelationshipsExports: \" + e.Message );\n            }\n        }\n    }\n}"
   },
   "getexternalcontactsreversewhitepageslookup": {
     "operationId": "getexternalcontactsreversewhitepageslookup",
@@ -44279,6 +44279,30 @@
     "return": "LibraryEntityListing",
     "example": "using System;\nusing System.Diagnostics;\nusing PureCloudPlatform.Client.V2.Api;\nusing PureCloudPlatform.Client.V2.Client;\nusing PureCloudPlatform.Client.V2.Model;\nusing PureCloudPlatform.Client.V2.Extensions;\n\nnamespace Example\n{\n    public class PostResponsemanagementLibrariesBulkExample\n    {\n        static void Main(string[] args)\n        {   \n            PureCloudRegionHosts region = PureCloudRegionHosts.us_east_1; // Genesys Cloud region\n            Configuration.Default.ApiClient.setBasePath(region);\n            \n            // Configure OAuth2 access token for authorization: PureCloud OAuth\n            // The following example is using the Client Credentials Grant\n            var accessTokenInfo = Configuration.Default.ApiClient.PostToken(\"your_client_credential_grant_id\", \"your_client_credential_grant_secret\");\n\n            var apiInstance = new ResponseManagementApi();\n            var body = new LibraryBatchRequest(); // LibraryBatchRequest | LibraryIDs (max allowed 50)\n\n            try\n            { \n                // Get response libraries.\n                LibraryEntityListing result = apiInstance.PostResponsemanagementLibrariesBulk(body);\n                Debug.WriteLine(result);\n            }\n            catch (Exception e)\n            {\n                Debug.Print(\"Exception when calling ResponseManagement.PostResponsemanagementLibrariesBulk: \" + e.Message );\n            }\n        }\n    }\n}"
   },
+  "postresponsemanagementlibrariesdivisionviewsquery": {
+    "operationId": "postresponsemanagementlibrariesdivisionviewsquery",
+    "functionName": "PostResponsemanagementLibrariesDivisionviewsQuery",
+    "signature": "PostResponsemanagementLibrariesDivisionviewsQuery(body, pageNumber, pageSize)",
+    "parameters": [
+      {
+        "name": "body",
+        "type": "QueryCriteriaQuery",
+        "required": "true"
+      },
+      {
+        "name": "pageNumber",
+        "type": "int?",
+        "required": "false"
+      },
+      {
+        "name": "pageSize",
+        "type": "int?",
+        "required": "false"
+      }
+    ],
+    "return": "LibraryDivisionViewEntityListing",
+    "example": "using System;\nusing System.Diagnostics;\nusing PureCloudPlatform.Client.V2.Api;\nusing PureCloudPlatform.Client.V2.Client;\nusing PureCloudPlatform.Client.V2.Model;\nusing PureCloudPlatform.Client.V2.Extensions;\n\nnamespace Example\n{\n    public class PostResponsemanagementLibrariesDivisionviewsQueryExample\n    {\n        static void Main(string[] args)\n        {   \n            PureCloudRegionHosts region = PureCloudRegionHosts.us_east_1; // Genesys Cloud region\n            Configuration.Default.ApiClient.setBasePath(region);\n            \n            // Configure OAuth2 access token for authorization: PureCloud OAuth\n            // The following example is using the Client Credentials Grant\n            var accessTokenInfo = Configuration.Default.ApiClient.PostToken(\"your_client_credential_grant_id\", \"your_client_credential_grant_secret\");\n\n            var apiInstance = new ResponseManagementApi();\n            var body = new QueryCriteriaQuery(); // QueryCriteriaQuery | Query libraries.\n            var pageNumber = 56;  // int? | Page number (optional)  (default to 1)\n            var pageSize = 56;  // int? | Page size (optional)  (default to 25)\n\n            try\n            { \n                // Query libraries using criteria.\n                LibraryDivisionViewEntityListing result = apiInstance.PostResponsemanagementLibrariesDivisionviewsQuery(body, pageNumber, pageSize);\n                Debug.WriteLine(result);\n            }\n            catch (Exception e)\n            {\n                Debug.Print(\"Exception when calling ResponseManagement.PostResponsemanagementLibrariesDivisionviewsQuery: \" + e.Message );\n            }\n        }\n    }\n}"
+  },
   "postresponsemanagementlibrariesquery": {
     "operationId": "postresponsemanagementlibrariesquery",
     "functionName": "PostResponsemanagementLibrariesQuery",
@@ -53665,6 +53689,19 @@
     "return": "Team",
     "example": "using System;\nusing System.Diagnostics;\nusing PureCloudPlatform.Client.V2.Api;\nusing PureCloudPlatform.Client.V2.Client;\nusing PureCloudPlatform.Client.V2.Model;\nusing PureCloudPlatform.Client.V2.Extensions;\n\nnamespace Example\n{\n    public class PostTeamsExample\n    {\n        static void Main(string[] args)\n        {   \n            PureCloudRegionHosts region = PureCloudRegionHosts.us_east_1; // Genesys Cloud region\n            Configuration.Default.ApiClient.setBasePath(region);\n            \n            // Configure OAuth2 access token for authorization: PureCloud OAuth\n            // The following example is using the Client Credentials Grant\n            var accessTokenInfo = Configuration.Default.ApiClient.PostToken(\"your_client_credential_grant_id\", \"your_client_credential_grant_secret\");\n\n            var apiInstance = new TeamsApi();\n            var body = new Team(); // Team | Team\n\n            try\n            { \n                // Create a team\n                Team result = apiInstance.PostTeams(body);\n                Debug.WriteLine(result);\n            }\n            catch (Exception e)\n            {\n                Debug.Print(\"Exception when calling Teams.PostTeams: \" + e.Message );\n            }\n        }\n    }\n}"
   },
+  "deletetelephonycalleridgroup": {
+    "operationId": "deletetelephonycalleridgroup",
+    "functionName": "DeleteTelephonyCalleridgroup",
+    "signature": "DeleteTelephonyCalleridgroup(callerIdGroupId)",
+    "parameters": [
+      {
+        "name": "callerIdGroupId",
+        "type": "string",
+        "required": "true"
+      }
+    ],
+    "example": "using System;\nusing System.Diagnostics;\nusing PureCloudPlatform.Client.V2.Api;\nusing PureCloudPlatform.Client.V2.Client;\nusing PureCloudPlatform.Client.V2.Model;\nusing PureCloudPlatform.Client.V2.Extensions;\n\nnamespace Example\n{\n    public class DeleteTelephonyCalleridgroupExample\n    {\n        static void Main(string[] args)\n        {   \n            PureCloudRegionHosts region = PureCloudRegionHosts.us_east_1; // Genesys Cloud region\n            Configuration.Default.ApiClient.setBasePath(region);\n            \n            // Configure OAuth2 access token for authorization: PureCloud OAuth\n            // The following example is using the Client Credentials Grant\n            var accessTokenInfo = Configuration.Default.ApiClient.PostToken(\"your_client_credential_grant_id\", \"your_client_credential_grant_secret\");\n\n            var apiInstance = new TelephonyApi();\n            var callerIdGroupId = \"callerIdGroupId_example\";  // string | caller id group id\n\n            try\n            { \n                // Deletes a caller id group.\n                apiInstance.DeleteTelephonyCalleridgroup(callerIdGroupId);\n            }\n            catch (Exception e)\n            {\n                Debug.Print(\"Exception when calling Telephony.DeleteTelephonyCalleridgroup: \" + e.Message );\n            }\n        }\n    }\n}"
+  },
   "deletetelephonyorganizationlinktargetorganizationid": {
     "operationId": "deletetelephonyorganizationlinktargetorganizationid",
     "functionName": "DeleteTelephonyOrganizationLinkTargetOrganizationId",
@@ -53698,6 +53735,63 @@
     "signature": "GetTelephonyAgentsGreetingsMe()",
     "return": "SelfAgentGreeting",
     "example": "using System;\nusing System.Diagnostics;\nusing PureCloudPlatform.Client.V2.Api;\nusing PureCloudPlatform.Client.V2.Client;\nusing PureCloudPlatform.Client.V2.Model;\nusing PureCloudPlatform.Client.V2.Extensions;\n\nnamespace Example\n{\n    public class GetTelephonyAgentsGreetingsMeExample\n    {\n        static void Main(string[] args)\n        {   \n            PureCloudRegionHosts region = PureCloudRegionHosts.us_east_1; // Genesys Cloud region\n            Configuration.Default.ApiClient.setBasePath(region);\n            \n            // Configure OAuth2 access token for authorization: PureCloud OAuth\n            // The following example is using the Client Credentials Grant\n            var accessTokenInfo = Configuration.Default.ApiClient.PostToken(\"your_client_credential_grant_id\", \"your_client_credential_grant_secret\");\n\n            var apiInstance = new TelephonyApi();\n\n            try\n            { \n                // Get the agent's own greetings.\n                SelfAgentGreeting result = apiInstance.GetTelephonyAgentsGreetingsMe();\n                Debug.WriteLine(result);\n            }\n            catch (Exception e)\n            {\n                Debug.Print(\"Exception when calling Telephony.GetTelephonyAgentsGreetingsMe: \" + e.Message );\n            }\n        }\n    }\n}"
+  },
+  "gettelephonycalleridgroup": {
+    "operationId": "gettelephonycalleridgroup",
+    "functionName": "GetTelephonyCalleridgroup",
+    "signature": "GetTelephonyCalleridgroup(callerIdGroupId)",
+    "parameters": [
+      {
+        "name": "callerIdGroupId",
+        "type": "string",
+        "required": "true"
+      }
+    ],
+    "return": "CallerIdGroup",
+    "example": "using System;\nusing System.Diagnostics;\nusing PureCloudPlatform.Client.V2.Api;\nusing PureCloudPlatform.Client.V2.Client;\nusing PureCloudPlatform.Client.V2.Model;\nusing PureCloudPlatform.Client.V2.Extensions;\n\nnamespace Example\n{\n    public class GetTelephonyCalleridgroupExample\n    {\n        static void Main(string[] args)\n        {   \n            PureCloudRegionHosts region = PureCloudRegionHosts.us_east_1; // Genesys Cloud region\n            Configuration.Default.ApiClient.setBasePath(region);\n            \n            // Configure OAuth2 access token for authorization: PureCloud OAuth\n            // The following example is using the Client Credentials Grant\n            var accessTokenInfo = Configuration.Default.ApiClient.PostToken(\"your_client_credential_grant_id\", \"your_client_credential_grant_secret\");\n\n            var apiInstance = new TelephonyApi();\n            var callerIdGroupId = \"callerIdGroupId_example\";  // string | caller id group id\n\n            try\n            { \n                // Gets a caller id group.\n                CallerIdGroup result = apiInstance.GetTelephonyCalleridgroup(callerIdGroupId);\n                Debug.WriteLine(result);\n            }\n            catch (Exception e)\n            {\n                Debug.Print(\"Exception when calling Telephony.GetTelephonyCalleridgroup: \" + e.Message );\n            }\n        }\n    }\n}"
+  },
+  "gettelephonycalleridgroups": {
+    "operationId": "gettelephonycalleridgroups",
+    "functionName": "GetTelephonyCalleridgroups",
+    "signature": "GetTelephonyCalleridgroups(pageSize, pageNumber, divisionId)",
+    "parameters": [
+      {
+        "name": "pageSize",
+        "type": "int?",
+        "required": "false"
+      },
+      {
+        "name": "pageNumber",
+        "type": "int?",
+        "required": "false"
+      },
+      {
+        "name": "divisionId",
+        "type": "List<string>",
+        "required": "false"
+      }
+    ],
+    "return": "CallerIdGroupEntityListing",
+    "example": "using System;\nusing System.Diagnostics;\nusing PureCloudPlatform.Client.V2.Api;\nusing PureCloudPlatform.Client.V2.Client;\nusing PureCloudPlatform.Client.V2.Model;\nusing PureCloudPlatform.Client.V2.Extensions;\n\nnamespace Example\n{\n    public class GetTelephonyCalleridgroupsExample\n    {\n        static void Main(string[] args)\n        {   \n            PureCloudRegionHosts region = PureCloudRegionHosts.us_east_1; // Genesys Cloud region\n            Configuration.Default.ApiClient.setBasePath(region);\n            \n            // Configure OAuth2 access token for authorization: PureCloud OAuth\n            // The following example is using the Client Credentials Grant\n            var accessTokenInfo = Configuration.Default.ApiClient.PostToken(\"your_client_credential_grant_id\", \"your_client_credential_grant_secret\");\n\n            var apiInstance = new TelephonyApi();\n            var pageSize = 56;  // int? | Page size (optional)  (default to 100)\n            var pageNumber = 56;  // int? | Page number (optional)  (default to 1)\n            var divisionId = new List<string>(); // List<string> | List of divisionIds on which to filter. (optional) \n\n            try\n            { \n                // Lists caller id groups.\n                CallerIdGroupEntityListing result = apiInstance.GetTelephonyCalleridgroups(pageSize, pageNumber, divisionId);\n                Debug.WriteLine(result);\n            }\n            catch (Exception e)\n            {\n                Debug.Print(\"Exception when calling Telephony.GetTelephonyCalleridgroups: \" + e.Message );\n            }\n        }\n    }\n}"
+  },
+  "gettelephonycalleridgroupseffectiveme": {
+    "operationId": "gettelephonycalleridgroupseffectiveme",
+    "functionName": "GetTelephonyCalleridgroupsEffectiveMe",
+    "signature": "GetTelephonyCalleridgroupsEffectiveMe(pageSize, pageNumber)",
+    "parameters": [
+      {
+        "name": "pageSize",
+        "type": "int?",
+        "required": "false"
+      },
+      {
+        "name": "pageNumber",
+        "type": "int?",
+        "required": "false"
+      }
+    ],
+    "return": "OwnedCallerIdPagedEntityListing",
+    "example": "using System;\nusing System.Diagnostics;\nusing PureCloudPlatform.Client.V2.Api;\nusing PureCloudPlatform.Client.V2.Client;\nusing PureCloudPlatform.Client.V2.Model;\nusing PureCloudPlatform.Client.V2.Extensions;\n\nnamespace Example\n{\n    public class GetTelephonyCalleridgroupsEffectiveMeExample\n    {\n        static void Main(string[] args)\n        {   \n            PureCloudRegionHosts region = PureCloudRegionHosts.us_east_1; // Genesys Cloud region\n            Configuration.Default.ApiClient.setBasePath(region);\n            \n            // Configure OAuth2 access token for authorization: PureCloud OAuth\n            // The following example is using the Client Credentials Grant\n            var accessTokenInfo = Configuration.Default.ApiClient.PostToken(\"your_client_credential_grant_id\", \"your_client_credential_grant_secret\");\n\n            var apiInstance = new TelephonyApi();\n            var pageSize = 56;  // int? | Page size (optional)  (default to 100)\n            var pageNumber = 56;  // int? | Page number (optional)  (default to 1)\n\n            try\n            { \n                // Gets current user's effective list of caller ids.\n                OwnedCallerIdPagedEntityListing result = apiInstance.GetTelephonyCalleridgroupsEffectiveMe(pageSize, pageNumber);\n                Debug.WriteLine(result);\n            }\n            catch (Exception e)\n            {\n                Debug.Print(\"Exception when calling Telephony.GetTelephonyCalleridgroupsEffectiveMe: \" + e.Message );\n            }\n        }\n    }\n}"
   },
   "gettelephonycallsmetrics": {
     "operationId": "gettelephonycallsmetrics",
@@ -53937,6 +54031,39 @@
     ],
     "example": "using System;\nusing System.Diagnostics;\nusing PureCloudPlatform.Client.V2.Api;\nusing PureCloudPlatform.Client.V2.Client;\nusing PureCloudPlatform.Client.V2.Model;\nusing PureCloudPlatform.Client.V2.Extensions;\n\nnamespace Example\n{\n    public class PatchTelephonyOrganizationLinkApproveRequestingOrganizationIdExample\n    {\n        static void Main(string[] args)\n        {   \n            PureCloudRegionHosts region = PureCloudRegionHosts.us_east_1; // Genesys Cloud region\n            Configuration.Default.ApiClient.setBasePath(region);\n            \n            // Configure OAuth2 access token for authorization: PureCloud OAuth\n            // The following example is using the Client Credentials Grant\n            var accessTokenInfo = Configuration.Default.ApiClient.PostToken(\"your_client_credential_grant_id\", \"your_client_credential_grant_secret\");\n\n            var apiInstance = new TelephonyApi();\n            var requestingOrganizationId = \"requestingOrganizationId_example\";  // string | requestingOrganizationId\n            var body = new OrganizationLinkApprovalRequest(); // OrganizationLinkApprovalRequest | Approval request body\n\n            try\n            { \n                // Approving a requested link\n                apiInstance.PatchTelephonyOrganizationLinkApproveRequestingOrganizationId(requestingOrganizationId, body);\n            }\n            catch (Exception e)\n            {\n                Debug.Print(\"Exception when calling Telephony.PatchTelephonyOrganizationLinkApproveRequestingOrganizationId: \" + e.Message );\n            }\n        }\n    }\n}"
   },
+  "posttelephonycalleridgroups": {
+    "operationId": "posttelephonycalleridgroups",
+    "functionName": "PostTelephonyCalleridgroups",
+    "signature": "PostTelephonyCalleridgroups(body)",
+    "parameters": [
+      {
+        "name": "body",
+        "type": "CallerIdGroup",
+        "required": "true"
+      }
+    ],
+    "return": "CallerIdGroup",
+    "example": "using System;\nusing System.Diagnostics;\nusing PureCloudPlatform.Client.V2.Api;\nusing PureCloudPlatform.Client.V2.Client;\nusing PureCloudPlatform.Client.V2.Model;\nusing PureCloudPlatform.Client.V2.Extensions;\n\nnamespace Example\n{\n    public class PostTelephonyCalleridgroupsExample\n    {\n        static void Main(string[] args)\n        {   \n            PureCloudRegionHosts region = PureCloudRegionHosts.us_east_1; // Genesys Cloud region\n            Configuration.Default.ApiClient.setBasePath(region);\n            \n            // Configure OAuth2 access token for authorization: PureCloud OAuth\n            // The following example is using the Client Credentials Grant\n            var accessTokenInfo = Configuration.Default.ApiClient.PostToken(\"your_client_credential_grant_id\", \"your_client_credential_grant_secret\");\n\n            var apiInstance = new TelephonyApi();\n            var body = new CallerIdGroup(); // CallerIdGroup | Caller ID Group\n\n            try\n            { \n                // Creates a caller id group.\n                CallerIdGroup result = apiInstance.PostTelephonyCalleridgroups(body);\n                Debug.WriteLine(result);\n            }\n            catch (Exception e)\n            {\n                Debug.Print(\"Exception when calling Telephony.PostTelephonyCalleridgroups: \" + e.Message );\n            }\n        }\n    }\n}"
+  },
+  "posttelephonycalleridgroupssearch": {
+    "operationId": "posttelephonycalleridgroupssearch",
+    "functionName": "PostTelephonyCalleridgroupsSearch",
+    "signature": "PostTelephonyCalleridgroupsSearch(body, divisionId)",
+    "parameters": [
+      {
+        "name": "body",
+        "type": "CallerIdGroupSearchRequest",
+        "required": "true"
+      },
+      {
+        "name": "divisionId",
+        "type": "List<string>",
+        "required": "false"
+      }
+    ],
+    "return": "CallerIdGroupsSearchResponse",
+    "example": "using System;\nusing System.Diagnostics;\nusing PureCloudPlatform.Client.V2.Api;\nusing PureCloudPlatform.Client.V2.Client;\nusing PureCloudPlatform.Client.V2.Model;\nusing PureCloudPlatform.Client.V2.Extensions;\n\nnamespace Example\n{\n    public class PostTelephonyCalleridgroupsSearchExample\n    {\n        static void Main(string[] args)\n        {   \n            PureCloudRegionHosts region = PureCloudRegionHosts.us_east_1; // Genesys Cloud region\n            Configuration.Default.ApiClient.setBasePath(region);\n            \n            // Configure OAuth2 access token for authorization: PureCloud OAuth\n            // The following example is using the Client Credentials Grant\n            var accessTokenInfo = Configuration.Default.ApiClient.PostToken(\"your_client_credential_grant_id\", \"your_client_credential_grant_secret\");\n\n            var apiInstance = new TelephonyApi();\n            var body = new CallerIdGroupSearchRequest(); // CallerIdGroupSearchRequest | Search request options\n            var divisionId = new List<string>(); // List<string> | List of divisionIds on which to filter. (optional) \n\n            try\n            { \n                // Searches caller id groups.\n                CallerIdGroupsSearchResponse result = apiInstance.PostTelephonyCalleridgroupsSearch(body, divisionId);\n                Debug.WriteLine(result);\n            }\n            catch (Exception e)\n            {\n                Debug.Print(\"Exception when calling Telephony.PostTelephonyCalleridgroupsSearch: \" + e.Message );\n            }\n        }\n    }\n}"
+  },
   "posttelephonynumbersrouting": {
     "operationId": "posttelephonynumbersrouting",
     "functionName": "PostTelephonyNumbersRouting",
@@ -54050,6 +54177,25 @@
     ],
     "return": "SelfAgentGreeting",
     "example": "using System;\nusing System.Diagnostics;\nusing PureCloudPlatform.Client.V2.Api;\nusing PureCloudPlatform.Client.V2.Client;\nusing PureCloudPlatform.Client.V2.Model;\nusing PureCloudPlatform.Client.V2.Extensions;\n\nnamespace Example\n{\n    public class PutTelephonyAgentsGreetingsMeExample\n    {\n        static void Main(string[] args)\n        {   \n            PureCloudRegionHosts region = PureCloudRegionHosts.us_east_1; // Genesys Cloud region\n            Configuration.Default.ApiClient.setBasePath(region);\n            \n            // Configure OAuth2 access token for authorization: PureCloud OAuth\n            // The following example is using the Client Credentials Grant\n            var accessTokenInfo = Configuration.Default.ApiClient.PostToken(\"your_client_credential_grant_id\", \"your_client_credential_grant_secret\");\n\n            var apiInstance = new TelephonyApi();\n            var body = new SelfAgentGreeting(); // SelfAgentGreeting | Agent Greeting\n\n            try\n            { \n                // Updates the agent's own greetings.\n                SelfAgentGreeting result = apiInstance.PutTelephonyAgentsGreetingsMe(body);\n                Debug.WriteLine(result);\n            }\n            catch (Exception e)\n            {\n                Debug.Print(\"Exception when calling Telephony.PutTelephonyAgentsGreetingsMe: \" + e.Message );\n            }\n        }\n    }\n}"
+  },
+  "puttelephonycalleridgroup": {
+    "operationId": "puttelephonycalleridgroup",
+    "functionName": "PutTelephonyCalleridgroup",
+    "signature": "PutTelephonyCalleridgroup(callerIdGroupId, body)",
+    "parameters": [
+      {
+        "name": "callerIdGroupId",
+        "type": "string",
+        "required": "true"
+      },
+      {
+        "name": "body",
+        "type": "CallerIdGroup",
+        "required": "true"
+      }
+    ],
+    "return": "CallerIdGroup",
+    "example": "using System;\nusing System.Diagnostics;\nusing PureCloudPlatform.Client.V2.Api;\nusing PureCloudPlatform.Client.V2.Client;\nusing PureCloudPlatform.Client.V2.Model;\nusing PureCloudPlatform.Client.V2.Extensions;\n\nnamespace Example\n{\n    public class PutTelephonyCalleridgroupExample\n    {\n        static void Main(string[] args)\n        {   \n            PureCloudRegionHosts region = PureCloudRegionHosts.us_east_1; // Genesys Cloud region\n            Configuration.Default.ApiClient.setBasePath(region);\n            \n            // Configure OAuth2 access token for authorization: PureCloud OAuth\n            // The following example is using the Client Credentials Grant\n            var accessTokenInfo = Configuration.Default.ApiClient.PostToken(\"your_client_credential_grant_id\", \"your_client_credential_grant_secret\");\n\n            var apiInstance = new TelephonyApi();\n            var callerIdGroupId = \"callerIdGroupId_example\";  // string | caller id group id\n            var body = new CallerIdGroup(); // CallerIdGroup | Caller ID Group\n\n            try\n            { \n                // Updates a caller id group.\n                CallerIdGroup result = apiInstance.PutTelephonyCalleridgroup(callerIdGroupId, body);\n                Debug.WriteLine(result);\n            }\n            catch (Exception e)\n            {\n                Debug.Print(\"Exception when calling Telephony.PutTelephonyCalleridgroup: \" + e.Message );\n            }\n        }\n    }\n}"
   },
   "puttelephonysettings": {
     "operationId": "puttelephonysettings",
@@ -59679,6 +59825,24 @@
     ],
     "example": "using System;\nusing System.Diagnostics;\nusing PureCloudPlatform.Client.V2.Api;\nusing PureCloudPlatform.Client.V2.Client;\nusing PureCloudPlatform.Client.V2.Model;\nusing PureCloudPlatform.Client.V2.Extensions;\n\nnamespace Example\n{\n    public class DeleteWorkforcemanagementAdherenceAdjustmentExample\n    {\n        static void Main(string[] args)\n        {   \n            PureCloudRegionHosts region = PureCloudRegionHosts.us_east_1; // Genesys Cloud region\n            Configuration.Default.ApiClient.setBasePath(region);\n            \n            // Configure OAuth2 access token for authorization: PureCloud OAuth\n            // The following example is using the Client Credentials Grant\n            var accessTokenInfo = Configuration.Default.ApiClient.PostToken(\"your_client_credential_grant_id\", \"your_client_credential_grant_secret\");\n\n            var apiInstance = new WorkforceManagementApi();\n            var adjustmentId = \"adjustmentId_example\";  // string | The ID of the adherence adjustment to delete\n\n            try\n            { \n                // Delete an adherence adjustment for the current user\n                apiInstance.DeleteWorkforcemanagementAdherenceAdjustment(adjustmentId);\n            }\n            catch (Exception e)\n            {\n                Debug.Print(\"Exception when calling WorkforceManagement.DeleteWorkforcemanagementAdherenceAdjustment: \" + e.Message );\n            }\n        }\n    }\n}"
   },
+  "deleteworkforcemanagementagentadherenceadjustment": {
+    "operationId": "deleteworkforcemanagementagentadherenceadjustment",
+    "functionName": "DeleteWorkforcemanagementAgentAdherenceAdjustment",
+    "signature": "DeleteWorkforcemanagementAgentAdherenceAdjustment(agentId, adjustmentId)",
+    "parameters": [
+      {
+        "name": "agentId",
+        "type": "string",
+        "required": "true"
+      },
+      {
+        "name": "adjustmentId",
+        "type": "string",
+        "required": "true"
+      }
+    ],
+    "example": "using System;\nusing System.Diagnostics;\nusing PureCloudPlatform.Client.V2.Api;\nusing PureCloudPlatform.Client.V2.Client;\nusing PureCloudPlatform.Client.V2.Model;\nusing PureCloudPlatform.Client.V2.Extensions;\n\nnamespace Example\n{\n    public class DeleteWorkforcemanagementAgentAdherenceAdjustmentExample\n    {\n        static void Main(string[] args)\n        {   \n            PureCloudRegionHosts region = PureCloudRegionHosts.us_east_1; // Genesys Cloud region\n            Configuration.Default.ApiClient.setBasePath(region);\n            \n            // Configure OAuth2 access token for authorization: PureCloud OAuth\n            // The following example is using the Client Credentials Grant\n            var accessTokenInfo = Configuration.Default.ApiClient.PostToken(\"your_client_credential_grant_id\", \"your_client_credential_grant_secret\");\n\n            var apiInstance = new WorkforceManagementApi();\n            var agentId = \"agentId_example\";  // string | The ID of the agent\n            var adjustmentId = \"adjustmentId_example\";  // string | The ID of the adherence adjustment\n\n            try\n            { \n                // Delete an adherence adjustment for the requested agent\n                apiInstance.DeleteWorkforcemanagementAgentAdherenceAdjustment(agentId, adjustmentId);\n            }\n            catch (Exception e)\n            {\n                Debug.Print(\"Exception when calling WorkforceManagement.DeleteWorkforcemanagementAgentAdherenceAdjustment: \" + e.Message );\n            }\n        }\n    }\n}"
+  },
   "deleteworkforcemanagementbusinessunit": {
     "operationId": "deleteworkforcemanagementbusinessunit",
     "functionName": "DeleteWorkforcemanagementBusinessunit",
@@ -59709,6 +59873,24 @@
       }
     ],
     "example": "using System;\nusing System.Diagnostics;\nusing PureCloudPlatform.Client.V2.Api;\nusing PureCloudPlatform.Client.V2.Client;\nusing PureCloudPlatform.Client.V2.Model;\nusing PureCloudPlatform.Client.V2.Extensions;\n\nnamespace Example\n{\n    public class DeleteWorkforcemanagementBusinessunitActivitycodeExample\n    {\n        static void Main(string[] args)\n        {   \n            PureCloudRegionHosts region = PureCloudRegionHosts.us_east_1; // Genesys Cloud region\n            Configuration.Default.ApiClient.setBasePath(region);\n            \n            // Configure OAuth2 access token for authorization: PureCloud OAuth\n            // The following example is using the Client Credentials Grant\n            var accessTokenInfo = Configuration.Default.ApiClient.PostToken(\"your_client_credential_grant_id\", \"your_client_credential_grant_secret\");\n\n            var apiInstance = new WorkforceManagementApi();\n            var businessUnitId = \"businessUnitId_example\";  // string | The ID of the business unit, or 'mine' for the business unit of the logged-in user.\n            var activityCodeId = \"activityCodeId_example\";  // string | The ID of the activity code to delete\n\n            try\n            { \n                // Deletes an activity code\n                apiInstance.DeleteWorkforcemanagementBusinessunitActivitycode(businessUnitId, activityCodeId);\n            }\n            catch (Exception e)\n            {\n                Debug.Print(\"Exception when calling WorkforceManagement.DeleteWorkforcemanagementBusinessunitActivitycode: \" + e.Message );\n            }\n        }\n    }\n}"
+  },
+  "deleteworkforcemanagementbusinessunitadherenceadjustmentsbulk": {
+    "operationId": "deleteworkforcemanagementbusinessunitadherenceadjustmentsbulk",
+    "functionName": "DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk",
+    "signature": "DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk(businessUnitId, adjustmentIds)",
+    "parameters": [
+      {
+        "name": "businessUnitId",
+        "type": "string",
+        "required": "true"
+      },
+      {
+        "name": "adjustmentIds",
+        "type": "List<string>",
+        "required": "true"
+      }
+    ],
+    "example": "using System;\nusing System.Diagnostics;\nusing PureCloudPlatform.Client.V2.Api;\nusing PureCloudPlatform.Client.V2.Client;\nusing PureCloudPlatform.Client.V2.Model;\nusing PureCloudPlatform.Client.V2.Extensions;\n\nnamespace Example\n{\n    public class DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulkExample\n    {\n        static void Main(string[] args)\n        {   \n            PureCloudRegionHosts region = PureCloudRegionHosts.us_east_1; // Genesys Cloud region\n            Configuration.Default.ApiClient.setBasePath(region);\n            \n            // Configure OAuth2 access token for authorization: PureCloud OAuth\n            // The following example is using the Client Credentials Grant\n            var accessTokenInfo = Configuration.Default.ApiClient.PostToken(\"your_client_credential_grant_id\", \"your_client_credential_grant_secret\");\n\n            var apiInstance = new WorkforceManagementApi();\n            var businessUnitId = \"businessUnitId_example\";  // string | The ID of the business unit\n            var adjustmentIds = new List<string>(); // List<string> | The IDs of the adherence adjustments to delete\n\n            try\n            { \n                // Delete adherence adjustments in bulk for a business unit\n                apiInstance.DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk(businessUnitId, adjustmentIds);\n            }\n            catch (Exception e)\n            {\n                Debug.Print(\"Exception when calling WorkforceManagement.DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk: \" + e.Message );\n            }\n        }\n    }\n}"
   },
   "deleteworkforcemanagementbusinessunitadherenceadjustmentsreasoncode": {
     "operationId": "deleteworkforcemanagementbusinessunitadherenceadjustmentsreasoncode",
@@ -64486,6 +64668,25 @@
     ],
     "return": "WfmHistoricalAdherenceBulkResponse",
     "example": "using System;\nusing System.Diagnostics;\nusing PureCloudPlatform.Client.V2.Api;\nusing PureCloudPlatform.Client.V2.Client;\nusing PureCloudPlatform.Client.V2.Model;\nusing PureCloudPlatform.Client.V2.Extensions;\n\nnamespace Example\n{\n    public class PostWorkforcemanagementAdherenceHistoricalBulkExample\n    {\n        static void Main(string[] args)\n        {   \n            PureCloudRegionHosts region = PureCloudRegionHosts.us_east_1; // Genesys Cloud region\n            Configuration.Default.ApiClient.setBasePath(region);\n            \n            // Configure OAuth2 access token for authorization: PureCloud OAuth\n            // The following example is using the Client Credentials Grant\n            var accessTokenInfo = Configuration.Default.ApiClient.PostToken(\"your_client_credential_grant_id\", \"your_client_credential_grant_secret\");\n\n            var apiInstance = new WorkforceManagementApi();\n            var body = new WfmHistoricalAdherenceBulkQuery(); // WfmHistoricalAdherenceBulkQuery | body\n\n            try\n            { \n                // Request a historical adherence report in bulk\n                WfmHistoricalAdherenceBulkResponse result = apiInstance.PostWorkforcemanagementAdherenceHistoricalBulk(body);\n                Debug.WriteLine(result);\n            }\n            catch (Exception e)\n            {\n                Debug.Print(\"Exception when calling WorkforceManagement.PostWorkforcemanagementAdherenceHistoricalBulk: \" + e.Message );\n            }\n        }\n    }\n}"
+  },
+  "postworkforcemanagementagentadherenceadjustments": {
+    "operationId": "postworkforcemanagementagentadherenceadjustments",
+    "functionName": "PostWorkforcemanagementAgentAdherenceAdjustments",
+    "signature": "PostWorkforcemanagementAgentAdherenceAdjustments(agentId, body)",
+    "parameters": [
+      {
+        "name": "agentId",
+        "type": "string",
+        "required": "true"
+      },
+      {
+        "name": "body",
+        "type": "AddAdherenceAdjustmentAdminRequest",
+        "required": "true"
+      }
+    ],
+    "return": "AdherenceAdjustment",
+    "example": "using System;\nusing System.Diagnostics;\nusing PureCloudPlatform.Client.V2.Api;\nusing PureCloudPlatform.Client.V2.Client;\nusing PureCloudPlatform.Client.V2.Model;\nusing PureCloudPlatform.Client.V2.Extensions;\n\nnamespace Example\n{\n    public class PostWorkforcemanagementAgentAdherenceAdjustmentsExample\n    {\n        static void Main(string[] args)\n        {   \n            PureCloudRegionHosts region = PureCloudRegionHosts.us_east_1; // Genesys Cloud region\n            Configuration.Default.ApiClient.setBasePath(region);\n            \n            // Configure OAuth2 access token for authorization: PureCloud OAuth\n            // The following example is using the Client Credentials Grant\n            var accessTokenInfo = Configuration.Default.ApiClient.PostToken(\"your_client_credential_grant_id\", \"your_client_credential_grant_secret\");\n\n            var apiInstance = new WorkforceManagementApi();\n            var agentId = \"agentId_example\";  // string | The ID of the agent\n            var body = new AddAdherenceAdjustmentAdminRequest(); // AddAdherenceAdjustmentAdminRequest | body\n\n            try\n            { \n                // Submit an adherence adjustment on behalf of the requested agent\n                AdherenceAdjustment result = apiInstance.PostWorkforcemanagementAgentAdherenceAdjustments(agentId, body);\n                Debug.WriteLine(result);\n            }\n            catch (Exception e)\n            {\n                Debug.Print(\"Exception when calling WorkforceManagement.PostWorkforcemanagementAgentAdherenceAdjustments: \" + e.Message );\n            }\n        }\n    }\n}"
   },
   "postworkforcemanagementagentadherenceadjustmentsquery": {
     "operationId": "postworkforcemanagementagentadherenceadjustmentsquery",

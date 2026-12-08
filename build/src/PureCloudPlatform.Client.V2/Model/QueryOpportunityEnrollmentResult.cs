@@ -212,6 +212,12 @@ namespace PureCloudPlatform.Client.V2.Model
             Invalidtime,
             
             /// <summary>
+            /// Enum Mealbreakbaselinechanged for "MealBreakBaselineChanged"
+            /// </summary>
+            [EnumMember(Value = "MealBreakBaselineChanged")]
+            Mealbreakbaselinechanged,
+            
+            /// <summary>
             /// Enum Noinvitationsforpublish for "NoInvitationsForPublish"
             /// </summary>
             [EnumMember(Value = "NoInvitationsForPublish")]
@@ -240,6 +246,12 @@ namespace PureCloudPlatform.Client.V2.Model
             /// </summary>
             [EnumMember(Value = "OpportunityNotOpen")]
             Opportunitynotopen,
+            
+            /// <summary>
+            /// Enum Schedulechangerulesblocked for "ScheduleChangeRulesBlocked"
+            /// </summary>
+            [EnumMember(Value = "ScheduleChangeRulesBlocked")]
+            Schedulechangerulesblocked,
             
             /// <summary>
             /// Enum Scheduleconflict for "ScheduleConflict"
@@ -348,16 +360,20 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="Status">The current status of the enrollment (required).</param>
         /// <param name="Schedule">The schedule on which the enrollment was added when this enrollment was approved.</param>
         /// <param name="SystemMessageCode">The system-generated message code about enrollment processing results or failures.</param>
+        /// <param name="ShiftActivityRuleEvaluation">The evaluation of the shift activity rule for the enrollment. Absent when the evaluation did not run or the business unit mode is off.</param>
+        /// <param name="ScheduleChangeConstraintEvaluation">The evaluation of the schedule change constraint for the enrollment. Absent when the evaluation did not run or the business unit mode is off.</param>
         /// <param name="ReviewNote">Supervisor&#39;s note explaining the agent&#39;s enrollment status change.</param>
         /// <param name="DenialCode">The denial code.</param>
         /// <param name="Metadata">The metadata for the enrollment (required).</param>
-        public QueryOpportunityEnrollmentResult(string OpportunityId = null, UserReference Agent = null, StatusEnum? Status = null, BuScheduleReference Schedule = null, SystemMessageCodeEnum? SystemMessageCode = null, string ReviewNote = null, DenialCodeEnum? DenialCode = null, QueryOpportunityEnrollmentMetadata Metadata = null)
+        public QueryOpportunityEnrollmentResult(string OpportunityId = null, UserReference Agent = null, StatusEnum? Status = null, BuScheduleReference Schedule = null, SystemMessageCodeEnum? SystemMessageCode = null, OpportunityShiftActivityRuleEvaluation ShiftActivityRuleEvaluation = null, OpportunityScheduleChangeConstraintEvaluation ScheduleChangeConstraintEvaluation = null, string ReviewNote = null, DenialCodeEnum? DenialCode = null, QueryOpportunityEnrollmentMetadata Metadata = null)
         {
             this.OpportunityId = OpportunityId;
             this.Agent = Agent;
             this.Status = Status;
             this.Schedule = Schedule;
             this.SystemMessageCode = SystemMessageCode;
+            this.ShiftActivityRuleEvaluation = ShiftActivityRuleEvaluation;
+            this.ScheduleChangeConstraintEvaluation = ScheduleChangeConstraintEvaluation;
             this.ReviewNote = ReviewNote;
             this.DenialCode = DenialCode;
             this.Metadata = Metadata;
@@ -407,6 +423,24 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
         /// <summary>
+        /// The evaluation of the shift activity rule for the enrollment. Absent when the evaluation did not run or the business unit mode is off
+        /// </summary>
+        /// <value>The evaluation of the shift activity rule for the enrollment. Absent when the evaluation did not run or the business unit mode is off</value>
+        [DataMember(Name="shiftActivityRuleEvaluation", EmitDefaultValue=false)]
+        public OpportunityShiftActivityRuleEvaluation ShiftActivityRuleEvaluation { get; set; }
+
+
+
+        /// <summary>
+        /// The evaluation of the schedule change constraint for the enrollment. Absent when the evaluation did not run or the business unit mode is off
+        /// </summary>
+        /// <value>The evaluation of the schedule change constraint for the enrollment. Absent when the evaluation did not run or the business unit mode is off</value>
+        [DataMember(Name="scheduleChangeConstraintEvaluation", EmitDefaultValue=false)]
+        public OpportunityScheduleChangeConstraintEvaluation ScheduleChangeConstraintEvaluation { get; set; }
+
+
+
+        /// <summary>
         /// Supervisor&#39;s note explaining the agent&#39;s enrollment status change
         /// </summary>
         /// <value>Supervisor&#39;s note explaining the agent&#39;s enrollment status change</value>
@@ -440,6 +474,8 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  Status: ").Append(Status).Append("\n");
             sb.Append("  Schedule: ").Append(Schedule).Append("\n");
             sb.Append("  SystemMessageCode: ").Append(SystemMessageCode).Append("\n");
+            sb.Append("  ShiftActivityRuleEvaluation: ").Append(ShiftActivityRuleEvaluation).Append("\n");
+            sb.Append("  ScheduleChangeConstraintEvaluation: ").Append(ScheduleChangeConstraintEvaluation).Append("\n");
             sb.Append("  ReviewNote: ").Append(ReviewNote).Append("\n");
             sb.Append("  DenialCode: ").Append(DenialCode).Append("\n");
             sb.Append("  Metadata: ").Append(Metadata).Append("\n");
@@ -514,6 +550,16 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.SystemMessageCode.Equals(other.SystemMessageCode)
                 ) &&
                 (
+                    this.ShiftActivityRuleEvaluation == other.ShiftActivityRuleEvaluation ||
+                    this.ShiftActivityRuleEvaluation != null &&
+                    this.ShiftActivityRuleEvaluation.Equals(other.ShiftActivityRuleEvaluation)
+                ) &&
+                (
+                    this.ScheduleChangeConstraintEvaluation == other.ScheduleChangeConstraintEvaluation ||
+                    this.ScheduleChangeConstraintEvaluation != null &&
+                    this.ScheduleChangeConstraintEvaluation.Equals(other.ScheduleChangeConstraintEvaluation)
+                ) &&
+                (
                     this.ReviewNote == other.ReviewNote ||
                     this.ReviewNote != null &&
                     this.ReviewNote.Equals(other.ReviewNote)
@@ -558,6 +604,12 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.SystemMessageCode != null)
                     hash = hash * 59 + this.SystemMessageCode.GetHashCode();
+
+                if (this.ShiftActivityRuleEvaluation != null)
+                    hash = hash * 59 + this.ShiftActivityRuleEvaluation.GetHashCode();
+
+                if (this.ScheduleChangeConstraintEvaluation != null)
+                    hash = hash * 59 + this.ScheduleChangeConstraintEvaluation.GetHashCode();
 
                 if (this.ReviewNote != null)
                     hash = hash * 59 + this.ReviewNote.GetHashCode();

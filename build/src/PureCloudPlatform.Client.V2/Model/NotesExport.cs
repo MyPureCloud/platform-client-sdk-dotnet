@@ -61,7 +61,7 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="NotesExport" /> class.
         /// </summary>
-        /// <param name="DivisionIds">Division IDs of entities.</param>
+        /// <param name="DivisionIds">Division IDs of entities. If omitted or empty on create, the caller&#39;s divisions are used. In responses, an empty list means all divisions. * means the Unassigned division.</param>
         /// <param name="QueryConditions">Query conditions to apply on export.</param>
         public NotesExport(List<string> DivisionIds = null, NotesExportQueryConditions QueryConditions = null)
         {
@@ -82,9 +82,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
         /// <summary>
-        /// Division IDs of entities
+        /// Division IDs of entities. If omitted or empty on create, the caller&#39;s divisions are used. In responses, an empty list means all divisions. * means the Unassigned division
         /// </summary>
-        /// <value>Division IDs of entities</value>
+        /// <value>Division IDs of entities. If omitted or empty on create, the caller&#39;s divisions are used. In responses, an empty list means all divisions. * means the Unassigned division</value>
         [DataMember(Name="divisionIds", EmitDefaultValue=false)]
         public List<string> DivisionIds { get; set; }
 

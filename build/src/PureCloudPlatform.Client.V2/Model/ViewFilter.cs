@@ -712,6 +712,12 @@ namespace PureCloudPlatform.Client.V2.Model
             OutdatedSdkVersion,
             
             /// <summary>
+            /// Enum Webchat for "webchat"
+            /// </summary>
+            [EnumMember(Value = "webchat")]
+            Webchat,
+            
+            /// <summary>
             /// Enum Webmessagingoffer for "webMessagingOffer"
             /// </summary>
             [EnumMember(Value = "webMessagingOffer")]
@@ -1597,7 +1603,13 @@ namespace PureCloudPlatform.Client.V2.Model
             /// Enum Voice for "Voice"
             /// </summary>
             [EnumMember(Value = "Voice")]
-            Voice
+            Voice,
+            
+            /// <summary>
+            /// Enum Message for "Message"
+            /// </summary>
+            [EnumMember(Value = "Message")]
+            Message
         }
         /// <summary>
         /// Gets or Sets SurveyResponseStatuses

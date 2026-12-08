@@ -64,12 +64,14 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="EndDate">The end timestamp of the range to query in ISO-8601 format (required).</param>
         /// <param name="ReasonCodeIds">A filter for the reason codes to include. Leave empty or omit entirely for all reason codes.</param>
         /// <param name="Statuses">A filter for which adherence adjustment statuses to include. Leave empty or omit entirely for all statuses.</param>
-        public AgentQueryAdherenceAdjustmentsRequest(DateTime? StartDate = null, DateTime? EndDate = null, List<string> ReasonCodeIds = null, List<StatusesEnum> Statuses = null)
+        /// <param name="SubmitterIds">A filter for the IDs of the users who submitted the adherence adjustments. Leave empty or omit entirely for all submitters.</param>
+        public AgentQueryAdherenceAdjustmentsRequest(DateTime? StartDate = null, DateTime? EndDate = null, List<string> ReasonCodeIds = null, List<StatusesEnum> Statuses = null, List<string> SubmitterIds = null)
         {
             this.StartDate = StartDate;
             this.EndDate = EndDate;
             this.ReasonCodeIds = ReasonCodeIds;
             this.Statuses = Statuses;
+            this.SubmitterIds = SubmitterIds;
             
         }
         
@@ -110,6 +112,15 @@ namespace PureCloudPlatform.Client.V2.Model
         public List<StatusesEnum> Statuses { get; set; }
 
 
+
+        /// <summary>
+        /// A filter for the IDs of the users who submitted the adherence adjustments. Leave empty or omit entirely for all submitters
+        /// </summary>
+        /// <value>A filter for the IDs of the users who submitted the adherence adjustments. Leave empty or omit entirely for all submitters</value>
+        [DataMember(Name="submitterIds", EmitDefaultValue=false)]
+        public List<string> SubmitterIds { get; set; }
+
+
         /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
@@ -123,6 +134,7 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  EndDate: ").Append(EndDate).Append("\n");
             sb.Append("  ReasonCodeIds: ").Append(ReasonCodeIds).Append("\n");
             sb.Append("  Statuses: ").Append(Statuses).Append("\n");
+            sb.Append("  SubmitterIds: ").Append(SubmitterIds).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -182,6 +194,11 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.Statuses == other.Statuses ||
                     this.Statuses != null &&
                     this.Statuses.SequenceEqual(other.Statuses)
+                ) &&
+                (
+                    this.SubmitterIds == other.SubmitterIds ||
+                    this.SubmitterIds != null &&
+                    this.SubmitterIds.SequenceEqual(other.SubmitterIds)
                 );
         }
 
@@ -207,6 +224,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.Statuses != null)
                     hash = hash * 59 + this.Statuses.GetHashCode();
+
+                if (this.SubmitterIds != null)
+                    hash = hash * 59 + this.SubmitterIds.GetHashCode();
 
                 return hash;
             }

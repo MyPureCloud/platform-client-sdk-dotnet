@@ -522,7 +522,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>ContactsExportListing</returns>
@@ -536,7 +536,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>ApiResponse of ContactsExportListing</returns>
@@ -1208,7 +1208,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>NotesExportListing</returns>
@@ -1222,7 +1222,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>ApiResponse of NotesExportListing</returns>
@@ -1476,7 +1476,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>OrganizationsExportListing</returns>
@@ -1490,7 +1490,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>ApiResponse of OrganizationsExportListing</returns>
@@ -1718,7 +1718,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>RelationshipsExportListing</returns>
@@ -1732,7 +1732,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>ApiResponse of RelationshipsExportListing</returns>
@@ -4244,7 +4244,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>Task of ContactsExportListing</returns>
@@ -4258,7 +4258,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>Task of ApiResponse (ContactsExportListing)</returns>
@@ -4930,7 +4930,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>Task of NotesExportListing</returns>
@@ -4944,7 +4944,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>Task of ApiResponse (NotesExportListing)</returns>
@@ -5198,7 +5198,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>Task of OrganizationsExportListing</returns>
@@ -5212,7 +5212,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>Task of ApiResponse (OrganizationsExportListing)</returns>
@@ -5440,7 +5440,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>Task of RelationshipsExportListing</returns>
@@ -5454,7 +5454,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>Task of ApiResponse (RelationshipsExportListing)</returns>
@@ -11585,7 +11585,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>ContactsExportListing</returns>
@@ -11601,7 +11601,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>ApiResponse of ContactsExportListing</returns>
@@ -11689,7 +11689,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>Task of ContactsExportListing</returns>
@@ -11706,7 +11706,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>Task of ApiResponse (ContactsExportListing)</returns>
@@ -17164,7 +17164,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>NotesExportListing</returns>
@@ -17180,7 +17180,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>ApiResponse of NotesExportListing</returns>
@@ -17268,7 +17268,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>Task of NotesExportListing</returns>
@@ -17285,7 +17285,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>Task of ApiResponse (NotesExportListing)</returns>
@@ -19158,7 +19158,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>OrganizationsExportListing</returns>
@@ -19174,7 +19174,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>ApiResponse of OrganizationsExportListing</returns>
@@ -19262,7 +19262,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>Task of OrganizationsExportListing</returns>
@@ -19279,7 +19279,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>Task of ApiResponse (OrganizationsExportListing)</returns>
@@ -21193,7 +21193,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>RelationshipsExportListing</returns>
@@ -21209,7 +21209,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>ApiResponse of RelationshipsExportListing</returns>
@@ -21297,7 +21297,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>Task of RelationshipsExportListing</returns>
@@ -21314,7 +21314,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>Task of ApiResponse (RelationshipsExportListing)</returns>

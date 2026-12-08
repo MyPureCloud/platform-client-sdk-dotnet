@@ -72,14 +72,16 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="LengthMinutes">The length of the adherence adjustment in minutes.</param>
         /// <param name="Metadata">Version metadata for the adherence adjustment (required).</param>
         /// <param name="ReviewerNotes">Notes provided by the reviewer for this adherence adjustment.</param>
+        /// <param name="SubmitterNotes">Notes provided by the submitter for this adherence adjustment.</param>
         /// <param name="Status">The new status for the adherence adjustment.</param>
-        public UpdateAdherenceAdjustmentAdminRequest(string ReasonCodeId = null, DateTime? StartDate = null, int? LengthMinutes = null, WfmVersionedEntityMetadata Metadata = null, string ReviewerNotes = null, StatusEnum? Status = null)
+        public UpdateAdherenceAdjustmentAdminRequest(string ReasonCodeId = null, DateTime? StartDate = null, int? LengthMinutes = null, WfmVersionedEntityMetadata Metadata = null, string ReviewerNotes = null, string SubmitterNotes = null, StatusEnum? Status = null)
         {
             this.ReasonCodeId = ReasonCodeId;
             this.StartDate = StartDate;
             this.LengthMinutes = LengthMinutes;
             this.Metadata = Metadata;
             this.ReviewerNotes = ReviewerNotes;
+            this.SubmitterNotes = SubmitterNotes;
             this.Status = Status;
             
         }
@@ -131,6 +133,15 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
 
+        /// <summary>
+        /// Notes provided by the submitter for this adherence adjustment
+        /// </summary>
+        /// <value>Notes provided by the submitter for this adherence adjustment</value>
+        [DataMember(Name="submitterNotes", EmitDefaultValue=false)]
+        public string SubmitterNotes { get; set; }
+
+
+
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -146,6 +157,7 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  LengthMinutes: ").Append(LengthMinutes).Append("\n");
             sb.Append("  Metadata: ").Append(Metadata).Append("\n");
             sb.Append("  ReviewerNotes: ").Append(ReviewerNotes).Append("\n");
+            sb.Append("  SubmitterNotes: ").Append(SubmitterNotes).Append("\n");
             sb.Append("  Status: ").Append(Status).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -213,6 +225,11 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.ReviewerNotes.Equals(other.ReviewerNotes)
                 ) &&
                 (
+                    this.SubmitterNotes == other.SubmitterNotes ||
+                    this.SubmitterNotes != null &&
+                    this.SubmitterNotes.Equals(other.SubmitterNotes)
+                ) &&
+                (
                     this.Status == other.Status ||
                     this.Status != null &&
                     this.Status.Equals(other.Status)
@@ -244,6 +261,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.ReviewerNotes != null)
                     hash = hash * 59 + this.ReviewerNotes.GetHashCode();
+
+                if (this.SubmitterNotes != null)
+                    hash = hash * 59 + this.SubmitterNotes.GetHashCode();
 
                 if (this.Status != null)
                     hash = hash * 59 + this.Status.GetHashCode();

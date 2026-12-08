@@ -24,12 +24,16 @@ namespace PureCloudPlatform.Client.V2.Model
         /// </summary>
         /// <param name="CommunicationId">The communication id for the video or modified by the command..</param>
         /// <param name="ConversationId">The conversation id for the conversation created or modified by the command..</param>
-        /// <param name="JoinCode">The join code for the video conference. Only returned by the voice-to-video upgrade endpoint (POST /conversations/videos/{conversationId}/agentconference/communications/{communicationId}); not populated by POST /conversations/videos. Valid until the voice-to-video offer expires (default 5 minutes) or until used by a guest. One-time use..</param>
-        public CreateJoinVideoResponse(string CommunicationId = null, string ConversationId = null, string JoinCode = null)
+        /// <param name="JoinCode">The join code for the video conference. Only returned by the voice-to-video upgrade endpoint (POST /conversations/videos/{conversationId}/agentconference/communications/{communicationId}); not populated by POST /conversations/videos. Valid until dateJoinCodeExpires or until a guest uses it. One-time use..</param>
+        /// <param name="DateJoinCodeExpires">When the join code expires. Date time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss[.mmm]Z. Present only when joinCode is present..</param>
+        /// <param name="JoinCodeExpiresInMs">Milliseconds until the join code expires, measured when the response was sent. Unlike dateJoinCodeExpires, it doesn&#39;t depend on the client&#39;s clock. Present only when joinCode is present..</param>
+        public CreateJoinVideoResponse(string CommunicationId = null, string ConversationId = null, string JoinCode = null, DateTime? DateJoinCodeExpires = null, long? JoinCodeExpiresInMs = null)
         {
             this.CommunicationId = CommunicationId;
             this.ConversationId = ConversationId;
             this.JoinCode = JoinCode;
+            this.DateJoinCodeExpires = DateJoinCodeExpires;
+            this.JoinCodeExpiresInMs = JoinCodeExpiresInMs;
             
         }
         
@@ -54,11 +58,29 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
         /// <summary>
-        /// The join code for the video conference. Only returned by the voice-to-video upgrade endpoint (POST /conversations/videos/{conversationId}/agentconference/communications/{communicationId}); not populated by POST /conversations/videos. Valid until the voice-to-video offer expires (default 5 minutes) or until used by a guest. One-time use.
+        /// The join code for the video conference. Only returned by the voice-to-video upgrade endpoint (POST /conversations/videos/{conversationId}/agentconference/communications/{communicationId}); not populated by POST /conversations/videos. Valid until dateJoinCodeExpires or until a guest uses it. One-time use.
         /// </summary>
-        /// <value>The join code for the video conference. Only returned by the voice-to-video upgrade endpoint (POST /conversations/videos/{conversationId}/agentconference/communications/{communicationId}); not populated by POST /conversations/videos. Valid until the voice-to-video offer expires (default 5 minutes) or until used by a guest. One-time use.</value>
+        /// <value>The join code for the video conference. Only returned by the voice-to-video upgrade endpoint (POST /conversations/videos/{conversationId}/agentconference/communications/{communicationId}); not populated by POST /conversations/videos. Valid until dateJoinCodeExpires or until a guest uses it. One-time use.</value>
         [DataMember(Name="joinCode", EmitDefaultValue=false)]
         public string JoinCode { get; set; }
+
+
+
+        /// <summary>
+        /// When the join code expires. Date time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss[.mmm]Z. Present only when joinCode is present.
+        /// </summary>
+        /// <value>When the join code expires. Date time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss[.mmm]Z. Present only when joinCode is present.</value>
+        [DataMember(Name="dateJoinCodeExpires", EmitDefaultValue=false)]
+        public DateTime? DateJoinCodeExpires { get; set; }
+
+
+
+        /// <summary>
+        /// Milliseconds until the join code expires, measured when the response was sent. Unlike dateJoinCodeExpires, it doesn&#39;t depend on the client&#39;s clock. Present only when joinCode is present.
+        /// </summary>
+        /// <value>Milliseconds until the join code expires, measured when the response was sent. Unlike dateJoinCodeExpires, it doesn&#39;t depend on the client&#39;s clock. Present only when joinCode is present.</value>
+        [DataMember(Name="joinCodeExpiresInMs", EmitDefaultValue=false)]
+        public long? JoinCodeExpiresInMs { get; set; }
 
 
         /// <summary>
@@ -73,6 +95,8 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  CommunicationId: ").Append(CommunicationId).Append("\n");
             sb.Append("  ConversationId: ").Append(ConversationId).Append("\n");
             sb.Append("  JoinCode: ").Append(JoinCode).Append("\n");
+            sb.Append("  DateJoinCodeExpires: ").Append(DateJoinCodeExpires).Append("\n");
+            sb.Append("  JoinCodeExpiresInMs: ").Append(JoinCodeExpiresInMs).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -127,6 +151,16 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.JoinCode == other.JoinCode ||
                     this.JoinCode != null &&
                     this.JoinCode.Equals(other.JoinCode)
+                ) &&
+                (
+                    this.DateJoinCodeExpires == other.DateJoinCodeExpires ||
+                    this.DateJoinCodeExpires != null &&
+                    this.DateJoinCodeExpires.Equals(other.DateJoinCodeExpires)
+                ) &&
+                (
+                    this.JoinCodeExpiresInMs == other.JoinCodeExpiresInMs ||
+                    this.JoinCodeExpiresInMs != null &&
+                    this.JoinCodeExpiresInMs.Equals(other.JoinCodeExpiresInMs)
                 );
         }
 
@@ -149,6 +183,12 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.JoinCode != null)
                     hash = hash * 59 + this.JoinCode.GetHashCode();
+
+                if (this.DateJoinCodeExpires != null)
+                    hash = hash * 59 + this.DateJoinCodeExpires.GetHashCode();
+
+                if (this.JoinCodeExpiresInMs != null)
+                    hash = hash * 59 + this.JoinCodeExpiresInMs.GetHashCode();
 
                 return hash;
             }

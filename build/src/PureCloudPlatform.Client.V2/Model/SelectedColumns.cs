@@ -24,10 +24,12 @@ namespace PureCloudPlatform.Client.V2.Model
         /// </summary>
         /// <param name="ColumnOrder">Indicates the order/position of the selected column.</param>
         /// <param name="ColumnName">Indicates enum name of the column from the export view.</param>
-        public SelectedColumns(int? ColumnOrder = null, string ColumnName = null)
+        /// <param name="ColumnWidth">Optional width of the column in pixels, used by saved table configurations and ignored for exports.</param>
+        public SelectedColumns(int? ColumnOrder = null, string ColumnName = null, int? ColumnWidth = null)
         {
             this.ColumnOrder = ColumnOrder;
             this.ColumnName = ColumnName;
+            this.ColumnWidth = ColumnWidth;
             
         }
         
@@ -50,6 +52,15 @@ namespace PureCloudPlatform.Client.V2.Model
         public string ColumnName { get; set; }
 
 
+
+        /// <summary>
+        /// Optional width of the column in pixels, used by saved table configurations and ignored for exports
+        /// </summary>
+        /// <value>Optional width of the column in pixels, used by saved table configurations and ignored for exports</value>
+        [DataMember(Name="columnWidth", EmitDefaultValue=false)]
+        public int? ColumnWidth { get; set; }
+
+
         /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
@@ -61,6 +72,7 @@ namespace PureCloudPlatform.Client.V2.Model
 
             sb.Append("  ColumnOrder: ").Append(ColumnOrder).Append("\n");
             sb.Append("  ColumnName: ").Append(ColumnName).Append("\n");
+            sb.Append("  ColumnWidth: ").Append(ColumnWidth).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -110,6 +122,11 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.ColumnName == other.ColumnName ||
                     this.ColumnName != null &&
                     this.ColumnName.Equals(other.ColumnName)
+                ) &&
+                (
+                    this.ColumnWidth == other.ColumnWidth ||
+                    this.ColumnWidth != null &&
+                    this.ColumnWidth.Equals(other.ColumnWidth)
                 );
         }
 
@@ -129,6 +146,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.ColumnName != null)
                     hash = hash * 59 + this.ColumnName.GetHashCode();
+
+                if (this.ColumnWidth != null)
+                    hash = hash * 59 + this.ColumnWidth.GetHashCode();
 
                 return hash;
             }

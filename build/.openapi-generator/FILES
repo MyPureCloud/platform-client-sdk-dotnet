@@ -93,6 +93,7 @@ docs/ActivityPlanUnscheduledAttendee.md
 docs/ActivityPlanViolationDetails.md
 docs/AcwDetailEventTopicAfterCallWorkEvent.md
 docs/AcwSettings.md
+docs/AddAdherenceAdjustmentAdminRequest.md
 docs/AddAdherenceAdjustmentAgentRequest.md
 docs/AddAdherenceExplanationAdminRequest.md
 docs/AddAdherenceExplanationAgentRequest.md
@@ -1009,6 +1010,13 @@ docs/CallbackDisconnectIdentifier.md
 docs/CallbackIdentifier.md
 docs/CallbackMediaParticipant.md
 docs/CallbackMediaSettings.md
+docs/CallerId.md
+docs/CallerIdGroup.md
+docs/CallerIdGroupEntityListing.md
+docs/CallerIdGroupSearchCriteria.md
+docs/CallerIdGroupSearchRequest.md
+docs/CallerIdGroupsSearchResponse.md
+docs/CallerIdOwnerDomainEntityRef.md
 docs/Callheader.md
 docs/Callmessage.md
 docs/Campaign.md
@@ -2594,6 +2602,7 @@ docs/DeleteTaskmanagementWorktypeFlowsOncreateRule-example.txt
 docs/DeleteTaskmanagementWorktypeStatus-example.txt
 docs/DeleteTeam-example.txt
 docs/DeleteTeamMembers-example.txt
+docs/DeleteTelephonyCalleridgroup-example.txt
 docs/DeleteTelephonyOrganizationLinkTargetOrganizationId-example.txt
 docs/DeleteTelephonyProvidersEdge-example.txt
 docs/DeleteTelephonyProvidersEdgeLogicalinterface-example.txt
@@ -2637,8 +2646,10 @@ docs/DeleteWebdeploymentsDeploymentCobrowseSessionId-example.txt
 docs/DeleteWebdeploymentsTokenRevoke-example.txt
 docs/DeleteWebmessagingDeploymentPushdevice-example.txt
 docs/DeleteWorkforcemanagementAdherenceAdjustment-example.txt
+docs/DeleteWorkforcemanagementAgentAdherenceAdjustment-example.txt
 docs/DeleteWorkforcemanagementBusinessunit-example.txt
 docs/DeleteWorkforcemanagementBusinessunitActivitycode-example.txt
+docs/DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk-example.txt
 docs/DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode-example.txt
 docs/DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk-example.txt
 docs/DeleteWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocationshistory-example.txt
@@ -4852,6 +4863,9 @@ docs/GetTeamMembers-example.txt
 docs/GetTeams-example.txt
 docs/GetTelephonyAgentGreetings-example.txt
 docs/GetTelephonyAgentsGreetingsMe-example.txt
+docs/GetTelephonyCalleridgroup-example.txt
+docs/GetTelephonyCalleridgroups-example.txt
+docs/GetTelephonyCalleridgroupsEffectiveMe-example.txt
 docs/GetTelephonyCallsMetrics-example.txt
 docs/GetTelephonyMediaregions-example.txt
 docs/GetTelephonyNumbersRouting-example.txt
@@ -5764,6 +5778,7 @@ docs/KnowledgeSearchDocumentResponse.md
 docs/KnowledgeSearchPreviewRequest.md
 docs/KnowledgeSearchPreviewResponse.md
 docs/KnowledgeSearchResult.md
+docs/KnowledgeSearchSetting.md
 docs/KnowledgeSetting.md
 docs/KnowledgeSettingDynamicFilter.md
 docs/KnowledgeSettingListing.md
@@ -6347,6 +6362,8 @@ docs/OpportunityEnrollmentCounts.md
 docs/OpportunityReference.md
 docs/OpportunityResult.md
 docs/OpportunityResultWithAgentIds.md
+docs/OpportunityScheduleChangeConstraintEvaluation.md
+docs/OpportunityShiftActivityRuleEvaluation.md
 docs/OptInSettings.md
 docs/OrgAuthSettings.md
 docs/OrgOAuthClient.md
@@ -6501,6 +6518,8 @@ docs/OverallBestPoints.md
 docs/OverallBestPointsItem.md
 docs/OverrideDate.md
 docs/OverrideEscalationTarget.md
+docs/OwnedCallerId.md
+docs/OwnedCallerIdPagedEntityListing.md
 docs/PINConfiguration.md
 docs/Page.md
 docs/PagedNamespaceListing.md
@@ -7564,6 +7583,7 @@ docs/PostRecordingsScreensessionsAcknowledge-example.txt
 docs/PostRecordingsScreensessionsMetadata-example.txt
 docs/PostResponsemanagementLibraries-example.txt
 docs/PostResponsemanagementLibrariesBulk-example.txt
+docs/PostResponsemanagementLibrariesDivisionviewsQuery-example.txt
 docs/PostResponsemanagementLibrariesQuery-example.txt
 docs/PostResponsemanagementResponseassetsBulk-example.txt
 docs/PostResponsemanagementResponseassetsSearch-example.txt
@@ -7660,6 +7680,8 @@ docs/PostTeamMembers-example.txt
 docs/PostTeams-example.txt
 docs/PostTeamsSearch-example.txt
 docs/PostTeamsSearch-example.txt
+docs/PostTelephonyCalleridgroups-example.txt
+docs/PostTelephonyCalleridgroupsSearch-example.txt
 docs/PostTelephonyNumbersRouting-example.txt
 docs/PostTelephonyNumbersRoutingAll-example.txt
 docs/PostTelephonyNumbersRoutingReset-example.txt
@@ -7752,6 +7774,7 @@ docs/PostWorkforcemanagementAdherenceAdjustmentsQuery-example.txt
 docs/PostWorkforcemanagementAdherenceExplanations-example.txt
 docs/PostWorkforcemanagementAdherenceExplanationsQuery-example.txt
 docs/PostWorkforcemanagementAdherenceHistoricalBulk-example.txt
+docs/PostWorkforcemanagementAgentAdherenceAdjustments-example.txt
 docs/PostWorkforcemanagementAgentAdherenceAdjustmentsQuery-example.txt
 docs/PostWorkforcemanagementAgentAdherenceExplanations-example.txt
 docs/PostWorkforcemanagementAgentAdherenceExplanationsQuery-example.txt
@@ -8220,6 +8243,7 @@ docs/PutTaskmanagementWorkitemAccessattributes-example.txt
 docs/PutTaskmanagementWorkitemsSchema-example.txt
 docs/PutTelephonyAgentGreetings-example.txt
 docs/PutTelephonyAgentsGreetingsMe-example.txt
+docs/PutTelephonyCalleridgroup-example.txt
 docs/PutTelephonyProvidersEdge-example.txt
 docs/PutTelephonyProvidersEdgeLogicalinterface-example.txt
 docs/PutTelephonyProvidersEdgesAlertablepresences-example.txt
@@ -10953,6 +10977,7 @@ src/PureCloudPlatform.Client.V2/Model/ActivityPlanUnscheduledAttendee.cs
 src/PureCloudPlatform.Client.V2/Model/ActivityPlanViolationDetails.cs
 src/PureCloudPlatform.Client.V2/Model/AcwDetailEventTopicAfterCallWorkEvent.cs
 src/PureCloudPlatform.Client.V2/Model/AcwSettings.cs
+src/PureCloudPlatform.Client.V2/Model/AddAdherenceAdjustmentAdminRequest.cs
 src/PureCloudPlatform.Client.V2/Model/AddAdherenceAdjustmentAgentRequest.cs
 src/PureCloudPlatform.Client.V2/Model/AddAdherenceExplanationAdminRequest.cs
 src/PureCloudPlatform.Client.V2/Model/AddAdherenceExplanationAgentRequest.cs
@@ -11843,6 +11868,13 @@ src/PureCloudPlatform.Client.V2/Model/CallbackDisconnectIdentifier.cs
 src/PureCloudPlatform.Client.V2/Model/CallbackIdentifier.cs
 src/PureCloudPlatform.Client.V2/Model/CallbackMediaParticipant.cs
 src/PureCloudPlatform.Client.V2/Model/CallbackMediaSettings.cs
+src/PureCloudPlatform.Client.V2/Model/CallerId.cs
+src/PureCloudPlatform.Client.V2/Model/CallerIdGroup.cs
+src/PureCloudPlatform.Client.V2/Model/CallerIdGroupEntityListing.cs
+src/PureCloudPlatform.Client.V2/Model/CallerIdGroupSearchCriteria.cs
+src/PureCloudPlatform.Client.V2/Model/CallerIdGroupSearchRequest.cs
+src/PureCloudPlatform.Client.V2/Model/CallerIdGroupsSearchResponse.cs
+src/PureCloudPlatform.Client.V2/Model/CallerIdOwnerDomainEntityRef.cs
 src/PureCloudPlatform.Client.V2/Model/Callheader.cs
 src/PureCloudPlatform.Client.V2/Model/Callmessage.cs
 src/PureCloudPlatform.Client.V2/Model/Campaign.cs
@@ -14498,6 +14530,7 @@ src/PureCloudPlatform.Client.V2/Model/KnowledgeSearchDocumentResponse.cs
 src/PureCloudPlatform.Client.V2/Model/KnowledgeSearchPreviewRequest.cs
 src/PureCloudPlatform.Client.V2/Model/KnowledgeSearchPreviewResponse.cs
 src/PureCloudPlatform.Client.V2/Model/KnowledgeSearchResult.cs
+src/PureCloudPlatform.Client.V2/Model/KnowledgeSearchSetting.cs
 src/PureCloudPlatform.Client.V2/Model/KnowledgeSetting.cs
 src/PureCloudPlatform.Client.V2/Model/KnowledgeSettingDynamicFilter.cs
 src/PureCloudPlatform.Client.V2/Model/KnowledgeSettingListing.cs
@@ -15059,6 +15092,8 @@ src/PureCloudPlatform.Client.V2/Model/OpportunityEnrollmentCounts.cs
 src/PureCloudPlatform.Client.V2/Model/OpportunityReference.cs
 src/PureCloudPlatform.Client.V2/Model/OpportunityResult.cs
 src/PureCloudPlatform.Client.V2/Model/OpportunityResultWithAgentIds.cs
+src/PureCloudPlatform.Client.V2/Model/OpportunityScheduleChangeConstraintEvaluation.cs
+src/PureCloudPlatform.Client.V2/Model/OpportunityShiftActivityRuleEvaluation.cs
 src/PureCloudPlatform.Client.V2/Model/OptInSettings.cs
 src/PureCloudPlatform.Client.V2/Model/OrgAuthSettings.cs
 src/PureCloudPlatform.Client.V2/Model/OrgOAuthClient.cs
@@ -15207,6 +15242,8 @@ src/PureCloudPlatform.Client.V2/Model/OverallBestPoints.cs
 src/PureCloudPlatform.Client.V2/Model/OverallBestPointsItem.cs
 src/PureCloudPlatform.Client.V2/Model/OverrideDate.cs
 src/PureCloudPlatform.Client.V2/Model/OverrideEscalationTarget.cs
+src/PureCloudPlatform.Client.V2/Model/OwnedCallerId.cs
+src/PureCloudPlatform.Client.V2/Model/OwnedCallerIdPagedEntityListing.cs
 src/PureCloudPlatform.Client.V2/Model/PINConfiguration.cs
 src/PureCloudPlatform.Client.V2/Model/Page.cs
 src/PureCloudPlatform.Client.V2/Model/PagedNamespaceListing.cs

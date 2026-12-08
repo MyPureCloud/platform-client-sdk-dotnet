@@ -64,14 +64,16 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="EndDate">The end timestamp of the range to query in ISO-8601 format (required).</param>
         /// <param name="ReasonCodeIds">A filter for the reason codes to include. Leave empty or omit entirely for all reason codes.</param>
         /// <param name="Statuses">A filter for which adherence adjustment statuses to include. Leave empty or omit entirely for all statuses.</param>
+        /// <param name="SubmitterIds">A filter for the IDs of the users who submitted the adherence adjustments. Leave empty or omit entirely for all submitters.</param>
         /// <param name="UserIds">A filter for which users within the business unit to query. Leave empty or omit entirely for all users.</param>
         /// <param name="ManagementUnitIds">A filter for which management units to query. Leave empty or omit entirely for all management units in the business unit.</param>
-        public BuQueryAdherenceAdjustmentsRequest(DateTime? StartDate = null, DateTime? EndDate = null, List<string> ReasonCodeIds = null, List<StatusesEnum> Statuses = null, List<string> UserIds = null, List<string> ManagementUnitIds = null)
+        public BuQueryAdherenceAdjustmentsRequest(DateTime? StartDate = null, DateTime? EndDate = null, List<string> ReasonCodeIds = null, List<StatusesEnum> Statuses = null, List<string> SubmitterIds = null, List<string> UserIds = null, List<string> ManagementUnitIds = null)
         {
             this.StartDate = StartDate;
             this.EndDate = EndDate;
             this.ReasonCodeIds = ReasonCodeIds;
             this.Statuses = Statuses;
+            this.SubmitterIds = SubmitterIds;
             this.UserIds = UserIds;
             this.ManagementUnitIds = ManagementUnitIds;
             
@@ -116,6 +118,15 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
         /// <summary>
+        /// A filter for the IDs of the users who submitted the adherence adjustments. Leave empty or omit entirely for all submitters
+        /// </summary>
+        /// <value>A filter for the IDs of the users who submitted the adherence adjustments. Leave empty or omit entirely for all submitters</value>
+        [DataMember(Name="submitterIds", EmitDefaultValue=false)]
+        public List<string> SubmitterIds { get; set; }
+
+
+
+        /// <summary>
         /// A filter for which users within the business unit to query. Leave empty or omit entirely for all users
         /// </summary>
         /// <value>A filter for which users within the business unit to query. Leave empty or omit entirely for all users</value>
@@ -145,6 +156,7 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  EndDate: ").Append(EndDate).Append("\n");
             sb.Append("  ReasonCodeIds: ").Append(ReasonCodeIds).Append("\n");
             sb.Append("  Statuses: ").Append(Statuses).Append("\n");
+            sb.Append("  SubmitterIds: ").Append(SubmitterIds).Append("\n");
             sb.Append("  UserIds: ").Append(UserIds).Append("\n");
             sb.Append("  ManagementUnitIds: ").Append(ManagementUnitIds).Append("\n");
             sb.Append("}\n");
@@ -208,6 +220,11 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.Statuses.SequenceEqual(other.Statuses)
                 ) &&
                 (
+                    this.SubmitterIds == other.SubmitterIds ||
+                    this.SubmitterIds != null &&
+                    this.SubmitterIds.SequenceEqual(other.SubmitterIds)
+                ) &&
+                (
                     this.UserIds == other.UserIds ||
                     this.UserIds != null &&
                     this.UserIds.SequenceEqual(other.UserIds)
@@ -241,6 +258,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.Statuses != null)
                     hash = hash * 59 + this.Statuses.GetHashCode();
+
+                if (this.SubmitterIds != null)
+                    hash = hash * 59 + this.SubmitterIds.GetHashCode();
 
                 if (this.UserIds != null)
                     hash = hash * 59 + this.UserIds.GetHashCode();

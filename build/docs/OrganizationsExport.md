@@ -8,7 +8,7 @@
 |Name | Type | Description | Notes|
 |------------ | ------------- | ------------- | -------------|
 | **Id** | **string** | The globally unique identifier for the object. | [optional] |
-| **DivisionIds** | **List&lt;string&gt;** | Division IDs of entities | [optional] |
+| **DivisionIds** | **List&lt;string&gt;** | Division IDs of entities. If omitted or empty on create, the caller&#39;s divisions are used. In responses, an empty list means all divisions. * means the Unassigned division | [optional] |
 | **CreatedBy** | [**DomainEntityRef**](DomainEntityRef) | The user that created this request | [optional] |
 | **DateCreated** | **DateTime?** | When the request was submitted. Date time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss[.mmm]Z | [optional] |
 | **DateCompletion** | **DateTime?** | When the request reached a terminal state. Date time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss[.mmm]Z | [optional] |
@@ -20,4 +20,4 @@
 
 
 
-_PureCloudPlatform.Client.V2 278.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

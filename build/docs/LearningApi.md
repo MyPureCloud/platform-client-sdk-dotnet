@@ -1608,6 +1608,7 @@ Create Learning Assignment
 Requires ANY permissions: 
 
 * learning:assignment:add
+* learning:assignmentOnSchedule:add
 
 ### Example
 ```{"language":"csharp"}
@@ -2558,4 +2559,4 @@ namespace Example
 [**LearningModuleRule**](LearningModuleRule)
 
 
-_PureCloudPlatform.Client.V2 278.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

@@ -142,6 +142,30 @@ namespace PureCloudPlatform.Client.V2.Model
             CampaignWhatsappButtonUrlValueLimitExceeded,
             
             /// <summary>
+            /// Enum CampaignWhatsappDynamicMediaRequired for "CAMPAIGN_WHATSAPP_DYNAMIC_MEDIA_REQUIRED"
+            /// </summary>
+            [EnumMember(Value = "CAMPAIGN_WHATSAPP_DYNAMIC_MEDIA_REQUIRED")]
+            CampaignWhatsappDynamicMediaRequired,
+            
+            /// <summary>
+            /// Enum CampaignWhatsappDynamicMediaNotAllowed for "CAMPAIGN_WHATSAPP_DYNAMIC_MEDIA_NOT_ALLOWED"
+            /// </summary>
+            [EnumMember(Value = "CAMPAIGN_WHATSAPP_DYNAMIC_MEDIA_NOT_ALLOWED")]
+            CampaignWhatsappDynamicMediaNotAllowed,
+            
+            /// <summary>
+            /// Enum CampaignWhatsappInvalidDynamicMediaUrl for "CAMPAIGN_WHATSAPP_INVALID_DYNAMIC_MEDIA_URL"
+            /// </summary>
+            [EnumMember(Value = "CAMPAIGN_WHATSAPP_INVALID_DYNAMIC_MEDIA_URL")]
+            CampaignWhatsappInvalidDynamicMediaUrl,
+            
+            /// <summary>
+            /// Enum CampaignWhatsappInvalidMedia for "CAMPAIGN_WHATSAPP_INVALID_MEDIA"
+            /// </summary>
+            [EnumMember(Value = "CAMPAIGN_WHATSAPP_INVALID_MEDIA")]
+            CampaignWhatsappInvalidMedia,
+            
+            /// <summary>
             /// Enum CampaignInvalidated for "CAMPAIGN_INVALIDATED"
             /// </summary>
             [EnumMember(Value = "CAMPAIGN_INVALIDATED")]
@@ -182,6 +206,12 @@ namespace PureCloudPlatform.Client.V2.Model
             /// </summary>
             [EnumMember(Value = "CAMPAIGN_RULE_QUEUE_NOT_FOUND")]
             CampaignRuleQueueNotFound,
+            
+            /// <summary>
+            /// Enum OutboundBlendingQueueLimitExceeded for "OUTBOUND_BLENDING_QUEUE_LIMIT_EXCEEDED"
+            /// </summary>
+            [EnumMember(Value = "OUTBOUND_BLENDING_QUEUE_LIMIT_EXCEEDED")]
+            OutboundBlendingQueueLimitExceeded,
             
             /// <summary>
             /// Enum CampaignScriptStageMissing for "CAMPAIGN_SCRIPT_STAGE_MISSING"
