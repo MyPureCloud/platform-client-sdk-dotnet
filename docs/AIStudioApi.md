@@ -2828,4 +2828,4 @@ namespace Example
 [**SummarySetting**](SummarySetting)
 
 
-_PureCloudPlatform.Client.V2 278.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

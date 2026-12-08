@@ -20,6 +20,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**GetResponsemanagementResponsesDivisionview**](#GetResponsemanagementResponsesDivisionview) | **Get** /api/v2/responsemanagement/responses/divisionviews/{responseId} | Get details about an existing response. |
 | [**PostResponsemanagementLibraries**](#PostResponsemanagementLibraries) | **Post** /api/v2/responsemanagement/libraries | Create a response library. |
 | [**PostResponsemanagementLibrariesBulk**](#PostResponsemanagementLibrariesBulk) | **Post** /api/v2/responsemanagement/libraries/bulk | Get response libraries. |
+| [**PostResponsemanagementLibrariesDivisionviewsQuery**](#PostResponsemanagementLibrariesDivisionviewsQuery) | **Post** /api/v2/responsemanagement/libraries/divisionviews/query | Query libraries using criteria. |
 | [**PostResponsemanagementLibrariesQuery**](#PostResponsemanagementLibrariesQuery) | **Post** /api/v2/responsemanagement/libraries/query | Query libraries using criteria. Users can set DivisionId parameter as &#39;*&#39; to fetch libraries that aren&#39;t associated with any divisions. |
 | [**PostResponsemanagementResponseassetsBulk**](#PostResponsemanagementResponseassetsBulk) | **Post** /api/v2/responsemanagement/responseassets/bulk | Get response assets. |
 | [**PostResponsemanagementResponseassetsSearch**](#PostResponsemanagementResponseassetsSearch) | **Post** /api/v2/responsemanagement/responseassets/search | Search response assets |
@@ -922,6 +923,72 @@ namespace Example
 [**LibraryEntityListing**](LibraryEntityListing)
 
 
+## PostResponsemanagementLibrariesDivisionviewsQuery
+
+> [**LibraryDivisionViewEntityListing**](LibraryDivisionViewEntityListing) PostResponsemanagementLibrariesDivisionviewsQuery (QueryCriteriaQuery body, int? pageNumber = null, int? pageSize = null)
+
+
+Query libraries using criteria.
+
+Requires ANY permissions: 
+
+* responses:library:search
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostResponsemanagementLibrariesDivisionviewsQueryExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new ResponseManagementApi();
+            var body = new QueryCriteriaQuery(); // QueryCriteriaQuery | Query libraries.
+            var pageNumber = 56;  // int? | Page number (optional)  (default to 1)
+            var pageSize = 56;  // int? | Page size (optional)  (default to 25)
+
+            try
+            { 
+                // Query libraries using criteria.
+                LibraryDivisionViewEntityListing result = apiInstance.PostResponsemanagementLibrariesDivisionviewsQuery(body, pageNumber, pageSize);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling ResponseManagementApi.PostResponsemanagementLibrariesDivisionviewsQuery: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **body** | [**QueryCriteriaQuery**](QueryCriteriaQuery)| Query libraries. |  |
+| **pageNumber** | **int?**| Page number | [optional] [default to 1] |
+| **pageSize** | **int?**| Page size | [optional] [default to 25] |
+
+### Return type
+
+[**LibraryDivisionViewEntityListing**](LibraryDivisionViewEntityListing)
+
+
 ## PostResponsemanagementLibrariesQuery
 
 > [**LibraryEntityListing**](LibraryEntityListing) PostResponsemanagementLibrariesQuery (QueryCriteriaQuery body, int? pageNumber = null, int? pageSize = null)
@@ -1562,4 +1629,4 @@ namespace Example
 [**ResponseAsset**](ResponseAsset)
 
 
-_PureCloudPlatform.Client.V2 278.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

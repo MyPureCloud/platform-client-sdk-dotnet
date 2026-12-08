@@ -22,4 +22,4 @@ AgenticVirtualAgentMcpTool is a child class of [AgenticVirtualAgentTool](Agentic
 
 
 
-_PureCloudPlatform.Client.V2 278.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

@@ -1416,7 +1416,7 @@ namespace Example
                 "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
 
             var apiInstance = new ExternalContactsApi();
-            var divisionIds = new List<string>(); // List<string> | Division IDs of entities (optional) 
+            var divisionIds = new List<string>(); // List<string> | Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division (optional) 
             var after = after_example;  // string | The cursor that points to the end of the set of entities (optional) 
             var pageSize = 56;  // int? | Number of entities to return (optional) 
 
@@ -1440,7 +1440,7 @@ namespace Example
 
 |Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **divisionIds** | [**List<string>**](string)| Division IDs of entities | [optional]  |
+| **divisionIds** | [**List<string>**](string)| Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division | [optional]  |
 | **after** | **string**| The cursor that points to the end of the set of entities | [optional]  |
 | **pageSize** | **int?**| Number of entities to return | [optional]  |
 
@@ -3121,7 +3121,7 @@ namespace Example
                 "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
 
             var apiInstance = new ExternalContactsApi();
-            var divisionIds = new List<string>(); // List<string> | Division IDs of entities (optional) 
+            var divisionIds = new List<string>(); // List<string> | Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division (optional) 
             var after = after_example;  // string | The cursor that points to the end of the set of entities (optional) 
             var pageSize = 56;  // int? | Number of entities to return (optional) 
 
@@ -3145,7 +3145,7 @@ namespace Example
 
 |Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **divisionIds** | [**List<string>**](string)| Division IDs of entities | [optional]  |
+| **divisionIds** | [**List<string>**](string)| Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division | [optional]  |
 | **after** | **string**| The cursor that points to the end of the set of entities | [optional]  |
 | **pageSize** | **int?**| Number of entities to return | [optional]  |
 
@@ -3739,7 +3739,7 @@ namespace Example
                 "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
 
             var apiInstance = new ExternalContactsApi();
-            var divisionIds = new List<string>(); // List<string> | Division IDs of entities (optional) 
+            var divisionIds = new List<string>(); // List<string> | Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division (optional) 
             var after = after_example;  // string | The cursor that points to the end of the set of entities (optional) 
             var pageSize = 56;  // int? | Number of entities to return (optional) 
 
@@ -3763,7 +3763,7 @@ namespace Example
 
 |Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **divisionIds** | [**List<string>**](string)| Division IDs of entities | [optional]  |
+| **divisionIds** | [**List<string>**](string)| Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division | [optional]  |
 | **after** | **string**| The cursor that points to the end of the set of entities | [optional]  |
 | **pageSize** | **int?**| Number of entities to return | [optional]  |
 
@@ -4355,7 +4355,7 @@ namespace Example
                 "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
 
             var apiInstance = new ExternalContactsApi();
-            var divisionIds = new List<string>(); // List<string> | Division IDs of entities (optional) 
+            var divisionIds = new List<string>(); // List<string> | Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division (optional) 
             var after = after_example;  // string | The cursor that points to the end of the set of entities (optional) 
             var pageSize = 56;  // int? | Number of entities to return (optional) 
 
@@ -4379,7 +4379,7 @@ namespace Example
 
 |Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **divisionIds** | [**List<string>**](string)| Division IDs of entities | [optional]  |
+| **divisionIds** | [**List<string>**](string)| Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division | [optional]  |
 | **after** | **string**| The cursor that points to the end of the set of entities | [optional]  |
 | **pageSize** | **int?**| Number of entities to return | [optional]  |
 
@@ -9439,4 +9439,4 @@ namespace Example
 [**Relationship**](Relationship)
 
 
-_PureCloudPlatform.Client.V2 278.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_
