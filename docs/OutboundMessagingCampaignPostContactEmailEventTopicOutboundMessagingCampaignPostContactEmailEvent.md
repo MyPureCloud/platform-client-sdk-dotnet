@@ -18,6 +18,7 @@
 | **OutboundContactListId** | **Guid?** |  | [optional] |
 | **OutboundContactId** | **string** |  | [optional] |
 | **IsCampaignAlwaysRunning** | **bool?** |  | [optional] |
+| **DynamicReplyToColumn** | **string** |  | [optional] |
 
 
 

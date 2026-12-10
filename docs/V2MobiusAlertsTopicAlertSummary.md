@@ -11,6 +11,7 @@
 | **Conversation** | [**V2MobiusAlertsTopicAddressableEntityRef**](V2MobiusAlertsTopicAddressableEntityRef) |  | [optional] |
 | **MetricType** | **string** |  | [optional] |
 | **IsTeamMemberRuleSummary** | **bool?** |  | [optional] |
+| **AnomalyEvent** | [**V2MobiusAlertsTopicHawkAnomalyEventSummary**](V2MobiusAlertsTopicHawkAnomalyEventSummary) |  | [optional] |
 | **TeamMemberRuleSummary** | **bool?** |  | [optional] |
 
 
